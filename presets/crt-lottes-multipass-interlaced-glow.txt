@@ -1,0 +1,350 @@
+11 passes
+pass 0:
+	name:    glow_trails_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    Trails0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter mixfactor
+		User Parameter threshold
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+		FS 3: Pass 1 Output History 1 nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	name:    TRAIL_BLUR
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter trail_bright
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 5:
+	name:    ORIG_LINEARIZED
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (FS)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (unused)
+		User Parameter mask_num_triads_desired (unused)
+		User Parameter mask_triad_size_desired (unused)
+		User Parameter mask_specify_num_triads (unused)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (FS)
+		User Parameter interlace_1080i (VS)
+		User Parameter interlace_detect_toggle
+	Push (52 bytes, VS FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+pass 7:
+	name:    GlowPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 7 Output nearest clamp_to_border
+		FS 3: Pass 5 Output linear clamp_to_border
+pass 9:
+	name:    BloomPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 9 Output Size
+		Input Size
+		Pass 8 Output Size
+	Push (52 bytes, FS):
+		User Parameter hardScan (unused)
+		User Parameter hardPix
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter scaleInLinearGamma (unused)
+		User Parameter shadowMask (unused)
+		User Parameter brightBoost
+		User Parameter hardBloomScan
+		User Parameter hardBloomPix
+		User Parameter bloomAmount
+		User Parameter shape
+	Bound Textures:
+		FS 3: Pass 5 Output linear clamp_to_border
+pass 10:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 10 Output Size
+		Input Size
+		Pass  9 Output Size
+	Push (56 bytes, FS):
+		User Parameter hardScan
+		User Parameter hardPix
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter maskDark
+		User Parameter maskLight
+		User Parameter scaleInLinearGamma (unused)
+		User Parameter shadowMask
+		User Parameter brightBoost
+		User Parameter hardBloomScan (unused)
+		User Parameter hardBloomPix (unused)
+		User Parameter bloomAmount
+		User Parameter shape
+		User Parameter DIFFUSION
+	Bound Textures:
+		FS 3: Pass 5 Output linear clamp_to_border
+		FS 4: Pass 9 Output linear clamp_to_border
+		FS 5: Pass 7 Output nearest clamp_to_border
+0 textures
+64 parameters (63 declared)
+param mixfactor [Motionblur Fadeout] 0.5 0 1 0.01 = 0.75
+param threshold [Brightness Threshold] 0.9 0 1 0.01 = 0.9
+param trail_bright [Phos. Trail Brightness] 0.25 0 1 0.01 = 0.07
+param crt_gamma [Simulated CRT Gamma] 2.5 1 5 0.025
+param lcd_gamma [Your Display Gamma] 2.2 1 5 0.025
+param levels_contrast [Contrast] 1 0 4 0.015625
+param halation_weight [Halation Weight] 0 0 1 0.005
+param diffusion_weight [Diffusion Weight] 0.075 0 1 0.005
+param bloom_underestimate_levels [Bloom - Underestimate Levels] 0.8 0 5 0.01
+param bloom_excess [Bloom - Excess] 0 0 1 0.005
+param beam_min_sigma [Beam - Min Sigma] 0.02 0.005 1 0.005
+param beam_max_sigma [Beam - Max Sigma] 0.3 0.005 1 0.005
+param beam_spot_power [Beam - Spot Power] 0.33 0.01 16 0.01
+param beam_min_shape [Beam - Min Shape] 2 2 32 0.1
+param beam_max_shape [Beam - Max Shape] 4 2 32 0.1
+param beam_shape_power [Beam - Shape Power] 0.25 0.01 16 0.01
+param beam_horiz_filter [Beam - Horiz Filter] 0 0 2 1
+param beam_horiz_sigma [Beam - Horiz Sigma] 0.35 0 0.67 0.005
+param beam_horiz_linear_rgb_weight [Beam - Horiz Linear RGB Weight] 1 0 1 0.01
+param convergence_offset_x_r [Convergence - Offset X Red] 0 -4 4 0.05
+param convergence_offset_x_g [Convergence - Offset X Green] 0 -4 4 0.05
+param convergence_offset_x_b [Convergence - Offset X Blue] 0 -4 4 0.05
+param convergence_offset_y_r [Convergence - Offset Y Red] 0 -2 2 0.05
+param convergence_offset_y_g [Convergence - Offset Y Green] 0 -2 2 0.05
+param convergence_offset_y_b [Convergence - Offset Y Blue] 0 -2 2 0.05
+param mask_type [Mask - Type] 1 0 2 1
+param mask_sample_mode_desired [Mask - Sample Mode] 0 0 2 1
+param mask_specify_num_triads [Mask - Specify Number of Triads] 0 0 1 1
+param mask_triad_size_desired [Mask - Triad Size Desired] 3 1 18 0.125
+param mask_num_triads_desired [Mask - Number of Triads Desired] 480 342 1920 1
+param aa_subpixel_r_offset_x_runtime [AA - Subpixel R Offset X] -0.333333 -0.333333 0.333333 0.333333
+param aa_subpixel_r_offset_y_runtime [AA - Subpixel R Offset Y] 0 -0.333333 0.333333 0.333333
+param aa_cubic_c [AA - Cubic Sharpness] 0.5 0 4 0.015625
+param aa_gauss_sigma [AA - Gaussian Sigma] 0.5 0.0625 1 0.015625
+param geom_mode_runtime [Geometry - Mode] 0 0 3 1
+param geom_radius [Geometry - Radius] 2 0.16 1024 0.1
+param geom_view_dist [Geometry - View Distance] 2 0.5 1024 0.25
+param geom_tilt_angle_x [Geometry - Tilt Angle X] 0 -3.14159 3.14159 0.0174533
+param geom_tilt_angle_y [Geometry - Tilt Angle Y] 0 -3.14159 3.14159 0.0174533
+param geom_aspect_ratio_x [Geometry - Aspect Ratio X] 432 1 512 1
+param geom_aspect_ratio_y [Geometry - Aspect Ratio Y] 329 1 512 1
+param geom_overscan_x [Geometry - Overscan X] 1 0.00390625 4 0.00390625
+param geom_overscan_y [Geometry - Overscan Y] 1 0.00390625 4 0.00390625
+param border_size [Border - Size] 0.015 1e-07 0.5 0.005
+param border_darkness [Border - Darkness] 2 0 16 0.0625
+param border_compress [Border - Compression] 2.5 1 64 0.0625
+param interlace_detect_toggle [Interlacing - Toggle] 1 0 1 1
+param interlace_bff [Interlacing - Bottom Field First] 0 0 1 1
+param interlace_1080i [Interlace - Detect 1080i] 0 0 1 1
+param hardScan [hardScan] -8 -20 0 1
+param hardPix [hardPix] -3 -20 0 1
+param warpX [warpX] 0.031 0 0.125 0.01 = 0
+param warpY [warpY] 0.041 0 0.125 0.01
+param maskDark [maskDark] 0.5 0 2 0.1 = 1.1
+param maskLight [maskLight] 1.5 0 2 0.1 = 0.9
+param scaleInLinearGamma [scaleInLinearGamma] 1 0 1 1
+param shadowMask [shadowMask] 3 0 4 1
+param brightBoost [brightness boost] 1 0 2 0.05
+param hardBloomPix [bloom-x soft] -1.5 -2 -0.5 0.1
+param hardBloomScan [bloom-y soft] -2 -4 -1 0.1
+param bloomAmount [bloom amount] 0.4 0 1 0.05
+param shape [filter kernel shape] 2 0 10 0.05
+param DIFFUSION [Diffusion] 0 0 1 0.01 = 0.1
+param glowFactor [] 0 0 0 0 = 0.1 (unused)
+
+8 explicit parameters:
+mixfactor
+threshold
+trail_bright
+glowFactor
+DIFFUSION
+maskLight
+maskDark
+warpX
+
+Execution plan:
+	0 input history
+	4 shared RTs
+	1 RTs transitioned after final pass
+	7 RTs:
+		0: 1*input (shared)
+		1: 1*input R8G8B8A8_SRGB (shared)
+		2: 1*input R8G8B8A8_SRGB (shared)
+		3: 1*input (shared)
+		4: 1*input R8G8B8A8_SRGB for pass 7
+		5: 1*input for pass 1
+		6: 1*input for pass 1
+	Pass  0:
+		RT: 0
+		No read transitions
+	Pass  1: RT: 5-6
+	Pass  2: RT: 1
+	Pass  3: RT: 2
+	Pass  4: RT: 3
+	Pass  5: RT: 1
+	Pass  6: RT: 2
+	Pass  7: RT: 4
+	Pass  8:
+		RT: 2
+		Write transition pass 8-9
+	Pass  9:
+		RT: 0
+		No read transitions
+		No write transitions
+	Pass 10:
+		RT: 3
+		Read transition pass 8-9

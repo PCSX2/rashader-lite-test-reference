@@ -1,0 +1,45 @@
+2 passes
+pass 0:
+	name:    black_crush_avglum_pass
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest mirrored_repeat
+pass 1:
+	name:    black_crush_pass
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (12 bytes, VS FS):
+		FrameCount
+		OriginalFPS
+		User Parameter ADPT_BLK_RANGE (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest mirrored_repeat
+		FS 3: Pass 1 Output History 1 nearest mirrored_repeat
+0 textures
+1 declared parameters
+param ADPT_BLK_RANGE [CRT Black crush (<0: Darker gamma, >0: Black Crush)] 0.5 -2 2 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input mipmapped for pass 0
+		1: 1*input for pass 1
+		2: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1-2

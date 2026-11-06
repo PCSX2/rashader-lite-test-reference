@@ -1,0 +1,68 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (48 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_edge
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter compY
+		User Parameter compX
+		User Parameter densX
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+0 textures
+3 declared parameters
+param compY [Weave Intensity (Vertical)] 0.12 0 0.4 0.01
+param compX [Weave Intensity (Horizontal)] 0.04 0 0.1 0.01
+param densX [Weave Density  (Horizontal)] 1 0.5 1 0.5
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 2*input for pass 0
+		1: 1*viewport for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

@@ -1,0 +1,76 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (116 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter warpx (FS)
+		User Parameter warpy (FS)
+		User Parameter a_vignette (FS)
+		User Parameter a_vigstr (FS)
+		User Parameter a_col_temp (FS)
+		User Parameter a_sat (FS)
+		User Parameter a_boostd (FS)
+		User Parameter a_boostb (FS)
+		User Parameter a_interlace (FS)
+		User Parameter scanl (FS)
+		User Parameter scanh (FS)
+		User Parameter a_MASK (FS)
+		User Parameter a_MSIZE (VS)
+		User Parameter a_MTYPE (FS)
+		User Parameter a_corner (FS)
+		User Parameter bsmooth (FS)
+	Bound Textures:
+		FS 1: Pass 0 Output nearest clamp_to_border
+0 textures
+20 parameters (19 declared)
+param bogus1 [ [ COLORS ] ] 0 0 0 0 (unused)
+param a_col_temp [Color Temperature (0.01 ~ 200K)] 0 -0.15 0.15 0.01
+param a_sat [Saturation] 1 0 2 0.05
+param a_boostd [Bright Boost Dark] 1.45 1 2 0.05
+param a_boostb [Bright Boost Bright] 1.05 1 2 0.05
+param bogus2 [ [ SCANLINES/MASK ] ] 0 0 0 0 (unused)
+param scanl [Scanlines Low] 0.5 0 0.5 0.05
+param scanh [Scanlines High] 0.35 0 0.5 0.05
+param a_interlace [Interlace On/Off] 1 0 1 1
+param a_MTYPE [Mask Type, Fine/Coarse/LCD] 0 0 2 1
+param a_MSIZE [Mask Size] 1 1 2 1
+param a_MASK [Mask Strength] 0.2 0 0.5 0.05
+param bogus3 [ [ GEOMETRY ] ] 0 0 0 0 (unused)
+param warpx [Curvature Horizontal] 0.03 0 0.2 0.01
+param warpy [Curvature Vertical] 0.04 0 0.2 0.01
+param a_corner [Corner Roundness] 0.03 0 0.2 0.01
+param bsmooth [Border Smoothness] 250 100 1000 25
+param a_vignette [Vignette On/Off] 1 0 1 1
+param a_vigstr [Vignette Strength] 0.5 0 1 0.05
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1

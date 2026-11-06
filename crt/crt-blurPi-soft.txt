@@ -1,0 +1,38 @@
+ERROR: crt/crt-blurPi-soft.slangp:7: Shader alias and name don't match: crt-blurPi != PASS0
+1 passes
+pass 0:
+	name:    PASS0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter scanlineGain (FS)
+		User Parameter rgbExtraGain (FS)
+		User Parameter blurGain (FS)
+		User Parameter blurRadius (FS)
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+4 declared parameters
+param scanlineGain [scanlineGain] 0.3 0 1 0.05
+param rgbExtraGain [rgbExtraGain] 0.1 0 1 0.05
+param blurGain [blurGain] 0.15 0 1 0.05
+param blurRadius [blurRadius] 1.5 0.1 3 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

@@ -1,0 +1,31 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		User Parameter BRIGHTEN_SCANLINES
+		User Parameter BRIGHTEN_LCD
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+2 declared parameters
+param BRIGHTEN_SCANLINES [Brighten Scanlines] 16 1 32 0.5
+param BRIGHTEN_LCD [Brighten LCD] 4 1 12 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

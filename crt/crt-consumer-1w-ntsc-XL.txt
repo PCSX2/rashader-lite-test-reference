@@ -1,0 +1,112 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (116 bytes, VS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Push (4 bytes, FS):
+		User Parameter u_gamma
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter N_SYSTEM
+		User Parameter Luma_bw (FS)
+		User Parameter Chroma_bw (FS)
+		User Parameter U_RADIUS (FS)
+		User Parameter uModePAL (FS)
+		User Parameter c_gain (FS)
+		User Parameter COMB (FS)
+		User Parameter SVIDEO (FS)
+		User Parameter RY_boost (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (132 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 2 Output Size
+		FrameCount
+	Push (56 bytes, VS FS):
+		User Parameter u_sharp (FS)
+		User Parameter u_warp
+		User Parameter u_overscanx (VS)
+		User Parameter u_overscany (VS)
+		User Parameter u_scan (FS)
+		User Parameter u_mask (FS)
+		User Parameter u_wid
+		User Parameter u_deconv (VS)
+		User Parameter u_brightb (FS)
+		User Parameter u_vignette (FS)
+		User Parameter u_smptec (FS)
+		User Parameter slot_str (FS)
+		User Parameter u_slot (FS)
+		User Parameter res_flash (FS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+0 textures
+26 declared parameters
+param u_gamma [Gamma] 1 0.5 3 0.05 = 1.15
+param dummy1 [ [ ----NTSC---- ] ] 0 0 0 0 (unused)
+param SVIDEO [S-VIDEO] 0 0 1 1
+param uModePAL [PAL] 0 0 1 1
+param N_SYSTEM [SNES, Sega/PS1, PCE, A26, ZX Spec] 0 0 4 1
+param COMB [Comb Filter] 0.25 0 1 0.05
+param Luma_bw [Luma Bandwidth (RF -0.5, SVID +0.5)] 2.8 0 12 0.05
+param Chroma_bw [Chroma Bandwidth] 1 0 6 0.05
+param U_RADIUS [Radius (slower)] 7 3 12 1
+param RY_boost [R-Y boost] 1.35 1 2 0.05
+param c_gain [Chroma Gain] 1.8 0 4 0.05
+param dummy2 [ [ ----CRT---- ]] 0 0 0 0 (unused)
+param u_sharp [Reverse Sharpness] 0.25 0 0.5 0.01
+param u_warp [Curvature] 0.04 0 0.15 0.01
+param u_overscanx [Overscan Horiz.] 0.3 0.3 2 0.05
+param u_overscany [Overscan Vertic.] 0.3 0.3 2 0.05
+param res_flash [Resolution Switch Glitch] 0 0 1 1
+param u_scan [Scanlines Strength] 0.35 0 1 0.05
+param u_wid [Mask Fine/Coarse] 2 2 3 1
+param u_mask [Mask Strength] 0.3 0 1 0.05
+param u_slot [Slot Mask On/Off] 0 0 1 1
+param slot_str [Slot Mask Strength] 0.7 0 1 0.05
+param u_deconv [De-Convergence Horiz.] 0.3 -2 2 0.05
+param u_brightb [Bright Boost] 1.35 1 2 0.05
+param u_vignette [Vignette] 0.15 0 0.5 0.01
+param u_smptec [sRGB, SMPTE-C, Japan NTSC] 0 0 2 1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input (shared)
+		1: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0

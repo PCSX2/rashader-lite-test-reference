@@ -1,0 +1,71 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (96 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+	Push (92 bytes, VS FS):
+		FrameCount
+		User Parameter CRTgamma (FS)
+		User Parameter monitorgamma (FS)
+		User Parameter d
+		User Parameter R
+		User Parameter cornersize (FS)
+		User Parameter cornersmooth (FS)
+		User Parameter x_tilt (VS)
+		User Parameter y_tilt (VS)
+		User Parameter overscan_x (FS)
+		User Parameter overscan_y (FS)
+		User Parameter mask_type (FS)
+		User Parameter DOTMASK (FS)
+		User Parameter DOTMASK_brightboost (FS)
+		User Parameter SHARPER (VS)
+		User Parameter scanline_weight (FS)
+		User Parameter CURVATURE (FS)
+		User Parameter interlace_detect
+		User Parameter lum (FS)
+		User Parameter invert_aspect
+		User Parameter vertical_scanlines
+		User Parameter xsize
+		User Parameter ysize
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+22 declared parameters
+param CRTgamma [CRTGeom Target Gamma] 2.4 0.1 5 0.1 = 2.2
+param monitorgamma [CRTGeom Monitor Gamma] 2.2 0.1 5 0.1
+param d [CRTGeom Distance] 1.5 0.1 3 0.1 = 1.5
+param CURVATURE [CRTGeom Curvature Toggle] 1 0 1 1 = 1
+param invert_aspect [CRTGeom Curvature Aspect Inversion] 0 0 1 1 = 0
+param R [CRTGeom Curvature Radius] 2 0.1 10 0.1 = 1.8
+param cornersize [CRTGeom Corner Size] 0.03 0.001 1 0.005 = 0.0155
+param cornersmooth [CRTGeom Corner Smoothness] 1000 80 2000 100
+param x_tilt [CRTGeom Horizontal Tilt] 0 -0.5 0.5 0.05
+param y_tilt [CRTGeom Vertical Tilt] 0 -0.5 0.5 0.05 = -0.15
+param overscan_x [CRTGeom Horiz. Overscan %] 100 -125 125 0.5
+param overscan_y [CRTGeom Vert. Overscan %] 100 -125 125 0.5
+param mask_type [CRTGeom Mask Pattern] 1 1 20 1
+param DOTMASK [CRTGeom Mask strength] 0.3 0 1 0.05 = 0
+param DOTMASK_brightboost [CRTGeom Mask brightness boost] 0 0 1 0.05
+param SHARPER [CRTGeom Sharpness] 1 1 3 1
+param scanline_weight [CRTGeom Scanline Weight] 0.3 0.1 0.5 0.05 = 0.3
+param vertical_scanlines [CRTGeom Vertical Scanlines] 0 0 1 1 = 1
+param lum [CRTGeom Luminance] 0 0 1 0.01 = 0.07
+param interlace_detect [CRTGeom Interlacing Simulation] 1 0 1 1 = 0
+param xsize [Simulated Width (0==Auto)] 0 0 1920 16
+param ysize [Simulated Height (0==Auto)] 0 0 1080 16
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

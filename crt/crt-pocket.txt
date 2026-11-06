@@ -1,0 +1,106 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (116 bytes, VS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Push (4 bytes, FS):
+		User Parameter u_gamma
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (108 bytes, VS FS):
+		MVP
+		User Parameter DOTMASK_STRENGTH (FS)
+		User Parameter maskDark (FS)
+		User Parameter maskLight (FS)
+		User Parameter shadowMask (FS)
+		User Parameter bgr (FS)
+		User Parameter maskl (FS)
+		User Parameter maskh (FS)
+		User Parameter gl (FS)
+		User Parameter ntsc (FS)
+		User Parameter TEMP (FS)
+		User Parameter size (FS)
+	Push (116 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter gammaout
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter vignette
+		User Parameter vign
+		User Parameter corners
+		User Parameter beam1
+		User Parameter beam2
+		User Parameter scanline1
+		User Parameter scanline2
+		User Parameter interlace
+		User Parameter progress
+		User Parameter boost1
+		User Parameter boost2
+		User Parameter sat
+		User Parameter flick
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+0 textures
+32 declared parameters
+param u_gamma [Gamma] 1 0.5 3 0.05 = 2.4
+param bogus_geom [[ GEOMETRY ]] 0 0 0 0 (unused)
+param warpX [Curvature X] 0.03 0 0.2 0.01
+param warpY [Curvature Y] 0.05 0 0.2 0.01
+param corners [Corners cut On/Off] 1 0 1 1
+param vignette [Vignette On/Off] 1 0 1 1
+param vign [Vignette Strength] 0.1 0 0.5 0.01
+param bogus_masks [[ MASK SETTINGS ]] 0 0 0 0 (unused)
+param shadowMask [Mask Style 0:cgwg,1-4:Lottes,5:Sin,Slot2] 1 -1 6 1
+param size [Mask Size] 1 1 2 1
+param maskl [Mask Low] 0.9 0 1 0.05
+param maskh [Mask High] 0.6 0 1 0.05
+param bgr [RGB/BGR subpixels] 1 0 1 1
+param DOTMASK_STRENGTH [CGWG Dot Mask Strength] 0.7 0 1 0.05
+param maskDark [Lottes maskDark] 0.5 0 2 0.1
+param maskLight [Lottes maskLight] 1.5 0 2 0.1
+param bogus_scan [[ SCANLINE SETTINGS ]] 0 0 0 0 (unused)
+param interlace [Interlace On/Off] 1 0 1 1
+param progress [Force 240p] 0 0 1 1
+param beam1 [Scanline Beam Low] 6 1 15 0.5
+param beam2 [Scanline Beam High] 8 1 15 0.5
+param scanline1 [Scanline Low] 1.35 0.5 3 0.05
+param scanline2 [Scanline High] 1.05 0.5 3 0.05
+param bogus_col [[ COLOR SETTINGS ]] 0 0 0 0 (unused)
+param ntsc [NTSC Colors] 1 0 1 1
+param TEMP [Color Temperature in Kelvins] 6500 1031 12047 72
+param gammaout [Gamma Out] 2.2 1 4 0.05
+param sat [Saturation] 1 0 2 0.01
+param boost1 [Boost Dark Colors] 1.45 1 2 0.05
+param boost2 [Boost Bright Colors] 1.25 1 2 0.05
+param gl [Glow Strength] 0.15 0 1 0.01
+param flick [Flicker Strength] 2 0 10 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

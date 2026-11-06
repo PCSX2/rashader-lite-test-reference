@@ -1,0 +1,33 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Push (12 bytes, FS):
+		User Parameter NOGAMMA
+		User Parameter MASKING
+		User Parameter BILINEAR
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+3 declared parameters
+param NOGAMMA [Interpolate in sRGB] 0 0 1 1
+param MASKING [8px Overscan Masking] 0 0 1 1
+param BILINEAR [Force Bilinear Filtering] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

@@ -1,0 +1,130 @@
+5 passes
+pass 0:
+	name:    encode_pass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Input Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter filter_taps
+		User Parameter lumacutoff
+		User Parameter chromacutoff
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (80 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		Pass 0 Output Size
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter postfilter_taps
+		User Parameter postfilter_chromacutoff
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter CURVATURE_toggle (FS)
+		User Parameter CRTgamma (FS)
+		User Parameter overscan_x (FS)
+		User Parameter overscan_y (FS)
+		User Parameter distance_cgwg
+		User Parameter radius
+		User Parameter tiltangle_x
+		User Parameter tiltangle_y
+		User Parameter cornersize (FS)
+		User Parameter cornersmooth (FS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+0 textures
+15 declared parameters
+param filter_taps [Filter Taps] 15 1 30 1
+param lumacutoff [Luma Cutoff] 0.9 0.1 1 0.05
+param chromacutoff [Chroma Cutoff] 0.3 0.1 1 0.05
+param postfilter_taps [Post-filter Taps] 15 1 30 1
+param postfilter_chromacutoff [Post-filter Chroma Cutoff] 0.3 0.1 1 0.05
+param CURVATURE_toggle [Curvature Toggle] 1 0 1 1
+param CRTgamma [CRT Gamma] 2.4 1 4 0.05
+param overscan_x [Overscan X] 1 0 2 0.01
+param overscan_y [Overscan Y] 1 0 2 0.01
+param distance_cgwg [Viewing Distance] 2 0.1 5 0.1
+param radius [Curvature Radius] 2 0.1 5 0.1
+param tiltangle_x [Tilt Angle X] 0 -1 1 0.05
+param tiltangle_y [Tilt Angle Y] 0 -1 1 0.05
+param cornersize [Corner Size] 0.02 0.0001 0.1 0.01
+param cornersmooth [Corner Smoothness] 800 0.8 2000 50
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 2*input x 1*input R16G16B16A16_SFLOAT (shared)
+		1: 2*input x 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 2*input x 1*input R16G16B16A16_SFLOAT for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 0
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

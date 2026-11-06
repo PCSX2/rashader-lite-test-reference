@@ -1,0 +1,104 @@
+6 passes
+pass 0:
+	name:    refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    scalefx_pass0
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 1: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (24 bytes, FS):
+		Pass 1 Output Size
+		User Parameter SFX_CLR
+		User Parameter SFX_SAA
+	Bound Textures:
+		FS 1: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 1: Pass 2 Output nearest clamp_to_border
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 3 Output Size
+		User Parameter SFX_SCN
+	Bound Textures:
+		FS 1: Pass 3 Output nearest clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 3
+	scale y: input 3
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 4 Output Size
+		User Parameter SFX_RAA
+	Bound Textures:
+		FS 1: Pass 4 Output nearest clamp_to_border
+		FS 2: Pass 0 Output nearest clamp_to_border
+0 textures
+4 declared parameters
+param SFX_CLR [ScaleFX Threshold] 0.5 0.01 1 0.01
+param SFX_SAA [ScaleFX Filter AA] 1 0 1 1 = 0
+param SFX_SCN [ScaleFX Filter Corners] 1 0 1 1
+param SFX_RAA [ScaleFX rAA Sharpness] 2 0 10 0.05
+
+1 explicit parameters:
+SFX_SAA
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	6 RTs:
+		0: 1*input for pass 0
+		1: 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 1*input R16G16B16A16_SFLOAT for pass 2
+		3: 1*input for pass 3
+		4: 1*input for pass 4
+		5: 3*input for pass 5
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4: RT: 4
+	Pass 5: RT: 5

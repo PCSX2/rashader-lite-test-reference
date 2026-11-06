@@ -1,0 +1,115 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (204 bytes, VS FS):
+		MVP
+		User Parameter blurx (FS)
+		User Parameter blury (FS)
+		User Parameter warpx (FS)
+		User Parameter warpy (FS)
+		User Parameter corner (FS)
+		User Parameter smoothness (FS)
+		User Parameter scanlow (FS)
+		User Parameter scanhigh (FS)
+		User Parameter beamlow (FS)
+		User Parameter beamhigh (FS)
+		User Parameter brightboost1 (FS)
+		User Parameter brightboost2 (FS)
+		User Parameter Shadowmask (FS)
+		User Parameter masksize (FS)
+		User Parameter MaskDark (FS)
+		User Parameter MaskLight (FS)
+		User Parameter slotmask (FS)
+		User Parameter slotwidth (FS)
+		User Parameter double_slot (FS)
+		User Parameter slotms (FS)
+		User Parameter GAMMA_OUT (FS)
+		User Parameter glow (FS)
+		User Parameter glow_str (FS)
+		User Parameter sat (FS)
+		User Parameter contrast (FS)
+		User Parameter nois (FS)
+		User Parameter WP (FS)
+		User Parameter inter (FS)
+		User Parameter vignette (FS)
+		User Parameter vpower (FS)
+		User Parameter vstr (FS)
+		User Parameter alloff (FS)
+		User Parameter postbr (FS)
+		User Parameter PRE_SCALE (FS)
+		User Parameter preserve (FS)
+	Push (72 bytes, FS):
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter rg
+		User Parameter rb
+		User Parameter gr
+		User Parameter gb
+		User Parameter br
+		User Parameter bg
+		User Parameter Downscale
+		User Parameter quality
+		User Parameter palette_fix
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+44 declared parameters
+param PRE_SCALE [Pre-Scale Sharpening] 1.5 1 4 0.1
+param blurx [Convergence X] 0.25 -4 4 0.05 = 0.85
+param blury [Convergence Y] -0.1 -4 4 0.05 = 0.05
+param warpx [  Curvature X] 0.03 0 0.12 0.01
+param warpy [  Curvature Y] 0.04 0 0.12 0.01
+param corner [  Corner size] 0.03 0 0.1 0.01
+param smoothness [  Border Smoothness] 400 100 600 5
+param inter [Interlacing Toggle] 1 0 1 1
+param Downscale [Interlacing Downscale Scanlines] 2 1 8 1
+param scanlow [Beam low] 6 1 15 1
+param scanhigh [Beam high] 8 1 15 1
+param beamlow [Scanlines dark] 1.45 0.5 2.5 0.05
+param beamhigh [Scanlines bright] 1.05 0.5 2.5 0.05 = 1.2
+param preserve [  Protect White On Masks] 0.98 0 1 0.01 = 0.7
+param brightboost1 [  Bright boost dark pixels] 1.25 0 3 0.05 = 1.45
+param brightboost2 [  Bright boost bright pixels] 1 0 3 0.05
+param glow [  Glow pixels per axis] 3 1 6 1 = 2
+param quality [  Glow quality] 1 0.25 4 0.05 = 0.7
+param glow_str [  Glow intensity] 0.3 0.0001 2 0.05 = 0.0001
+param nois [  Add Noise] 0 0 32 1 = 10
+param postbr [  Post Brightness] 1 0 2.5 0.02 = 1.04
+param palette_fix [Palette Fixes. Sega, PUAE Atari ST dark colors ] 0 0 2 1 = 1
+param Shadowmask [Mask Type] 0 -1 8 1 = 1
+param masksize [Mask Size] 1 1 2 1
+param MaskDark [Mask dark] 0.2 0 2 0.1
+param MaskLight [Mask light] 1.5 0 2 0.1
+param slotmask [Slot Mask Strength] 0 0 1 0.05
+param slotwidth [Slot Mask Width] 2 1 6 0.5
+param double_slot [Slot Mask Height: 2x1 or 4x1] 1 1 2 1
+param slotms [Slot Mask Size] 1 1 2 1
+param GAMMA_OUT [  Gamma Out] 2.25 0 4 0.05
+param sat [  Saturation] 1 0 2 0.05 = 1.1
+param contrast [  Contrast, 1.0:Off] 1 0 2 0.05 = 1.05
+param WP [  Color Temperature %] 0 -100 100 5 = 75
+param rg [  Red-Green Tint] 0 -1 1 0.005
+param rb [  Red-Blue Tint] 0 -1 1 0.005 = 0.07
+param gr [  Green-Red Tint] 0 -1 1 0.005
+param gb [  Green-Blue Tint] 0 -1 1 0.005 = 0.055
+param br [  Blue-Red Tint] 0 -1 1 0.005 = 0.155
+param bg [  Blue-Green Tint] 0 -1 1 0.005
+param vignette [Vignette On/Off] 0 0 1 1 = 1
+param vpower [Vignette Power] 0.15 0 1 0.01 = 0.12
+param vstr [Vignette strength] 40 0 50 1 = 48
+param alloff [Switch off shader] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

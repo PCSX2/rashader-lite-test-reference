@@ -1,0 +1,134 @@
+3 passes
+pass 0:
+	name:    stock
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	name:    blur
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (180 bytes, VS FS):
+		MVP
+		User Parameter BLACK (FS)
+		User Parameter RG (FS)
+		User Parameter RB (FS)
+		User Parameter GB (FS)
+		User Parameter POTATO (FS)
+		User Parameter SATURATION (FS)
+		User Parameter BRIGHTNESS_ (FS)
+		User Parameter bzl (FS)
+		User Parameter zoomx (FS)
+		User Parameter zoomy (FS)
+		User Parameter centerx (FS)
+		User Parameter centery (FS)
+		User Parameter vig (FS)
+		User Parameter ambient (FS)
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Push (68 bytes, FS):
+		User Parameter SCANLINE
+		User Parameter INTERLACE
+		User Parameter M_TYPE
+		User Parameter MSIZE
+		User Parameter SLOT
+		User Parameter SLOTW
+		User Parameter BGR
+		User Parameter Maskl
+		User Parameter Maskh
+		User Parameter CONV_R
+		User Parameter CONV_G
+		User Parameter CONV_B
+		User Parameter WARPX
+		User Parameter WARPY
+		User Parameter BR_DEP
+		User Parameter c_space
+		User Parameter REFLECT
+	Bound Textures:
+		FS 2: User Texture 0 (bezel) linear clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+		FS 4: Pass 0 Output linear clamp_to_border
+1 textures
+tex 0:
+	name:   bezel
+	path:   crt/shaders/crt-consumer/bezel.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+36 declared parameters
+param dummy1 [[ NTSC ]] 0 0 0 0 (unused)
+param SCANLINE [Scanline Weight] 0.3 0.2 0.6 0.05
+param INTERLACE [Interlacing On/Off] 1 0 1 1
+param bogus_msk [ [ MASK SETTINGS ] ] 0 0 0 0 (unused)
+param M_TYPE [Mask Type: -1:None, 0:CGWG, 1:RGB] 1 -1 1 1
+param MSIZE [Mask Size] 1 1 2 1
+param SLOT [Slot Mask On/Off] 1 0 1 1
+param SLOTW [Slot Mask Width] 3 2 3 1
+param BGR [Subpixels BGR/RGB] 0 0 1 1
+param Maskl [Mask Brightness Dark] 0.3 0 1 0.05
+param Maskh [Mask Brightness Bright] 0.75 0 1 0.05
+param bogus_geom [ [ GEOMETRY SETTINGS ] ] 0 0 0 0 (unused)
+param bzl [Bezel On/Off] 1 0 1 1
+param ambient [Ambient Light] 0.1 0 1 0.05
+param REFLECT [Reflection Strength] 0.6 0 1 0.02
+param zoomx [Zoom Image X] 0 -1 1 0.005
+param zoomy [Zoom Image Y] 0 -1 1 0.005
+param centerx [Image Center X] 0 -5 5 0.05
+param centery [Image Center Y] 0 -5 5 0.05
+param WARPX [Curvature Horizontal] 0.02 0 0.25 0.01
+param WARPY [Curvature Vertical] 0.01 0 0.25 0.01
+param vig [Vignette On/Off] 1 0 1 1
+param bogus_col [ [ COLOR SETTINGS ] ] 0 0 0 0 (unused)
+param BR_DEP [Scan/Mask Brightness Dependence] 0.2 0 0.333 0.01
+param c_space [Color Space: sRGB,PAL,NTSC-U,NTSC-J] 0 0 3 1
+param SATURATION [Saturation] 1 0 2 0.05
+param BRIGHTNESS_ [Brightness, Sega fix:1.06] 1 0 2 0.01
+param BLACK [Black Level] 0 -0.2 0.2 0.01
+param RG [Green <-to-> Red Hue] 0 -0.25 0.25 0.01
+param RB [Blue <-to-> Red Hue] 0 -0.25 0.25 0.01
+param GB [Blue <-to-> Green Hue] 0 -0.25 0.25 0.01
+param bogus_con [ [ CONVERGENCE SETTINGS ] ] 0 0 0 0 (unused)
+param CONV_R [Convergence Red X-Axis] 0 -1 1 0.05
+param CONV_G [Convergence Green X-axis] 0 -1 1 0.05
+param CONV_B [Convergence Blue X-Axis] 0 -1 1 0.05
+param POTATO [Potato Boost(Simple Gamma, adjust Mask)] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+		2: 1*input for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2

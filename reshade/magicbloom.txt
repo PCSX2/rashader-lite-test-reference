@@ -1,0 +1,303 @@
+12 passes
+pass 0:
+	name:    PreBloomPass
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest mirrored_repeat
+pass 1:
+	name:    tMagicBloom_1
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 1920
+	scale y: absolute 1080
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity
+		User Parameter fBloom_Threshold
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+pass 2:
+	name:    tMagicBloom_2
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 1440
+	scale y: absolute 810
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 1 Output linear mirrored_repeat
+pass 3:
+	name:    tMagicBloom_3
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 1080
+	scale y: absolute 607.5
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 2 Output linear mirrored_repeat
+pass 4:
+	name:    tMagicBloom_4
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 810
+	scale y: absolute 455.625
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 3 Output linear mirrored_repeat
+pass 5:
+	name:    tMagicBloom_5
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 607.5
+	scale y: absolute 341.719
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 4 Output linear mirrored_repeat
+pass 6:
+	name:    tMagicBloom_6
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 303.75
+	scale y: absolute 170.859
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 5 Output linear mirrored_repeat
+pass 7:
+	name:    tMagicBloom_7
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 151.875
+	scale y: absolute 85.4297
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 6 Output linear mirrored_repeat
+pass 8:
+	name:    tMagicBloom_8
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 75.9375
+	scale y: absolute 42.7148
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter fBloom_Intensity (unused)
+		User Parameter fBloom_Threshold (unused)
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 7 Output linear mirrored_repeat
+pass 9:
+	name:    tMagicBloom_Small
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  true
+	scale x: absolute 256
+	scale y: absolute 256
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter ApplyBloom
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+pass 10:
+	name:    tMagicBloom_Adapt
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  true
+	scale x: absolute 256
+	scale y: absolute 256
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, VS FS):
+		Pass  9 Output Size
+		Input Size
+		Pass 10 Output Size
+		FrameCount
+		User Parameter fAdapt_Speed (FS)
+		User Parameter fAdapt_Sensitivity
+		User Parameter f2Adapt_Clip_Min (FS)
+		User Parameter f2Adapt_Clip_Max (FS)
+		User Parameter ApplyBloom (FS)
+	Bound Textures:
+		FS 3: Pass  9 Output linear clamp_to_border
+		FS 4: Pass 10 Output History 1 linear clamp_to_border
+pass 11:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		FrameCount
+		User Parameter ApplyBloom
+		User Parameter fExposure
+		User Parameter iDebug
+		User Parameter fDirt_Intensity
+	Bound Textures:
+		FS  3: Pass  0 Output linear mirrored_repeat
+		FS  4: Pass  1 Output linear mirrored_repeat
+		FS  5: Pass  2 Output linear mirrored_repeat
+		FS  6: Pass  3 Output linear mirrored_repeat
+		FS  7: Pass  4 Output linear mirrored_repeat
+		FS  8: Pass  5 Output linear mirrored_repeat
+		FS  9: Pass  6 Output linear mirrored_repeat
+		FS 10: Pass  7 Output linear mirrored_repeat
+		FS 11: Pass  8 Output linear clamp_to_border
+		FS 12: Pass 10 Output linear clamp_to_border
+		FS 13: User Texture 0 (tMagicBloom_Dirt) nearest clamp_to_border
+1 textures
+tex 0:
+	name:   tMagicBloom_Dirt
+	path:   reshade/./shaders/magicbloom/MagicBloom_Dirt.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+11 declared parameters
+param MagicBloomTitle [[ MAGIC BLOOM ]] 0 0 0.001 0.001 (unused)
+param ApplyBloom [          Apply Bloom] 1 0 1 1
+param fBloom_Intensity [          Bloom Intensity] 1 0 10 0.1
+param fBloom_Threshold [          Bloom Threshold] 2 1 10 0.1
+param fExposure [          Exposure] 0.2 0 1 0.01
+param fAdapt_Sensitivity [          Adaptation Sensitivity] 1 0 3 0.01
+param f2Adapt_Clip_Min [          Adaptation Min] 0 0 3 0.01
+param f2Adapt_Clip_Max [          Adaptation Max] 1 0 3 0.01
+param fAdapt_Speed [          Adaptation Speed] 1 0.001 1 0.01
+param fDirt_Intensity [          Dirt Intensity] 0 0 1 0.01
+param iDebug [          Debug: Show Bloom Contribution] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	12 RTs:
+		 0: 1*viewport mipmapped for pass 0
+		 1: 1920 x 1080 R16G16B16A16_SFLOAT mipmapped for pass 1
+		 2: 1440 x 810 R16G16B16A16_SFLOAT mipmapped for pass 2
+		 3: 1080 x 607.5 R16G16B16A16_SFLOAT mipmapped for pass 3
+		 4: 810 x 455.625 R16G16B16A16_SFLOAT mipmapped for pass 4
+		 5: 607.5 x 341.719 R16G16B16A16_SFLOAT mipmapped for pass 5
+		 6: 303.75 x 170.859 R16G16B16A16_SFLOAT mipmapped for pass 6
+		 7: 151.875 x 85.4297 R16G16B16A16_SFLOAT mipmapped for pass 7
+		 8: 75.9375 x 42.7148 R16G16B16A16_SFLOAT mipmapped for pass 8
+		 9: 256 R32G32B32A32_SFLOAT mipmapped for pass 9
+		10: 256 R32G32B32A32_SFLOAT mipmapped for pass 10
+		11: 256 R32G32B32A32_SFLOAT mipmapped for pass 10
+	Pass  0:
+		RT: 0
+		No read transitions
+	Pass  1: RT: 1
+	Pass  2: RT: 2
+	Pass  3: RT: 3
+	Pass  4: RT: 4
+	Pass  5: RT: 5
+	Pass  6: RT: 6
+	Pass  7: RT: 7
+	Pass  8:
+		RT: 8
+		Write transition pass 8-9
+	Pass  9:
+		RT: 9
+		No read transitions
+		No write transitions
+	Pass 10:
+		RT: 10-11
+		Read transition pass 8-9
+	Pass 11:
+		RT: Output Framebuffer
+		No write transitions

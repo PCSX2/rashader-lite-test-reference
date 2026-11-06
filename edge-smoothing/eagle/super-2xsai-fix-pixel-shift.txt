@@ -1,0 +1,53 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (48 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+		User Parameter NNEDI_CSHIFT_PIXELS
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+0 textures
+4 declared parameters
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.44 0 1 0.01 = 0.5
+param JINC2_SINC [Sinc Param] 0.82 0 1 0.01 = 0.88
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0.5 0 1 0.1 = 0
+param NNEDI_CSHIFT_PIXELS [NNEDI Center Shift] 0.5 0 8 0.25
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 2*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

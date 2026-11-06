@@ -1,0 +1,79 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1280
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (116 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter NTSC_CRT_GAMMA (FS)
+		User Parameter NTSC_DISPLAY_GAMMA (FS)
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: absolute 640
+	scale y: viewport 1
+	UBO @ 0 (116 bytes, VS):
+		MVP
+		Pass 3 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+0 textures
+2 declared parameters
+param NTSC_CRT_GAMMA [NTSC CRT Gamma] 2.5 0 10 0.1
+param NTSC_DISPLAY_GAMMA [NTSC Display Gamma] 2.1 0 10 0.1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 640 x 1*input (shared)
+		1: 1280 x 1*input R16G16B16A16_SFLOAT for pass 0
+		2: 640 x 1*viewport for pass 2
+	Pass 0:
+		RT: 1
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 2
+	Pass 3: RT: 0

@@ -1,0 +1,37 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter Displacement
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (displacementMap) nearest clamp_to_border
+1 textures
+tex 0:
+	name:   displacementMap
+	path:   reshade/shaders/NormalsDisplacement/CurveNormals.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+1 declared parameters
+param Displacement [Displacement Factor] 20 0 60 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

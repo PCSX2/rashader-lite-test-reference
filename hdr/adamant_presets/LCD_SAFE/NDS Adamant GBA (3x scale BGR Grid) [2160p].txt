@@ -1,0 +1,161 @@
+5 passes
+pass 0:
+	name:    PASS1
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter response_time (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: Input History 1 nearest clamp_to_border
+		FS 4: Input History 2 nearest clamp_to_border
+		FS 5: Input History 3 nearest clamp_to_border
+		FS 6: Input History 4 nearest clamp_to_border
+		FS 7: Input History 5 nearest clamp_to_border
+		FS 8: Input History 6 nearest clamp_to_border
+		FS 9: Input History 7 nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter cell_scale (FS)
+		User Parameter triad_color_0_r (FS)
+		User Parameter triad_color_0_g (FS)
+		User Parameter triad_color_0_b (FS)
+		User Parameter triad_color_1_r (FS)
+		User Parameter triad_color_1_g (FS)
+		User Parameter triad_color_1_b (FS)
+		User Parameter triad_color_2_r (FS)
+		User Parameter triad_color_2_g (FS)
+		User Parameter triad_color_2_b (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter LCD_to_input_ratio (FS)
+		User Parameter bg_tint_r
+		User Parameter bg_tint_g
+		User Parameter bg_tint_b
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+		FS 4: User Texture 0 (BACKGROUND) nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter LCD_blending (FS)
+		User Parameter original_blending (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  A2B10G10R10_UNORM_PACK32
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (68 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		User Parameter hcrt_hdr
+		User Parameter MaxNits
+		User Parameter PaperWhiteNits
+		User Parameter content_gamut
+		User Parameter DisplayGamma
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+1 textures
+tex 0:
+	name:   BACKGROUND
+	path:   handheld/shaders/lcd-shader/background.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+30 parameters (29 declared)
+param response_time [LCD Response Time] 0.333 0 0.777 0.111 = 0
+param cell_scale [LCD Cell Scale] 1 1 5 1
+param triad_color_0_r [LCD Red Triad Color R] 1 0 1 0.1 = 0
+param triad_color_0_g [LCD Red Triad Color G] 0 0 1 0.1
+param triad_color_0_b [LCD Red Triad Color B] 1 0 1 0.1
+param triad_color_1_r [LCD Green Triad Color R] 1 0 1 0.1 = 0
+param triad_color_1_g [LCD Green Triad Color G] 1 0 1 0.1
+param triad_color_1_b [LCD Green Triad Color B] 0 0 1 0.1
+param triad_color_2_r [LCD Blue Triad Color R] 0 0 1 0.1 = 1
+param triad_color_2_g [LCD Blue Triad Color G] 1 0 1 0.1 = 0
+param triad_color_2_b [LCD Blue Triad Color B] 1 0 1 0.1 = 0
+param LCD_to_input_ratio [LCD to Input Ratio] 0.9 0 1 0.01 = 1
+param bg_tint_r [LCD Background Tint (Red)] 0 0 1 0.01
+param bg_tint_g [LCD Background Tint (Green)] 0 0 1 0.01
+param bg_tint_b [LCD Background Tint (Blue)] 0 0 1 0.01
+param LCD_blending [LCD Blending] 0.2 0 0.5 0.01 = 0
+param original_blending [Original Blending] 0.2 0 0.5 0.01 = 0
+param hcrt_hdr [Enable HDR] 1 0 1 1
+param MaxNits [Peak Luminance] 100 0 10000 10 = 440
+param PaperWhiteNits [Paper White Luminance] 100 0 10000 10 = 440
+param DisplayGamma [Display Gamma] 2.2 0 5 0.1 = 2
+param content_gamut [Content Color Gamut] 17 0 27 1 = 15
+param gamutsupport1 [    0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964] 0 0 0.0001 0.0001 (unused)
+param gamutsupport2 [    5:PAL | 6:Rec601 | 7:P22-J | 8:1970sRP] 0 0 0.0001 0.0001 (unused)
+param gamutsupport3 [    9:1980sRP | 10:AppleRGB | 11:PhilipsPC | 12:P22-80] 0 0 0.0001 0.0001 (unused)
+param gamutsupport4 [    13:P22-90 | 14:RPTV | 15:GBA | 16:PSP | 17:Rec709] 0 0 0.0001 0.0001 (unused)
+param gamutsupport5 [    18:AdobeRGB | 19:DSLite | 20:OGiPhone(PH) | 21:PSP3K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport6 [    22:DisplayP3 | 23:AMOLED(PH) | 24:PSV(PH) | 25:PSV2K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport7 [    26:Ex709 | 27:Rec2020] 0 0 0.0001 0.0001 (unused)
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	7 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*viewport (shared)
+		1: 1*viewport for pass 0
+		2: 1*viewport for pass 2
+	Pass 0:
+		RT: 1
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 2
+	Pass 3: RT: 0
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

@@ -1,0 +1,67 @@
+3 passes
+pass 0:
+	name:    xbrz_fs_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (84 bytes, VS FS):
+		MVP
+		User Parameter XBRZ_TOL (FS)
+		User Parameter XBRZ_DOM (FS)
+		User Parameter XBRZ_STEEP (FS)
+		User Parameter XBRZ_MINC (FS)
+		User Parameter XBRZ_DIAG (FS)
+	Push (32 bytes, FS):
+		Pass 0 Output Size
+		Pass 1 Output Size
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (48 bytes, FS):
+		Pass 1 Output Size
+		Pass 0 Output Size
+		Pass 2 Output Size
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+0 textures
+5 declared parameters
+param XBRZ_TOL [xBRZ: equal color tolerance (x/255)] 15 1 80 1
+param XBRZ_DOM [xBRZ: dominant direction threshold] 3.8 1 8 0.05
+param XBRZ_STEEP [xBRZ: steep/shallow line threshold] 3.2 1 6 0.1
+param XBRZ_MINC [xBRZ: minimum contrast to round a corner (x/255, 0 = off)] 0 0 80 2
+param XBRZ_DIAG [xBRZ: max color distance on the diagonal (0 = off)] 0 0 160 4
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

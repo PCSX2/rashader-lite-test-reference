@@ -1,0 +1,65 @@
+3 passes
+pass 0:
+	name:    ds_hybrid_view_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    Ref
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 2
+	scale y: viewport 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 2
+	scale y: viewport 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (44 bytes, VS FS):
+		Pass 0 Output Size
+		Pass 2 Output Size
+		User Parameter screen_toggle (FS)
+		User Parameter show_both_screens (FS)
+		User Parameter filter_small (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+0 textures
+4 declared parameters
+param bogus_ds_hybrid_view [[ DS Hybrid View Settings ]:] 0 0 0 0 (unused)
+param screen_toggle [          Large Screen Toggle] 0 0 1 1
+param show_both_screens [          Show Both Small Screens] 1 0 1 1
+param filter_small [          Filter Small Screens] 1 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*viewport for pass 0
+		1: 2*viewport for pass 1
+		2: 2*viewport for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2

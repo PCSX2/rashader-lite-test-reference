@@ -1,0 +1,135 @@
+5 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 8
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (116 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (nestable) nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 8
+	scale y: input 1
+	frame count mod: 32
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+		User Parameter signalResolution
+		User Parameter addNoise
+		User Parameter noiseStrength
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 8
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter combFilter (FS)
+		User Parameter phaseOffset (VS)
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter cropOverscan_x (VS)
+		User Parameter signalResolutionY (FS)
+		User Parameter signalResolutionI (FS)
+		User Parameter signalResolutionQ (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter noScanlines (FS)
+		User Parameter tvVerticalResolution (FS)
+		User Parameter blackLevel (FS)
+		User Parameter contrast (FS)
+		User Parameter gamma (FS)
+		User Parameter cropOverscan_y (VS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+1 textures
+tex 0:
+	name:   nestable
+	path:   nes_raw_palette/shaders/gtu-famicom/NesTable.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+15 declared parameters
+param signalResolution [Signal Resolution] 700 20 2000 10
+param addNoise [Add Noise] 0 0 1 1
+param noiseStrength [Noise Strength] 0 0 1 0.05
+param combFilter [comb filter] 0 0 1 1
+param phaseOffset [phase offset] 0 -0.5 0.5 0.01
+param cropOverscan_x [Crop Overscan X] 0 0 1 1
+param signalResolutionY [Signal Res Y] 200 20 500 10
+param signalResolutionI [Signal Res I] 125 20 350 10
+param signalResolutionQ [Signal Res Q] 125 20 350 10
+param noScanlines [No Scanlines] 0 0 1 1
+param tvVerticalResolution [TV Vert. Res] 250 20 1000 10
+param blackLevel [Black Level] 0.07 -0.3 0.3 0.01
+param contrast [Contrast] 1 0 2 0.1
+param gamma [Gamma] 1 0.5 1.5 0.01
+param cropOverscan_y [Crop Overscan Y] 0 0 1 1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 8*input x 1*input R16G16B16A16_SFLOAT (shared)
+		1: 8*input x 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 1*viewport x 1*input R16G16B16A16_SFLOAT for pass 3
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0
+	Pass 3: RT: 2
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

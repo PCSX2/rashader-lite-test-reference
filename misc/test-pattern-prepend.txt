@@ -1,0 +1,61 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (100 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter tp_test_pattern
+		User Parameter tp_test_pattern_split (unused)
+		User Parameter tp_split_brightness (unused)
+		User Parameter tp_bars_stepcount
+		User Parameter tp_bars_spacing
+		User Parameter tp_bars_genesis
+		User Parameter tp_spectrum_zoom
+		User Parameter tp_nespal_palette
+		User Parameter tp_univ_border_left
+		User Parameter tp_univ_border_right
+		User Parameter tp_univ_border_top
+		User Parameter tp_univ_border_bottom
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (tpAllPalettes) nearest clamp_to_border
+1 textures
+tex 0:
+	name:   tpAllPalettes
+	path:   misc/shaders/test-pattern/all_palettes.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+14 declared parameters
+param tp_dummy_header [=== Test pattern settings ===] 0 0 0 1 (unused)
+param tp_test_pattern [##### Test pattern selector #####] 0 0 8 1
+param tp_test_pattern_split [Toggle split mode] 1 0 1 1
+param tp_split_brightness [Split brightness] 1 0 1 0.025
+param tp_bars_stepcount [1-5: # steps (including black)] 16 2 256 1
+param tp_bars_spacing [1-5: Spacing] 0.35 0 1 0.05
+param tp_bars_genesis [1-5: Genesis/MegaDrive palette (limits # steps)] 0 0 1 1
+param tp_spectrum_zoom [7: Zoom key points (0=no zoom, 1=max zoom)] 0.5 0 1 0.1
+param tp_nespal_palette [8: NES palette (List in palettes_table.txt)] -1 -1 308 1
+param tp_univ_border_left [Border left] 0.1 0 1 0.01
+param tp_univ_border_right [Border right] 0.1 0 1 0.01
+param tp_univ_border_top [Border top] 0.1 0 1 0.01
+param tp_univ_border_bottom [Border bottom] 0.1 0 1 0.01
+param tp_dummy_footer [=== End test pattern settings ===] 0 0 0 1 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

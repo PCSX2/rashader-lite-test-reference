@@ -1,0 +1,74 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (72 bytes, VS):
+		MVP
+		User Parameter ia_FLIP_HORZ
+		User Parameter ia_FLIP_VERT
+	Push (108 bytes, VS FS):
+		Input Size
+		FrameCount
+		User Parameter ia_target_gamma (FS)
+		User Parameter ia_monitor_gamma (FS)
+		User Parameter ia_overscan_percent_x (VS)
+		User Parameter ia_overscan_percent_y (VS)
+		User Parameter ia_saturation (FS)
+		User Parameter ia_contrast (FS)
+		User Parameter ia_luminance (FS)
+		User Parameter ia_black_level (FS)
+		User Parameter ia_bright_boost (FS)
+		User Parameter ia_invert (FS)
+		User Parameter ia_R (FS)
+		User Parameter ia_G (FS)
+		User Parameter ia_B (FS)
+		User Parameter ia_ZOOM (VS)
+		User Parameter ia_XPOS (VS)
+		User Parameter ia_YPOS (VS)
+		User Parameter ia_TOPMASK (FS)
+		User Parameter ia_BOTMASK (FS)
+		User Parameter ia_LMASK (FS)
+		User Parameter ia_RMASK (FS)
+		User Parameter ia_GRAIN_STR (FS)
+		User Parameter ia_SHARPEN (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+24 declared parameters
+param ia_target_gamma [Target Gamma] 2.2 0.1 5 0.1
+param ia_monitor_gamma [Monitor Gamma] 2.2 0.1 5 0.1
+param ia_overscan_percent_x [Horizontal Overscan %] 0 -25 25 1
+param ia_overscan_percent_y [Vertical Overscan %] 0 -25 25 1
+param ia_saturation [Saturation] 1 0 5 0.1
+param ia_contrast [Contrast] 1 0 10 0.05
+param ia_luminance [Luminance] 1 0 2 0.1
+param ia_black_level [Black Level] 0 -0.3 0.3 0.01
+param ia_bright_boost [Brightness Boost] 0 -1 1 0.05
+param ia_invert [Invert Colors] 0 0 1 1
+param ia_R [Red Channel] 1 0 2 0.05
+param ia_G [Green Channel] 1 0 2 0.05
+param ia_B [Blue Channel] 1 0 2 0.05
+param ia_ZOOM [Zoom Factor] 1 0 4 0.01
+param ia_XPOS [X Modifier] 0 -2 2 0.005
+param ia_YPOS [Y Modifier] 0 -2 2 0.005
+param ia_TOPMASK [Overscan Mask Top] 0 0 1 0.0025
+param ia_BOTMASK [Overscan Mask Bottom] 0 0 1 0.0025
+param ia_LMASK [Overscan Mask Left] 0 0 1 0.0025
+param ia_RMASK [Overscan Mask Right] 0 0 1 0.0025
+param ia_GRAIN_STR [Film Grain] 0 0 72 6
+param ia_SHARPEN [Sharpen] 0 0 1 0.05
+param ia_FLIP_HORZ [Flip Horiz Axis] 0 0 1 1
+param ia_FLIP_VERT [Flip Vert Axis] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

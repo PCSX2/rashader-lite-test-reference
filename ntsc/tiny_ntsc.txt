@@ -1,0 +1,46 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (116 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+	Push (36 bytes, FS):
+		User Parameter comb
+		User Parameter taps
+		User Parameter lpf_w
+		User Parameter lpf_w_c
+		User Parameter y_lpf
+		User Parameter c_lpf
+		User Parameter ntsc_sat
+		User Parameter NINT_MOD
+		User Parameter D_CRAWL
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+9 declared parameters
+param NINT_MOD [NINTENDO Mode] 1 0 1 1
+param D_CRAWL [Dot Crawl] 1 0 1 1
+param comb [Comb Filter Strength] 0.4 0 1 0.05
+param taps [Filter Taps (slower)] 4 2 8 2
+param lpf_w [Blur Width Y] 0.5 0.25 2 0.05
+param lpf_w_c [Blur Width C] 1 0.25 4 0.05
+param y_lpf [Luma Low Pass (sharpness)] 0.25 0 0.5 0.01
+param c_lpf [Chroma Low Pass (bleed)] 0.15 0 1 0.01
+param ntsc_sat [Saturation] 0.8 0 3 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

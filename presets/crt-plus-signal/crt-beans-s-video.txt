@@ -1,0 +1,225 @@
+12 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Input Size
+		User Parameter YIQ
+	Bound Textures:
+		FS 1: Input nearest clamp_to_border
+pass 1:
+	name:    Filtered
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1024
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (32 bytes, FS):
+		Pass 0 Output Size
+		User Parameter Cutoff
+		User Parameter ICutoff
+		User Parameter QCutoff
+		User Parameter YIQ
+	Bound Textures:
+		FS 1: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1024
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (24 bytes, FS):
+		Pass 1 Output Size
+		User Parameter MaxSpotSize
+		User Parameter MinSpotSize
+	Bound Textures:
+		FS 1: Pass 1 Output nearest clamp_to_border
+pass 3:
+	name:    Scanlines
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, VS FS):
+		Pass 2 Output Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter MaxSpotSize (FS)
+		User Parameter MinSpotSize (unused)
+		User Parameter OddFieldFirst (FS)
+		User Parameter OverscanHorizontal (VS)
+		User Parameter OverscanVertical (VS)
+		User Parameter MaskType (FS)
+		User Parameter SubpixelMaskPattern (FS)
+		User Parameter SubpixelPattern (FS)
+		User Parameter DynamicMaskTriads (FS)
+	Bound Textures:
+		FS 1: Pass 2 Output nearest clamp_to_border
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.5
+	scale y: viewport 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (16 bytes, FS):
+		Pass 3 Output Size
+	Bound Textures:
+		FS 1: Pass 3 Output linear clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.25
+	scale y: viewport 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (16 bytes, FS):
+		Pass 4 Output Size
+	Bound Textures:
+		FS 1: Pass 4 Output linear clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.125
+	scale y: viewport 0.125
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (16 bytes, FS):
+		Pass 5 Output Size
+	Bound Textures:
+		FS 1: Pass 5 Output linear clamp_to_border
+pass 7:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.125
+	scale y: viewport 0.125
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 6 Output Size
+		User Parameter GlowSigma
+	Bound Textures:
+		FS 1: Pass 6 Output linear clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.125
+	scale y: viewport 0.125
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 7 Output Size
+		User Parameter GlowSigma
+	Bound Textures:
+		FS 1: Pass 7 Output linear clamp_to_border
+pass 9:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.25
+	scale y: viewport 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 8 Output linear clamp_to_border
+pass 10:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.5
+	scale y: viewport 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 9 Output linear clamp_to_border
+pass 11:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		User Parameter OutputGamma
+		Pass 10 Output Size
+		Pass  3 Output Size
+		FrameCount
+		User Parameter GlowSigma (unused)
+		User Parameter GlowAmount
+	Bound Textures:
+		FS 1: Pass 10 Output linear clamp_to_border
+		FS 2: Pass  3 Output linear clamp_to_border
+		FS 3: User Texture 0 (BlueNoiseTex) linear repeat
+1 textures
+tex 0:
+	name:   BlueNoiseTex
+	path:   crt/shaders/crt-beans/blue_noise.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+16 declared parameters
+param OutputGamma [Output gamma (0: sRGB, 1: 2.2 gamma)] 1 0 1 1
+param OverscanHorizontal [Horizontal overscan (proportion to crop)] 0 0 0.1 0.01
+param OverscanVertical [Vertical overscan (proportion to crop)] 0 0 0.1 0.01
+param MaxSpotSize [Maximum spot size (proportion of scanline)] 0.9 0.6 1 0.05
+param MinSpotSize [Minimum spot size (proportion of maximum)] 0.4 0.3 1 0.1
+param MaskType [Mask type (0: disabled, 1: subpixel, 2: dynamic)] 2 0 2 1
+param SubpixelPattern [Monitor subpixel pattern (0: RGB, 1: BGR)] 0 0 1 1
+param SubpixelMaskPattern [Subpixel mask width (pixels per triad)] 4 2 5 1
+param DynamicMaskTriads [Dynamic mask phosphor triads (per screen width)] 550 400 800 25
+param GlowSigma [Glow width (proportion of screen height)] 0.05 0.01 0.1 0.01
+param GlowAmount [Glow amount (mix ratio)] 0.04 0 0.1 0.005
+param YIQ [Composite (0: RGB, 1: YIQ/composite)] 0 0 1 1 = 1
+param Cutoff [RGB/Y bandwidth (MHz)] 4 0.6 6 0.2 = 3.6
+param ICutoff [I bandwidth (MHz)] 0.6 0.6 6 0.2 = 0.8
+param QCutoff [Q bandwidth (MHz)] 0.6 0.6 6 0.2 = 0.8
+param OddFieldFirst [Interlacing (0/1: bob/phase, 2: weave)] 0 0 2 1
+
+Execution plan:
+	0 input history
+	3 shared RTs
+	1 RTs transitioned after final pass
+	8 RTs:
+		0: 0.5*viewport R16G16B16A16_SFLOAT (shared)
+		1: 0.25*viewport R16G16B16A16_SFLOAT (shared)
+		2: 0.125*viewport R16G16B16A16_SFLOAT (shared)
+		3: 1*input R16G16B16A16_SFLOAT for pass 0
+		4: 1024 x 1*input R16G16B16A16_SFLOAT for pass 1
+		5: 1024 x 1*input R16G16B16A16_SFLOAT for pass 2
+		6: 1*viewport R16G16B16A16_SFLOAT for pass 3
+		7: 0.125*viewport R16G16B16A16_SFLOAT for pass 7
+	Pass  0:
+		RT: 3
+		No read transitions
+	Pass  1: RT: 4
+	Pass  2: RT: 5
+	Pass  3: RT: 6
+	Pass  4: RT: 0
+	Pass  5: RT: 1
+	Pass  6: RT: 2
+	Pass  7: RT: 7
+	Pass  8: RT: 2
+	Pass  9: RT: 1
+	Pass 10: RT: 0
+	Pass 11:
+		RT: Output Framebuffer
+		No write transitions

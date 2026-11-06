@@ -1,0 +1,57 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter Catmull_InputGamma (FS)
+		User Parameter C_ANTI_RINGING (FS)
+		User Parameter C_LINEAR_GAMMA (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_edge
+pass 1:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter Catmull_OutputGamma (FS)
+		User Parameter C_ANTI_RINGING (FS)
+		User Parameter C_LINEAR_GAMMA (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_edge
+0 textures
+5 declared parameters
+param CR_NONONO [CATMULL-ROM:] 0 0 1 1 (unused)
+param C_LINEAR_GAMMA [    Use Linear Gamma [ YES | NO ]] 0 0 1 1
+param Catmull_InputGamma [    Input Gamma] 2.4 1 3 0.05
+param Catmull_OutputGamma [    Output Gamma] 2.2 1 3 0.05
+param C_ANTI_RINGING [    Catmull-Rom Anti-Ringing [ OFF | ON ]] 1 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input x 1*viewport R8G8B8A8_SRGB for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

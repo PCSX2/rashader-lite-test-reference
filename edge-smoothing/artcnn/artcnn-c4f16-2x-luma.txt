@@ -1,0 +1,221 @@
+12 passes
+pass 0:
+	name:    artcnn_yuv
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_edge
+pass 1:
+	name:    conv2d
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 0 Output Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_edge
+pass 2:
+	name:    conv2d_1
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 1 Output Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_edge
+pass 3:
+	name:    conv2d_2
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 2 Output Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_edge
+pass 4:
+	name:    conv2d_3
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 3 Output Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_edge
+pass 5:
+	name:    conv2d_4
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 4 Output Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_edge
+pass 6:
+	name:    conv2d_5
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 5 Output Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_edge
+pass 7:
+	name:    conv2d_6
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 1 Output Size
+		Pass 7 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_edge
+		FS 3: Pass 6 Output nearest clamp_to_edge
+pass 8:
+	name:    artcnn_luma
+	wrap:    clamp_to_edge
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 7 Output Size
+		Pass 8 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 7 Output nearest clamp_to_edge
+pass 9:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 8 Output Size
+		Pass 0 Output Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_edge
+pass 10:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 9 Output nearest clamp_to_edge
+		FS 3: Pass 8 Output nearest clamp_to_edge
+pass 11:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 10 Output nearest clamp_to_edge
+0 textures
+3 declared parameters
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.44 0 1 0.01
+param JINC2_SINC [Sinc Param] 0.82 0 1 0.01
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0.5 0 1 0.1
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	7 RTs:
+		0: 2*input R16G16B16A16_SFLOAT (shared)
+		1: 2*input R16G16B16A16_SFLOAT (shared)
+		2: 1*input for pass 0
+		3: 2*input R16G16B16A16_SFLOAT for pass 1
+		4: 1*input R16G16B16A16_SFLOAT for pass 7
+		5: 2*input for pass 9
+		6: 2*input for pass 10
+	Pass  0:
+		RT: 2
+		No read transitions
+	Pass  1: RT: 3
+	Pass  2: RT: 0
+	Pass  3: RT: 1
+	Pass  4: RT: 0
+	Pass  5: RT: 1
+	Pass  6: RT: 0
+	Pass  7: RT: 4
+	Pass  8:
+		RT: 1
+		Write transition pass 8-9
+	Pass  9:
+		RT: 5
+		No read transitions
+		No write transitions
+	Pass 10:
+		RT: 6
+		Read transition pass 8-9
+	Pass 11:
+		RT: Output Framebuffer
+		No write transitions

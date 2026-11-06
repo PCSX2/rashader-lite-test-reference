@@ -1,0 +1,197 @@
+6 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter intensity
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 4
+	UBO @ 0 (148 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter quality (VS)
+		User Parameter ntsc_sat (VS)
+		User Parameter cust_fringing (VS)
+		User Parameter cust_artifacting (VS)
+		User Parameter ntsc_bright (VS)
+		User Parameter ntsc_scale (VS)
+		User Parameter ntsc_fields (VS)
+		User Parameter ntsc_phase (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 2
+	UBO @ 0 (132 bytes, VS FS):
+		MVP
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		User Parameter linearize (FS)
+		User Parameter ntsc_scale (FS)
+		User Parameter ntsc_phase (FS)
+		User Parameter chroma_scale (FS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter SM_MODE
+		User Parameter SM_RANGE
+		User Parameter SM_PWR
+		User Parameter SM_STRMIN
+		User Parameter SM_STRMAX
+		User Parameter SM_CUTLO
+		User Parameter SM_CUTHI
+		User Parameter SM_DEBUG
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter SHARPEN
+		User Parameter CONTR
+		User Parameter DETAILS
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 2
+	UBO @ 0 (96 bytes, VS FS):
+		MVP
+		Pass 5 Output Size
+		Pass 4 Output Size
+	Push (92 bytes, VS FS):
+		FrameCount
+		User Parameter CRTgamma (FS)
+		User Parameter monitorgamma (FS)
+		User Parameter d
+		User Parameter R
+		User Parameter cornersize (FS)
+		User Parameter cornersmooth (FS)
+		User Parameter x_tilt (VS)
+		User Parameter y_tilt (VS)
+		User Parameter overscan_x (FS)
+		User Parameter overscan_y (FS)
+		User Parameter mask_type (FS)
+		User Parameter DOTMASK (FS)
+		User Parameter DOTMASK_brightboost (FS)
+		User Parameter SHARPER (VS)
+		User Parameter scanline_weight (FS)
+		User Parameter CURVATURE (FS)
+		User Parameter interlace_detect
+		User Parameter lum (FS)
+		User Parameter invert_aspect
+		User Parameter vertical_scanlines
+		User Parameter xsize
+		User Parameter ysize
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+0 textures
+44 declared parameters
+param intensity [NTSC Intensity] 1 0 1 0.05 = 0
+param quality [NTSC Preset (Svideo=0 Composite=1 RF=2 Custom=-1)] 1 -1 2 1 = -1
+param ntsc_fields [NTSC Merge Fields] 0 0 1 1
+param ntsc_phase [NTSC Phase: Auto | 2 phase | 3 phase] 1 1 3 1
+param ntsc_scale [NTSC Resolution Scaling] 1 0.2 3 0.05
+param ntsc_sat [NTSC Color Saturation] 1 0 2 0.01
+param ntsc_bright [NTSC Brightness] 1 0 1.5 0.01
+param cust_fringing [NTSC Custom Fringing Value] 0 0 5 0.1 = 1
+param cust_artifacting [NTSC Custom Artifacting Value] 0 0 5 0.1 = 1
+param chroma_scale [NTSC Chroma Scaling] 1 1 4 0.2
+param linearize [NTSC Linearize Output Gamma] 0 0 1 1
+param SM_MODE [SmartMorph Dilation / Erosion] 0 0 1 1
+param SM_RANGE [SmartMorph Range 0-multi 1-hor 2-vert] 0 0 2 1 = 2
+param SM_PWR [SmartMorph Luma Exponent] 0.5 0 10 0.1 = 0.7
+param SM_STRMIN [SmartMorph MIN Strength] 0 0 1 0.01
+param SM_STRMAX [SmartMorph MAX Strength] 1 0 1 0.01
+param SM_CUTLO [SmartMorph LO Contrast Cutoff] 0 0 1 0.01
+param SM_CUTHI [SmartMorph HI Contrast Cutoff] 1 0 1 0.01
+param SM_DEBUG [SmartMorph Adjust View] 0 0 1 1
+param SHARPEN [Sharpen strength] 1 0 2 0.05
+param CONTR [Ammount of sharpening] 0.07 0 0.25 0.01 = 0.15
+param DETAILS [Details sharpened ] 1 0 1 0.05
+param CRTgamma [CRTGeom Target Gamma] 2.4 0.1 5 0.1 = 2.2
+param monitorgamma [CRTGeom Monitor Gamma] 2.2 0.1 5 0.1
+param d [CRTGeom Distance] 1.5 0.1 3 0.1 = 1.5
+param CURVATURE [CRTGeom Curvature Toggle] 1 0 1 1 = 1
+param invert_aspect [CRTGeom Curvature Aspect Inversion] 0 0 1 1
+param R [CRTGeom Curvature Radius] 2 0.1 10 0.1 = 1.8
+param cornersize [CRTGeom Corner Size] 0.03 0.001 1 0.005 = 0.0155
+param cornersmooth [CRTGeom Corner Smoothness] 1000 80 2000 100
+param x_tilt [CRTGeom Horizontal Tilt] 0 -0.5 0.5 0.05
+param y_tilt [CRTGeom Vertical Tilt] 0 -0.5 0.5 0.05 = -0.05
+param overscan_x [CRTGeom Horiz. Overscan %] 100 -125 125 0.5
+param overscan_y [CRTGeom Vert. Overscan %] 100 -125 125 0.5
+param mask_type [CRTGeom Mask Pattern] 1 1 20 1 = 9
+param DOTMASK [CRTGeom Mask strength] 0.3 0 1 0.05 = 0.3
+param DOTMASK_brightboost [CRTGeom Mask brightness boost] 0 0 1 0.05
+param SHARPER [CRTGeom Sharpness] 1 1 3 1
+param scanline_weight [CRTGeom Scanline Weight] 0.3 0.1 0.5 0.05 = 0.25
+param vertical_scanlines [CRTGeom Vertical Scanlines] 0 0 1 1 = 1
+param lum [CRTGeom Luminance] 0 0 1 0.01 = 0.08
+param interlace_detect [CRTGeom Interlacing Simulation] 1 0 1 1 = 0
+param xsize [Simulated Width (0==Auto)] 0 0 1920 16
+param ysize [Simulated Height (0==Auto)] 0 0 1080 16
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*input x 2*input (shared)
+		1: 1*input x 2*input (shared)
+		2: 1*input for pass 0
+		3: 1*input x 4*input R16G16B16A16_SFLOAT for pass 1
+	Pass 0:
+		RT: 2
+		No read transitions
+	Pass 1: RT: 3
+	Pass 2: RT: 0
+	Pass 3: RT: 1
+	Pass 4: RT: 0
+	Pass 5: RT: 1

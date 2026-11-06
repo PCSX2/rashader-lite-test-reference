@@ -1,0 +1,36 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Pass 0 Output Size
+		User Parameter GIN
+		User Parameter GOUT
+		User Parameter Y
+		User Parameter I
+		User Parameter Q
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+5 declared parameters
+param GIN [NaturalVision Gamma In] 2.2 0 10 0.05
+param GOUT [NaturalVision Gamma Out] 2.2 0 10 0.05
+param Y [NaturalVision Luminance] 1.1 0 10 0.01
+param I [NaturalVision Orange-Cyan] 1.1 0 10 0.01
+param Q [NaturalVision Magenta-Green] 1.1 0 10 0.01
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

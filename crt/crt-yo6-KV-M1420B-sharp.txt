@@ -1,0 +1,81 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: absolute 439
+	scale y: absolute 233
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_edge
+pass 1:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: absolute 1684
+	scale y: absolute 1329
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_edge
+		FS 3: User Texture 0 (TEX_CRT) nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+1 textures
+tex 0:
+	name:   TEX_CRT
+	path:   crt/shaders/crt-yo6/KV-M1420B.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+3 declared parameters
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.44 0 1 0.01 = 0.44
+param JINC2_SINC [Sinc Param] 0.82 0 1 0.01 = 0.82
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0.5 0 1 0.1 = 0.5
+
+3 explicit parameters:
+JINC2_WINDOW_SINC
+JINC2_SINC
+JINC2_AR_STRENGTH
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 439 x 233 for pass 0
+		1: 1684 x 1329 for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

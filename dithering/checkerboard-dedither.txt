@@ -1,0 +1,96 @@
+4 passes
+pass 0:
+	name:    LinearGamma
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter CD_BLEND_OPTION (unused)
+		User Parameter UseGamma
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter CD_BLEND_OPTION
+		User Parameter CD_BLEND_LEVEL
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter CD_BLEND_LEVEL
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter CD_MITIG_NEIGHBRS
+		User Parameter CD_MITIG_LINES
+		User Parameter CD_ADJUST_VIEW
+		User Parameter UseGamma
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+0 textures
+6 declared parameters
+param CD_BLEND_OPTION [CHECKERBOARD-DEDITHER: [ OFF | ON ]] 1 0 1 1
+param UseGamma [    Gamma Slider] 1 0 1 0.1
+param CD_BLEND_LEVEL [    Blend Level] 1 0 1 0.1
+param CD_MITIG_NEIGHBRS [    Mitigate Errors (neighbors)] 1 0 4 1
+param CD_MITIG_LINES [    Mitigate Errors (regions)] 0 0 1 1
+param CD_ADJUST_VIEW [    Adjust View] 0 0 1 1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input (shared)
+		1: 1*input for pass 0
+		2: 1*input for pass 2
+	Pass 0:
+		RT: 1
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 2
+	Pass 3: RT: 0

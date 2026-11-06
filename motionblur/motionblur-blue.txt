@@ -1,0 +1,33 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: Input History 1 nearest clamp_to_border
+		FS 4: Input History 2 nearest clamp_to_border
+		FS 5: Input History 3 nearest clamp_to_border
+		FS 6: Input History 4 nearest clamp_to_border
+		FS 7: Input History 5 nearest clamp_to_border
+		FS 8: Input History 6 nearest clamp_to_border
+		FS 9: Input History 7 nearest clamp_to_border
+0 textures
+0 parameters
+
+Execution plan:
+	7 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

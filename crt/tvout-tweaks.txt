@@ -1,0 +1,40 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter TVOUT_RESOLUTION
+		User Parameter TVOUT_COMPOSITE_CONNECTION
+		User Parameter TVOUT_TV_COLOR_LEVELS
+		User Parameter TVOUT_RESOLUTION_Y
+		User Parameter TVOUT_RESOLUTION_I
+		User Parameter TVOUT_RESOLUTION_Q
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+6 declared parameters
+param TVOUT_RESOLUTION [TVOut Signal Resolution] 256 0 1024 32
+param TVOUT_COMPOSITE_CONNECTION [TVOut Composite Enable] 0 0 1 1
+param TVOUT_TV_COLOR_LEVELS [TVOut TV Color Levels Enable] 0 0 1 1
+param TVOUT_RESOLUTION_Y [TVOut Luma (Y) Resolution] 256 0 1024 32
+param TVOUT_RESOLUTION_I [TVOut Chroma (I) Resolution] 83.2 0 256 8
+param TVOUT_RESOLUTION_Q [TVOut Chroma (Q) Resolution] 25.6 0 256 8
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

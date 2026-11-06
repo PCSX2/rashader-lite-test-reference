@@ -1,0 +1,62 @@
+2 passes
+pass 0:
+	name:    FSR_EASU
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_edge
+pass 1:
+	name:    FSR_RCAS
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter FSR_SHARPENING
+		User Parameter FSR_FILMGRAIN
+		User Parameter FSR_GRAINCOLOR
+		User Parameter FSR_GRAINPDF
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_edge
+0 textures
+4 declared parameters
+param FSR_SHARPENING [FSR RCAS Sharpening Amount (Lower = Sharper)] 0.2 0 2 0.1 = 0.3
+param FSR_FILMGRAIN [FSR LFGA Film Grain Intensity] 0.3 0 2 0.02 = 0.3
+param FSR_GRAINCOLOR [FSR LFGA Film Grain Color: Gray | RGB] 1 0 1 1 = 1
+param FSR_GRAINPDF [FSR LFGA Grain PDF Curve (0.5 = Triangular, Lower = Gaussian)] 0.3 0.1 0.5 0.05 = 0.3
+
+4 explicit parameters:
+FSR_SHARPENING
+FSR_FILMGRAIN
+FSR_GRAINCOLOR
+FSR_GRAINPDF
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*viewport for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

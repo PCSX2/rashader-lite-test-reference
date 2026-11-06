@@ -1,0 +1,32 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (96 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter gamma (FS)
+		User Parameter shine (FS)
+		User Parameter blend (FS)
+		User Parameter soft (VS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+4 declared parameters
+param gamma [Dot Gamma] 2.4 0 5 0.05
+param shine [Dot Shine] 0.05 0 0.5 0.01
+param blend [Dot Blend] 0.65 0 1 0.01
+param soft [Dot Soft] 0 0 1 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

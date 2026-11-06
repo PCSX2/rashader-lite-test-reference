@@ -1,0 +1,262 @@
+5 passes
+pass 0:
+	name:    PixelShadowCache
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  false
+	scale x: input 3.1
+	scale y: input 1.1
+	UBO @ 0 (156 bytes, VS FS):
+		MVP
+		Input Size
+		FinalViewportSize
+		Gyroscope
+		Accelerometer
+		AccelerometerRest
+		User Parameter PT_BRIGHTNESS_MODE (FS)
+		User Parameter PT_SHADOW_EDGE_ENABLE (FS)
+		User Parameter PT_SHADOW_FAST_BLUR (FS)
+		User Parameter PT_SHADOW_BLUR
+	Push (48 bytes, VS FS):
+		Pass 0 Output Size
+		User Parameter PT_ACCEL_ENABLE (VS)
+		User Parameter PT_ACCEL_SENSITIVITY (VS)
+		User Parameter PT_SHADOW_MOTION (VS)
+		User Parameter PT_SHADOW_MAX_OFFSET (VS)
+		User Parameter PT_SHADOW_MOTION_X (VS)
+		User Parameter PT_SHADOW_MOTION_Y (VS)
+		User Parameter PT_SHADOW_OFFSET_X (VS)
+		User Parameter PT_SHADOW_OFFSET_Y (VS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    LCDInput
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (96 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter PT_GRID (FS)
+		User Parameter BRIGHTEN_SCANLINES (FS)
+		User Parameter BRIGHTEN_LCD (FS)
+		User Parameter PT_GRID_BRIGHTNESS (FS)
+	Push (16 bytes, FS):
+		Pass 1 Output Size
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 2:
+	name:    FilmNoiseCache
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  false
+	scale x: absolute 128
+	scale y: absolute 128
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (16 bytes, FS):
+		Pass 2 Output Size
+pass 3:
+	name:    LightField
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 256
+	scale y: absolute 256
+	UBO @ 0 (188 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Gyroscope
+		Accelerometer
+		AccelerometerRest
+		User Parameter PT_RAINBOW_COLORS (FS)
+		User Parameter PT_HIDE_CONTENT (unused)
+		User Parameter PT_SUNLIGHT_ENABLE (FS)
+		User Parameter PT_GLARE_INTENSITY (FS)
+		User Parameter PT_GLARE_SIZE (FS)
+		User Parameter PT_REFLECT_ENABLE (unused)
+		User Parameter PT_REFLECT_INTENSITY (unused)
+		User Parameter PT_REFLECT_SPREAD (unused)
+		User Parameter PT_REFLECT_BIAS (unused)
+		User Parameter PT_REFLECT_WARM (unused)
+		User Parameter PT_RAINBOW_INTENSITY (FS)
+		User Parameter PT_FILM_TUNING (FS)
+		User Parameter PT_LIGHT_SPREAD (FS)
+		User Parameter PT_FILM_NOISE (FS)
+		User Parameter PT_FILM_SCALE (FS)
+		User Parameter PT_LIGHT_HEIGHT (FS)
+	Push (68 bytes, VS FS):
+		Pass 2 Output Size
+		Pass 3 Output Size
+		User Parameter PT_ENABLE (FS)
+		User Parameter PT_BRIGHTNESS_MODE (unused)
+		User Parameter PT_RAINBOW_ENABLE (FS)
+		User Parameter PT_GLARE_ENABLE (FS)
+		User Parameter PT_LIGHT_RANGE (VS)
+		User Parameter PT_LIGHT_X (VS)
+		User Parameter PT_LIGHT_Y (VS)
+		User Parameter PT_ACCEL_ENABLE (VS)
+		User Parameter PT_ACCEL_SENSITIVITY (VS)
+	Bound Textures:
+		FS 4: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    Pixel_Transparency
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: absolute 256
+	scale y: absolute 256
+	UBO @ 0 (228 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter PT_GRID (FS)
+		User Parameter BRIGHTEN_SCANLINES (FS)
+		User Parameter BRIGHTEN_LCD (FS)
+		User Parameter PT_GRID_BRIGHTNESS (FS)
+		Gyroscope
+		Accelerometer
+		AccelerometerRest
+		User Parameter PT_HIDE_CONTENT (FS)
+		User Parameter PT_PALETTE
+		User Parameter PT_PALETTE_INTENSITY (FS)
+		User Parameter PT_BACKING_BRIGHTNESS (FS)
+		User Parameter PT_POLARIZER (FS)
+		User Parameter PT_POLARIZER_TINT
+		User Parameter PT_SATURATION (FS)
+		User Parameter PT_HIGHLIGHTS (FS)
+		User Parameter PT_WHITE_BOOST (FS)
+		User Parameter PT_WHITE_TRANSPARENCY (FS)
+		User Parameter PT_GRID_COLOR_MIX (FS)
+		User Parameter PT_GRID_WHITE_MIX (FS)
+		User Parameter PT_PAPER_NOISE_FAST (FS)
+		User Parameter PT_SHADOW_EDGE_ENABLE (unused)
+		User Parameter PT_SUNLIGHT_ENABLE (FS)
+		User Parameter PT_RAINBOW_INTENSITY (FS)
+		User Parameter PT_GLARE_INTENSITY (FS)
+		User Parameter PT_REFLECT_ENABLE (FS)
+		User Parameter PT_REFLECT_INTENSITY (FS)
+		User Parameter PT_REFLECT_SPREAD (FS)
+		User Parameter PT_REFLECT_BIAS (FS)
+		User Parameter PT_REFLECT_WARM (FS)
+	Push (124 bytes, VS FS):
+		Pass 3 Output Size
+		Pass 4 Output Size
+		User Parameter PT_ACCEL_ENABLE (VS)
+		User Parameter PT_ACCEL_SENSITIVITY (VS)
+		User Parameter PT_SHADOW_MOTION (VS)
+		User Parameter PT_SHADOW_MAX_OFFSET (VS)
+		User Parameter PT_SHADOW_MOTION_X (VS)
+		User Parameter PT_SHADOW_MOTION_Y (VS)
+		User Parameter PT_SHADOW_OFFSET_X (VS)
+		User Parameter PT_SHADOW_OFFSET_Y (VS)
+		User Parameter PT_ENABLE (FS)
+		User Parameter PT_BRIGHTNESS_MODE (FS)
+		User Parameter PT_SHADOW_ENABLE (FS)
+		User Parameter PT_SHADOW_BLUR (VS)
+		User Parameter PT_SHADOW_OPACITY (FS)
+		User Parameter PT_THRESHOLD (FS)
+		User Parameter PT_SHADOW_FAST_BLUR (unused)
+		User Parameter PT_PIXEL_MODE (FS)
+		User Parameter PT_BASE_ALPHA (FS)
+		User Parameter PT_DEFER_DITHER (unused)
+		User Parameter PT_RAINBOW_ENABLE (FS)
+		User Parameter PT_GLARE_ENABLE (FS)
+		User Parameter PT_LIGHT_RANGE (VS)
+		User Parameter PT_LIGHT_X (VS)
+		User Parameter PT_LIGHT_Y (VS)
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Input nearest clamp_to_border
+		FS 4: Pass 0 Output nearest clamp_to_border
+		FS 5: Pass 3 Output linear clamp_to_edge
+0 textures
+60 declared parameters
+param PT_ENABLE [=== Pixel Transparency v3.0 === (OFF/ON)] 1 0 1 1
+param PT_HIDE_CONTENT [ *  More grid styles in presets/pixel_transparency/] 0 0 2 1
+param PT_DEFER_DITHER [ *  Turn ON Core > Color Correction & Interframe Blending] 0 0 1 1 = 1
+param NOTE3 [ *  Motion enabled on latest RetroArch nightly build.] 0 0 1 1 (unused)
+param SECTION1 [== COLOR ==] 0 0 1 1 (unused)
+param PT_PALETTE [      ↳ Backing tint (0=OFF, 1/2=Warm, 3/4=Neutral)] 3 0 4 1
+param PT_PALETTE_INTENSITY [          ↳ Intensity] 1 0 2 0.05
+param PT_BACKING_BRIGHTNESS [          ↳ Brightness] 0.48 0.2 0.65 0.01
+param PT_POLARIZER [      ↳ Front polarizer tint (OFF/ON)] 1 0 1 1
+param PT_POLARIZER_TINT [          ↳ Intensity] 1 0 2 0.05
+param PT_SATURATION [      ↳ Color saturation] 1 0.5 1.5 0.05
+param PT_HIGHLIGHTS [      ↳ Pixel brightness (0=OFF, -Dim / +Bright)] 0.05 -1 1 0.01
+param SECTION2 [== TRANSPARENCY ==] 0 0 1 1 (unused)
+param PT_PIXEL_MODE [      ↳ Transparent pixels (0=White only, 1=Bright, 2=All)] 1 0 2 1
+param PT_BASE_ALPHA [          ↳ Transparency amount] 0.2 0 1 0.01
+param PT_THRESHOLD [      ↳ White pixel detection threshold] 0.9 0 1 0.01
+param PT_WHITE_BOOST [      ↳ Boost white pixel transparency (OFF/ON)] 0 0 1 1
+param PT_WHITE_TRANSPARENCY [          ↳ Boost amount] 0.5 0 1 0.01
+param PT_BRIGHTNESS_MODE [      ↳ Brightness mode (Simple / Natural)] 1 0 1 1
+param PT_SHADOW_ENABLE [== SHADOWS == (OFF/ON)] 1 0 1 1
+param PT_SHADOW_EDGE_ENABLE [      ↳ Screen edge shadow (OFF/ON)] 1 0 1 1
+param PT_SHADOW_MOTION [      ↳ Motion (OFF/ON) ] 1 0 1 1
+param PT_SHADOW_MAX_OFFSET [          ↳ Max offset] 2 0 30 0.5
+param PT_SHADOW_MOTION_X [          ↳ Neutral X] 2 -30 30 0.5
+param PT_SHADOW_MOTION_Y [          ↳ Neutral Y] 2 -30 30 0.5
+param PT_SHADOW_OFFSET_X [      ↳ X offset] 3 -30 30 0.5
+param PT_SHADOW_OFFSET_Y [      ↳ Y offset] 3 -30 30 0.5
+param PT_SHADOW_OPACITY [      ↳ Opacity] 0.5 0 1 0.01
+param PT_SHADOW_BLUR [      ↳ Blur] 2 0 5 0.1
+param PT_ACCEL_ENABLE [== MOTION == (OFF/ON)] 1 0 1 1
+param PT_ACCEL_SENSITIVITY [      ↳ Tilt sensitivity] 1 0.1 5 0.05
+param SECTION_PERF [== PERFORMANCE ==] 0 0 1 1 (unused)
+param PT_PAPER_NOISE_FAST [      ↳ Background texture (0=Fast, 1=Full)] 1 0 1 1
+param PT_SHADOW_FAST_BLUR [      ↳ Shadow blur (Fast / Smooth)] 1 0 1 1
+param PT_GRID [== GRID - LCD1x == (0=Soft, 1=Accurate)] 0 0 1 1
+param BRIGHTEN_SCANLINES [      ↳ Brighten scanlines] 16 1 32 0.5
+param BRIGHTEN_LCD [      ↳ Brighten LCD] 4 1 12 0.1
+param PT_GRID_BRIGHTNESS [      ↳ Line brightness (0=Dark, 1=Light)] 0 0 1 0.05
+param PT_GRID_COLOR_MIX [      ↳ Line visibility on color pixels (Soft only)] 0 0 1 0.05
+param PT_GRID_WHITE_MIX [      ↳ Line visibility on white pixels (Soft only)] 0 0 1 0.05
+param PT_SUNLIGHT_ENABLE [== SUNLIGHT SHIMMER == (OFF/ON)] 1 0 1 1
+param PT_GLARE_ENABLE [      ↳ Glare (OFF/ON)] 1 0 1 1
+param PT_GLARE_INTENSITY [          ↳ Strength] 0.15 0 1 0.05
+param PT_GLARE_SIZE [          ↳ Spread] 0.25 0.05 1 0.05
+param PT_RAINBOW_ENABLE [      ↳ Rainbow shimmer (OFF/ON)] 1 0 1 1
+param PT_RAINBOW_INTENSITY [          ↳ Intensity] 0.15 0 1 0.01
+param PT_FILM_TUNING [          ↳ Color shift] 1 0.5 2 0.05
+param PT_LIGHT_SPREAD [          ↳ Band density] 1.8 0.5 4 0.1
+param PT_FILM_NOISE [          ↳ Film splotchiness] 0.5 0 1 0.05
+param PT_FILM_SCALE [          ↳ Splotch size] 0.6 0.1 3 0.05
+param PT_RAINBOW_COLORS [          ↳ Colors (3=Fast, 7=Full)] 7 3 7 2
+param PT_REFLECT_ENABLE [      ↳ Reflection (OFF/ON)] 0 0 1 1
+param PT_REFLECT_INTENSITY [          ↳ Strength] 0.08 0 0.5 0.01
+param PT_REFLECT_SPREAD [          ↳ Spread (lower = sharper)] 0.6 0.1 1 0.05
+param PT_REFLECT_BIAS [          ↳ Ambient floor] 0.02 0 0.2 0.005
+param PT_REFLECT_WARM [          ↳ Warm tint] 0.3 0 1 0.05
+param PT_LIGHT_HEIGHT [      ↳ Light source distance (0=Flat, 1=Far)] 0 0 1 0.05
+param PT_LIGHT_RANGE [          ↳ Tilt range] 0.6 0 2 0.05
+param PT_LIGHT_X [          ↳ X] 0.5 -1 2 0.01
+param PT_LIGHT_Y [          ↳ Y] 0.5 -1 2 0.01
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	5 RTs:
+		0: 3.1*input x 1.1*input R32G32B32A32_SFLOAT for pass 0
+		1: 1*viewport for pass 1
+		2: 128 R32G32B32A32_SFLOAT for pass 2
+		3: 256 R16G16B16A16_SFLOAT for pass 3
+		4: 256 for pass 4
+	Pass 0:
+		RT: 0
+		No read transitions
+		Write transition pass 0-2
+	Pass 1:
+		RT: 1
+		No read transitions
+		No write transitions
+	Pass 2:
+		RT: 2
+		No read transitions
+		No write transitions
+	Pass 3:
+		RT: 3
+		Read transition pass 0-2
+	Pass 4: RT: 4

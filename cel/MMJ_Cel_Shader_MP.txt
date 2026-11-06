@@ -1,0 +1,96 @@
+5 passes
+pass 0:
+	name:    MMJ_MP_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    MMJ_BlurPass_H
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 0 Output Size
+		User Parameter BlurWeightH
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    MMJ_BlurPass_V
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		User Parameter BlurWeightV
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	name:    MMJ_OutlinePass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, VS FS):
+		Pass 2 Output Size
+		User Parameter OutlineWeight (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    MMJ_ColorPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (44 bytes, FS):
+		Input Size
+		User Parameter ColorLevels
+		User Parameter ColorSaturation
+		User Parameter ColorWeight
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+		FS 3: Pass 3 Output nearest clamp_to_border
+0 textures
+6 declared parameters
+param BlurWeightH [Blur Weight - Horizontal] 0 0 16 1
+param BlurWeightV [Blur Weight - Vertical] 0 0 16 1
+param OutlineWeight [Outline Weight] 1 0 10 0.1
+param ColorLevels [Color Levels] 12 1 32 1
+param ColorSaturation [Color Saturation] 1.15 0 2 0.05
+param ColorWeight [Color Weight] 0.5 0 1 0.05
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input (shared)
+		1: 1*input (shared)
+		2: 1*input for pass 0
+	Pass 0:
+		RT: 2
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 1
+	Pass 3: RT: 0
+	Pass 4: RT: 1

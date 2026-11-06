@@ -1,0 +1,39 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		User Parameter exc
+		User Parameter upc
+		User Parameter btc
+		User Parameter exp_
+		User Parameter vuc
+		User Parameter vab
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+6 declared parameters
+param exc [orizontal correction hack (games where players stay at center)] 0 -10 10 0.25
+param exp_ [border hack (hack for 2d games extra correction prepass)] 1 0 1 1
+param vuc [vertical Upper resize hack (most important first pass)] 0 0 10 0.25
+param vab [vertical Bottom resize hack (90-85 second pass)] 1 0.5 1 0.01
+param upc [Upper  vertical Crop] 0 0 10 0.25
+param btc [Bottom vertical Crop] 0 0 10 0.25
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

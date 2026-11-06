@@ -1,0 +1,51 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (96 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter OVERSCAN
+		User Parameter ASPECTx
+		User Parameter ASPECTy
+		User Parameter LINES
+		User Parameter L1
+		User Parameter L2
+		User Parameter L3
+		User Parameter L4
+		User Parameter L5
+		User Parameter TATE
+		User Parameter HYBRID
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+12 declared parameters
+param LINES [Lines] 4 2 5 1
+param TATE [TATE mode] 0 0 1 1
+param L1 [Line 1 Scanline Strength %] 0.25 0 1 0.01
+param L2 [Line 2 Scanline Strength %] 0 0 1 0.01
+param L3 [Line 3 Scanline Strength %] 0 0 1 0.01
+param L4 [Line 4 Scanline Strength %] 0.4 0 1 0.01
+param L5 [Line 5 Scanline Strength %] 0.5 0 1 0.01
+param HYBRID [Scanline Hybrid Blend % (depend on pixel overlayed)] 0 0 1 0.01
+param OVERSCAN [Overscan] 0 0 1 1
+param something [--Set Retroarch Aspect to FULL--] 0 0 0 0 (unused)
+param ASPECTx [Aspect Ratio X] 4 1 32 1
+param ASPECTy [Aspect Ratio Y] 3 1 32 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

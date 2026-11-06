@@ -1,0 +1,53 @@
+2 passes
+pass 0:
+	name:    TextGeneratePass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FinalViewportSize
+		FrameCount
+	Bound Textures:
+		FS 1: Input nearest clamp_to_border
+		FS 2: Pass 0 Output History 1 nearest clamp_to_border
+pass 1:
+	name:    TextApplyPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter PRINT_RESOLUTION_TEXT_ON
+	Bound Textures:
+		FS 1: Pass 0 Output nearest clamp_to_border
+0 textures
+2 declared parameters
+param PRINT_RESOLUTION_TEXT_TITLE [[ PRINT RESOLUTION TEXT ]] 0 0 0.001 0.001 (unused)
+param PRINT_RESOLUTION_TEXT_ON [          Show Resolution Text] 1 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input for pass 1
+		1: 1*input R16G16B16A16_SFLOAT for pass 0
+		2: 1*input R16G16B16A16_SFLOAT for pass 0
+	Pass 0:
+		RT: 1-2
+		No read transitions
+	Pass 1: RT: 0

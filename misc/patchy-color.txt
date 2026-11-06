@@ -1,0 +1,148 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (184 bytes, VS FS):
+		MVP
+		User Parameter pc_unused1 (unused)
+		User Parameter pc_unused2 (unused)
+		User Parameter pc_testpattern (FS)
+		User Parameter pc_unused3 (unused)
+		User Parameter pc_console (FS)
+		User Parameter pc_nes_lut (FS)
+		User Parameter pc_nes_version (FS)
+		User Parameter pc_genesis_needfix (FS)
+		User Parameter pc_unused4 (unused)
+		User Parameter pc_enableComposite (FS)
+		User Parameter pc_demodulator (FS)
+		User Parameter pc_r_off (FS)
+		User Parameter pc_r_amp (FS)
+		User Parameter pc_g_off (FS)
+		User Parameter pc_g_amp (FS)
+		User Parameter pc_unused5 (unused)
+		User Parameter pc_contrast (FS)
+		User Parameter pc_brightness (FS)
+		User Parameter pc_color (FS)
+		User Parameter pc_tint (FS)
+		User Parameter pc_unused6 (unused)
+		User Parameter pc_gamma_type (FS)
+		User Parameter pc_g_CRT_l (FS)
+		User Parameter pc_power_gamma (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter lut_toggle
+		User Parameter lut_index
+		User Parameter lut_chroma_adapt
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+		FS 3: User Texture 0 (PhosphorSamplerLUT1) nearest clamp_to_border
+		FS 4: User Texture 1 (PhosphorSamplerLUT2) nearest clamp_to_border
+		FS 5: User Texture 2 (PhosphorSamplerLUT3) nearest clamp_to_border
+		FS 6: User Texture 3 (PhosphorSamplerLUT4) nearest clamp_to_border
+		FS 7: User Texture 4 (PhosphorSamplerLUT5) nearest clamp_to_border
+		FS 8: User Texture 5 (PhosphorSamplerLUT6) nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+6 textures
+tex 0:
+	name:   PhosphorSamplerLUT1
+	path:   ntsc/shaders/patchy-ntsc/P22_80s_D65.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   PhosphorSamplerLUT2
+	path:   ntsc/shaders/patchy-ntsc/P22_90s_D65.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2:
+	name:   PhosphorSamplerLUT3
+	path:   ntsc/shaders/patchy-ntsc/P22_J_D65.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 3:
+	name:   PhosphorSamplerLUT4
+	path:   ntsc/shaders/patchy-ntsc/TrinitronP22_D65.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 4:
+	name:   PhosphorSamplerLUT5
+	path:   ntsc/shaders/patchy-ntsc/P22_J_D93.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 5:
+	name:   PhosphorSamplerLUT6
+	path:   ntsc/shaders/patchy-ntsc/TrinitronP22_D93.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+28 parameters (27 declared)
+param pc_unused1 [===== Patchy Color Settings =====] 0 0 0 1
+param pc_unused2 [== Test patterns ==] 0 0 0 1
+param pc_testpattern [Test pattern selection (0 = off)] 0 0 5 1
+param pc_unused3 [== Console settings (Does work with test patterns) ==] 0 0 0 1
+param pc_console [Console: Other | Gen/MD | NES/FC (raw palette)] 0 0 2 1
+param pc_nes_lut [NES: Use real capture (probably 2C02G) | Use formulas] 0 0 1 1
+param pc_nes_version [NES PPU formula: 2C02G (NTSC) | 2C02E (NTSC) | PAL] 0 0 2 1
+param pc_genesis_needfix [MD emu: BlastEm (Leave as-is) | GenPlusGX (Apply correction)] 0 0 1 1
+param pc_unused4 [=== Composite video demodulation controls ===] 0 0 0 1
+param pc_enableComposite [Enable composite demodulator simulation] 1 0 1 1
+param pc_demodulator [Demodulator (0: BT.470, 1: BT.709, 2-3: JP, 4-8: US, 9: Custom)] 0 0 9 1
+param pc_r_off [Custom R-Y offset] 112 90 130 1
+param pc_r_amp [Custom R-Y gain] 0.84 0 1 0.01
+param pc_g_off [Custom G-Y offset] 235 200 300 1
+param pc_g_amp [Custom G-Y gain] 0.33 0 1 0.01
+param pc_unused5 [=== End-user color tuning knobs ===] 0 0 0 1
+param pc_contrast [Contrast (Rec. about 0.8 to 0.9.)] 0.85 0 2 0.025
+param pc_brightness [Brightness (Black level)] -0.05 -0.5 0.5 0.01
+param pc_color [Color (Saturation)] 1 0 4 0.025
+param pc_tint [Tint (Hue Rotation) (Rec. exactly 0.0)] 0 -45 45 0.5
+param pc_unused6 [=== Gamma and phosphors ===] 0 0 0 1
+param pc_gamma_type [Gamma: BT.1886 + Grade black lift fix | BT.1886 | Power | sRGB] 1 0 3 1
+param pc_g_CRT_l [Black lift fix approximate gamma] 2.5 2.3 2.6 0.01
+param pc_power_gamma [Power gamma] 2.4 2.2 3 0.01
+param lut_toggle [Gamut: sRGB, P22-80s, P22-90s, P22-J, Trinitron P22] 4 0 4 1
+param lut_index [White point: SMPTE-C (D65) | NTSC-U (C) | NTSC-J (9300K+27MPCD)] 1 0 2 1
+param lut_chroma_adapt [(For P22-J and Trinitron w/ NTSC-J) Chromatic Adaptation to D65] 0 0 1 1
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input R16G16B16A16_SFLOAT (shared)
+		1: 1*input R16G16B16A16_SFLOAT for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0

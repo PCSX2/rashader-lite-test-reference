@@ -1,0 +1,92 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 3
+	scale y: input 3
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter XBR_EQ_THRESHOLD (FS)
+		User Parameter XBR_LV2_COEFFICIENT (FS)
+		User Parameter XBR_BLENDING (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 9
+	scale y: input 9
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter XBR_EQ_THRESHOLD (FS)
+		User Parameter XBR_LV2_COEFFICIENT (FS)
+		User Parameter XBR_BLENDING (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: input 9
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+0 textures
+3 declared parameters
+param XBR_EQ_THRESHOLD [COLOR DISTINCTION THRESHOLD] 0.32 0 1 0.01
+param XBR_LV2_COEFFICIENT [SMOOTHNESS THRESHOLD] 0.3 0 1 0.1
+param XBR_BLENDING [BLENDING [ NOBLEND | AA ]] 1 0 1 1 = 0
+
+1 explicit parameters:
+XBR_BLENDING
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 3*input for pass 0
+		1: 9*input for pass 1
+		2: 1*viewport x 9*input for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3:
+		RT: Output Framebuffer
+		No write transitions

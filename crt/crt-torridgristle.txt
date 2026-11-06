@@ -1,0 +1,168 @@
+7 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 3
+	scale y: input 3
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter ScanlineSize
+		User Parameter YIQAmount
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter OverlayMix
+		User Parameter LUTWidth
+		User Parameter LUTHeight
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+		FS 3: User Texture 0 (overlay) linear clamp_to_border
+pass 3:
+	name:    candy_ref
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter BrightenLevel
+		User Parameter BrightenAmount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter GlowLevel
+		User Parameter GlowTightness
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+		FS 3: Pass 3 Output linear clamp_to_border
+1 textures
+tex 0:
+	name:   overlay
+	path:   reshade/shaders/blendoverlay/shadowmask-4x4.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+9 declared parameters
+param ScanlineSize [Scanline Size] 3 2 32 1 = 3
+param YIQAmount [YIQ Amount] 1 0 1 0.05 = 0.35
+param OverlayMix [Overlay Mix] 1 0 1 0.05 = 0.5
+param LUTWidth [LUT Width] 6 1 1920 1 = 4
+param LUTHeight [LUT Height] 4 1 1920 1 = 4
+param BrightenLevel [Brighten Level] 2 1 10 1 = 2
+param BrightenAmount [Brighten Amount] 0.1 0 1 0.1 = 0.1
+param GlowLevel [Glow Level] 1 0 1 0.1 = 1
+param GlowTightness [Glow Tightness] 0.5 0 1 0.1 = 0.8
+
+9 explicit parameters:
+ScanlineSize
+YIQAmount
+BrightenLevel
+BrightenAmount
+GlowLevel
+GlowTightness
+LUTHeight
+LUTWidth
+OverlayMix
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	5 RTs:
+		0: 1*viewport (shared)
+		1: 1*input for pass 0
+		2: 3*input for pass 1
+		3: 1*viewport for pass 3
+		4: 1*viewport for pass 5
+	Pass 0:
+		RT: 1
+		No read transitions
+	Pass 1: RT: 2
+	Pass 2: RT: 0
+	Pass 3: RT: 3
+	Pass 4: RT: 0
+	Pass 5: RT: 4
+	Pass 6:
+		RT: Output Framebuffer
+		No write transitions

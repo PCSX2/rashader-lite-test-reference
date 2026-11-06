@@ -1,0 +1,127 @@
+6 passes
+pass 0:
+	name:    XbrSource
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter XBR_EDGE_STR_P0 (FS)
+		User Parameter XBR_WEIGHT (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_edge
+pass 2:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_edge
+		FS 3: Pass 0 Output nearest clamp_to_edge
+pass 3:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_edge
+pass 4:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_edge
+pass 5:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter OFFSET_F (VS)
+		User Parameter DEBLUR_F (FS)
+		User Parameter SMART_F (FS)
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_edge
+0 textures
+8 declared parameters
+param XBR_EDGE_STR_P0 [Jaggies Anti-Aliasing [Rough <--> Smooth]] 0.25 0 1 0.05 = 0.4
+param XBR_WEIGHT [Color Blending [Rough <--> Smooth]] 0 0 1 0.5
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.5 0 1 0.01
+param JINC2_SINC [Sinc Param] 0.88 0 1 0.01
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0 0 1 0.1
+param OFFSET_F [Deblur Offset    ] 0.5 0 1 0.05
+param DEBLUR_F [Deblur Strength  ] 7 1 10 0.5
+param SMART_F [Smart Deblur     ] 1 0 1 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	5 RTs:
+		0: 1*input for pass 0
+		1: 1*input R8G8B8A8_SRGB for pass 1
+		2: 2*input R8G8B8A8_SRGB for pass 2
+		3: 2*input R8G8B8A8_SRGB for pass 3
+		4: 1*viewport R8G8B8A8_SRGB for pass 4
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4: RT: 4
+	Pass 5:
+		RT: Output Framebuffer
+		No write transitions

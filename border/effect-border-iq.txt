@@ -1,0 +1,67 @@
+ERROR: border/effect-border-iq.slangp:8: Invalid uint: 10000.0
+1 passes
+pass 0:
+	name:    BORDERS
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+		User Parameter aspect_x (VS)
+		User Parameter aspect_y (VS)
+		User Parameter integer_scale (VS)
+		User Parameter overscale (VS)
+		User Parameter border_zoom (FS)
+		User Parameter border_speed (FS)
+		User Parameter effect (FS)
+		User Parameter scanline_toggle (FS)
+		User Parameter interp_toggle (FS)
+		User Parameter THICKNESS (FS)
+		User Parameter DARKNESS (FS)
+		User Parameter OS_MASK_TOP (FS)
+		User Parameter OS_MASK_BOTTOM (FS)
+		User Parameter OS_MASK_LEFT (FS)
+		User Parameter OS_MASK_RIGHT (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 4: User Texture 0 (iChannel0) linear repeat
+1 textures
+tex 0:
+	name:   iChannel0
+	path:   border/textures/tex11.png
+	linear: true
+	mipmap: true
+	wrap:   repeat
+15 declared parameters
+param effect [Effect Choice] 1 1 7 1
+param aspect_x [Aspect Ratio Numerator] 64 1 256 1
+param aspect_y [Aspect Ratio Denominator] 49 1 256 1
+param integer_scale [Force Integer Scaling] 1 0 1 1
+param overscale [Integer Overscale] 0 0 1 1
+param border_zoom [Border Zoom] 8 0.5 16 0.5
+param border_speed [Border Animation Speed] 0.5 0.5 10 0.5
+param interp_toggle [Sharpen Linear Scaling] 0 0 1 1
+param scanline_toggle [Scanline Toggle] 0 0 1 1
+param THICKNESS [Scanline Thickness] 2 1 12 1
+param DARKNESS [Scanline Darkness] 0.35 0 1 0.05
+param OS_MASK_TOP [Overscan Mask Top] 0 0 1 0.005
+param OS_MASK_BOTTOM [Overscan Mask Bottom] 0 0 1 0.005
+param OS_MASK_LEFT [Overscan Mask Left] 0 0 1 0.005
+param OS_MASK_RIGHT [Overscan Mask Right] 0 0 1 0.005
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

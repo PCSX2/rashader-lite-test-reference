@@ -1,0 +1,18 @@
+ERROR: Chain not OK
+0 passes
+0 textures
+8 parameters
+param LED1_SIZE [] 0 0 0 0 = 0.3 (unused)
+param LED1_SHAPE [] 0 0 0 0 = 0.5 (unused)
+param LED1_ASPECT [] 0 0 0 0 = 0.6 (unused)
+param LED1_EXPOSURE [] 0 0 0 0 = -1 (unused)
+param LED1_X [] 0 0 0 0 = 0.739001 (unused)
+param LED1_Y [] 0 0 0 0 = 0.937999 (unused)
+param LED2_SIZE [] 0 0 0 0 = 0 (unused)
+param LED3_SIZE [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	0 RTs transitioned after final pass
+	0 RTs:

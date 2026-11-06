@@ -1,0 +1,178 @@
+5 passes
+pass 0:
+	name:    FSR_EASU
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_edge
+pass 1:
+	name:    FSR_RCAS
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter FSR_SHARPENING
+		User Parameter FSR_FILMGRAIN
+		User Parameter FSR_GRAINCOLOR
+		User Parameter FSR_GRAINPDF
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_edge
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 2
+	scale y: viewport 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter AAOFFSET
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 4
+	scale y: viewport 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter AAOFFSET2
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (356 bytes, VS FS):
+		MVP
+		Pass 4 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter temperature (FS)
+		User Parameter luma_preserve (FS)
+		User Parameter wp_red (FS)
+		User Parameter wp_green (FS)
+		User Parameter wp_blue (FS)
+	Push (100 bytes, VS FS):
+		User Parameter g_csize (FS)
+		User Parameter g_bsize (FS)
+		User Parameter g_flicker (FS)
+		User Parameter g_shaker (FS)
+		User Parameter g_refltog (FS)
+		User Parameter g_reflstr (FS)
+		User Parameter g_reflgrain (FS)
+		User Parameter g_fresnel (FS)
+		User Parameter g_reflblur (VS)
+		User Parameter gz (FS)
+		User Parameter gx (FS)
+		User Parameter gy (FS)
+		User Parameter gzr (FS)
+		User Parameter gzg (FS)
+		User Parameter gzb (FS)
+		User Parameter goxr (FS)
+		User Parameter goyr (FS)
+		User Parameter goxg (FS)
+		User Parameter goyg (FS)
+		User Parameter goxb (FS)
+		User Parameter goyb (FS)
+		User Parameter TO (FS)
+		User Parameter PH (FS)
+		User Parameter PER (FS)
+		User Parameter ASAT (FS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+		FS 3: Input History 1 linear clamp_to_edge
+		FS 4: Input History 2 linear clamp_to_edge
+		FS 5: Input History 3 linear clamp_to_edge
+		FS 6: Input History 4 linear clamp_to_edge
+		FS 7: Input History 5 linear clamp_to_edge
+		FS 8: Input History 6 linear clamp_to_edge
+0 textures
+37 parameters (36 declared)
+param FSR_SHARPENING [FSR RCAS Sharpening Amount (Lower = Sharper)] 0.2 0 2 0.1 = 0.3
+param FSR_FILMGRAIN [FSR LFGA Film Grain Intensity] 0.3 0 2 0.02
+param FSR_GRAINCOLOR [FSR LFGA Film Grain Color: Gray | RGB] 1 0 1 1
+param FSR_GRAINPDF [FSR LFGA Grain PDF Curve (0.5 = Triangular, Lower = Gaussian)] 0.3 0.1 0.5 0.05
+param AAOFFSET [AA offset first pass] 1 0.25 2 0.05
+param AAOFFSET2 [AA offset second pass] 0.5 0.25 2 0.05
+param g_csize [Corner Size] 0.02 0 0.07 0.01 = 0
+param g_bsize [Border Smoothness] 600 100 600 25 = 4096
+param g_flicker [Screen Flicker] 0.25 0 1 0.01
+param g_shaker [Screen Shake] 0.02 0 0.5 0.01
+param g_refltog [Reflection Toggle] 1 0 1 1
+param g_reflgrain [Refl. Deband Grain] 0 0 2 0.01
+param g_reflstr [Refl. Brightness] 0.15 0 1 0.01 = 0.7
+param g_fresnel [Refl. Fresnel] 1 0 1 0.1
+param g_reflblur [Refl. Blur] 0.6 0 1 0.1 = 1
+param gz [Zoom] 1.2 1 1.5 0.01 = 1
+param gx [Shift-X] 0 -1 1 0.01
+param gy [Shift-Y] -0.01 -1 1 0.01 = 0
+param gzr [Zoom Red] 1.03 1 1.5 0.01
+param gzg [Zoom Green] 1.01 1 1.5 0.01
+param gzb [Zoom Blue] 1 1 1.5 0.01
+param goxr [Shift-X Red] 0 -1 1 0.01
+param goyr [Shift-Y Red] -0.01 -1 1 0.01
+param goxg [Shift-X Green] 0 -1 1 0.01
+param goyg [Shift-Y Green] -0.01 -1 1 0.01
+param goxb [Shift-X Blue] 0 -1 1 0.01
+param goyb [Shift-Y Blue] 0 -1 1 0.01
+param TO [Afterglow OFF/ON] 1 0 1 1
+param PH [AG Phosphor (0:RGB 1:NTSC-U 2:NTSC-J 3:PAL)] 2 0 3 1
+param ASAT [Afterglow Saturation] 0.2 0 1 0.01
+param PER [Persistence (more is less)] 0.75 0.5 2 0.1
+param temperature [White Point] 6500 1031 12047 72
+param luma_preserve [Preserve Luminance] 1 0 1 1
+param wp_red [Red Shift] 0 -1 1 0.01
+param wp_green [Green Shift] 0 -1 1 0.01
+param wp_blue [Blue Shift] 0 -1 1 0.01
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	6 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*viewport for pass 0
+		1: 1*viewport for pass 1
+		2: 2*viewport for pass 2
+		3: 4*viewport for pass 3
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

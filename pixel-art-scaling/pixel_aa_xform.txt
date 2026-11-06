@@ -1,0 +1,76 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (100 bytes, VS FS):
+		Pass 0 Output Size
+		Pass 1 Output Size
+		Rotation
+		User Parameter PIX_AA_SHARP (VS)
+		User Parameter PIX_AA_SUBPX (FS)
+		User Parameter PIX_AA_SUBPX_ORIENTATION (VS)
+		User Parameter FORCE_ASPECT_RATIO (VS)
+		User Parameter ASPECT_H (VS)
+		User Parameter ASPECT_V (VS)
+		User Parameter FORCE_INTEGER_SCALING_H (VS)
+		User Parameter FORCE_INTEGER_SCALING_V (VS)
+		User Parameter OVERSCALE (VS)
+		User Parameter OS_CROP_TOP (VS)
+		User Parameter OS_CROP_BOTTOM (VS)
+		User Parameter OS_CROP_LEFT (VS)
+		User Parameter OS_CROP_RIGHT (VS)
+		User Parameter SHIFT_H (VS)
+		User Parameter SHIFT_V (VS)
+		User Parameter CENTER_AFTER_CROPPING (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+0 textures
+20 declared parameters
+param SCALING_SETTINGS [= Scaling parameters =] 0 0 1 1 (unused)
+param FORCE_ASPECT_RATIO [Force aspect ratio] 1 0 1 1
+param ASPECT_H [Horizontal aspect ratio before crop (0 = unchanged)] 0 0 256 1
+param ASPECT_V [Vertical aspect ratio before crop (0 = unchanged)] 0 0 256 1
+param FORCE_INTEGER_SCALING_H [Force integer scaling horizontally] 0 0 1 1
+param FORCE_INTEGER_SCALING_V [Force integer scaling vertically] 0 0 1 1
+param OVERSCALE [Overscale (0 = full image, 1 = full screen)] 0 -4 8 0.05
+param CROPPING_SETTINGS [= Cropping parameters =] 0 0 1 1 (unused)
+param OS_CROP_TOP [Overscan crop top] 0 0 1024 1
+param OS_CROP_BOTTOM [Overscan crop bottom] 0 0 1024 1
+param OS_CROP_LEFT [Overscan crop left] 0 0 1024 1
+param OS_CROP_RIGHT [Overscan crop right] 0 0 1024 1
+param MOVING_SETTINGS [= Moving parameters =] 0 0 1 1 (unused)
+param SHIFT_H [Horizontal shift] 0 -2048 2048 1
+param SHIFT_V [Vertical shift] 0 -2048 2048 1
+param CENTER_AFTER_CROPPING [Center cropped area] 1 0 1 1
+param PIX_AA_SETTINGS [=== Pixel AA v1.9 settings ===] 0 0 1 1 (unused)
+param PIX_AA_SHARP [Pixel AA sharpening amount] 1.5 0 2 0.05
+param PIX_AA_SUBPX [Enable subpixel AA] 0 0 1 1
+param PIX_AA_SUBPX_ORIENTATION [Subpixel layout (0=RGB, 1=RGB vert., 2=BGR, 3=BGR vert.)] 0 0 3 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input R16G16B16A16_SFLOAT for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

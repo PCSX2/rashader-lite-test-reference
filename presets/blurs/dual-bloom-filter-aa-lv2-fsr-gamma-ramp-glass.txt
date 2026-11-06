@@ -1,0 +1,643 @@
+30 passes
+pass 0:
+	name:    Input
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.7
+	scale y: viewport 0.7
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+		User Parameter BLOOM_THRESHOLD
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+pass 2:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.7
+	scale y: viewport 0.7
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 1 Output linear mirrored_repeat
+pass 3:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.35
+	scale y: viewport 0.35
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 2 Output linear mirrored_repeat
+pass 4:
+	name:    Scale1
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.7
+	scale y: viewport 0.7
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 3 Output linear mirrored_repeat
+pass 5:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.35
+	scale y: viewport 0.35
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 4 Output linear mirrored_repeat
+pass 6:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.175
+	scale y: viewport 0.175
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 5 Output linear mirrored_repeat
+pass 7:
+	name:    Scale2
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.35
+	scale y: viewport 0.35
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 6 Output linear mirrored_repeat
+pass 8:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.175
+	scale y: viewport 0.175
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 7 Output linear mirrored_repeat
+pass 9:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.0875
+	scale y: viewport 0.0875
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 8 Output linear mirrored_repeat
+pass 10:
+	name:    Scale3
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.175
+	scale y: viewport 0.175
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass  9 Output Size
+		Input Size
+		Pass 10 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 9 Output linear mirrored_repeat
+pass 11:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.0875
+	scale y: viewport 0.0875
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 10 Output linear mirrored_repeat
+pass 12:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.04375
+	scale y: viewport 0.04375
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 11 Output Size
+		Input Size
+		Pass 12 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 11 Output linear mirrored_repeat
+pass 13:
+	name:    Scale4
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.0875
+	scale y: viewport 0.0875
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 12 Output Size
+		Input Size
+		Pass 13 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 12 Output linear mirrored_repeat
+pass 14:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.04375
+	scale y: viewport 0.04375
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 13 Output Size
+		Input Size
+		Pass 14 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 13 Output linear mirrored_repeat
+pass 15:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.021875
+	scale y: viewport 0.021875
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 14 Output Size
+		Input Size
+		Pass 15 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 14 Output linear mirrored_repeat
+pass 16:
+	name:    Scale5
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.04375
+	scale y: viewport 0.04375
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 15 Output Size
+		Input Size
+		Pass 16 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 15 Output linear mirrored_repeat
+pass 17:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.021875
+	scale y: viewport 0.021875
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 16 Output Size
+		Input Size
+		Pass 17 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 16 Output linear mirrored_repeat
+pass 18:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.0109375
+	scale y: viewport 0.0109375
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 17 Output Size
+		Input Size
+		Pass 18 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 17 Output linear mirrored_repeat
+pass 19:
+	name:    Scale6
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 0.021875
+	scale y: viewport 0.021875
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 18 Output Size
+		Input Size
+		Pass 19 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 18 Output linear mirrored_repeat
+pass 20:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 128
+	scale y: absolute 128
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+pass 21:
+	name:    MovingAverage
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: absolute 2
+	scale y: absolute 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 20 Output Size
+		Input Size
+		Pass 21 Output Size
+		FrameCount
+		User Parameter ADAPT_SPEED
+	Bound Textures:
+		FS 2: Pass 20 Output linear clamp_to_border
+		FS 3: Pass 21 Output History 1 linear clamp_to_border
+pass 22:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (96 bytes, FS):
+		Pass 21 Output Size
+		Input Size
+		Pass 22 Output Size
+		Pass  0 Output Size
+		FrameCount
+		User Parameter MIN_EXP_INTENSITY
+		User Parameter EYE_ADAPTION
+		User Parameter MIN_EXP
+		User Parameter MAX_EXP
+		User Parameter SCALE_EMPH
+		User Parameter SCALE_SPREAD
+		User Parameter DEBUG_EXPOSURE_GRAPH
+	Bound Textures:
+		FS  3: Pass  0 Output linear mirrored_repeat
+		FS  4: Pass 21 Output linear clamp_to_border
+		FS  5: Pass  4 Output linear mirrored_repeat
+		FS  6: Pass  7 Output linear mirrored_repeat
+		FS  7: Pass 10 Output linear mirrored_repeat
+		FS  8: Pass 13 Output linear mirrored_repeat
+		FS  9: Pass 16 Output linear mirrored_repeat
+		FS 10: Pass 19 Output linear mirrored_repeat
+pass 23:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 22 Output linear clamp_to_border
+pass 24:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 2
+	scale y: viewport 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 23 Output Size
+		Input Size
+		Pass 24 Output Size
+		FrameCount
+		User Parameter AAOFFSET
+	Bound Textures:
+		FS 2: Pass 23 Output nearest clamp_to_border
+pass 25:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 4
+	scale y: viewport 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 24 Output Size
+		Input Size
+		Pass 25 Output Size
+		FrameCount
+		User Parameter AAOFFSET2
+	Bound Textures:
+		FS 2: Pass 24 Output nearest clamp_to_border
+pass 26:
+	name:    FSR_EASU
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 25 Output Size
+		Input Size
+		Pass 26 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 25 Output linear clamp_to_edge
+pass 27:
+	name:    FSR_RCAS
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 26 Output Size
+		Input Size
+		Pass 27 Output Size
+		FrameCount
+		User Parameter FSR_SHARPENING
+		User Parameter FSR_FILMGRAIN
+		User Parameter FSR_GRAINCOLOR
+		User Parameter FSR_GRAINPDF
+	Bound Textures:
+		FS 2: Pass 26 Output linear clamp_to_edge
+pass 28:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 27 Output Size
+		Input Size
+		Pass 28 Output Size
+		FrameCount
+		User Parameter mixer
+	Bound Textures:
+		FS 2: Pass 27 Output nearest clamp_to_border
+pass 29:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (356 bytes, VS FS):
+		MVP
+		Pass 29 Output Size
+		Input Size
+		Pass 28 Output Size
+		FrameCount
+		User Parameter temperature (FS)
+		User Parameter luma_preserve (FS)
+		User Parameter wp_red (FS)
+		User Parameter wp_green (FS)
+		User Parameter wp_blue (FS)
+	Push (100 bytes, VS FS):
+		User Parameter g_csize (FS)
+		User Parameter g_bsize (FS)
+		User Parameter g_flicker (FS)
+		User Parameter g_shaker (FS)
+		User Parameter g_refltog (FS)
+		User Parameter g_reflstr (FS)
+		User Parameter g_reflgrain (FS)
+		User Parameter g_fresnel (FS)
+		User Parameter g_reflblur (VS)
+		User Parameter gz (FS)
+		User Parameter gx (FS)
+		User Parameter gy (FS)
+		User Parameter gzr (FS)
+		User Parameter gzg (FS)
+		User Parameter gzb (FS)
+		User Parameter goxr (FS)
+		User Parameter goyr (FS)
+		User Parameter goxg (FS)
+		User Parameter goyg (FS)
+		User Parameter goxb (FS)
+		User Parameter goyb (FS)
+		User Parameter TO (FS)
+		User Parameter PH (FS)
+		User Parameter PER (FS)
+		User Parameter ASAT (FS)
+	Bound Textures:
+		FS 2: Pass 28 Output nearest clamp_to_border
+		FS 3: Input History 1 nearest clamp_to_border
+		FS 4: Input History 2 nearest clamp_to_border
+		FS 5: Input History 3 nearest clamp_to_border
+		FS 6: Input History 4 nearest clamp_to_border
+		FS 7: Input History 5 nearest clamp_to_border
+		FS 8: Input History 6 nearest clamp_to_border
+0 textures
+49 parameters (48 declared)
+param DUAL_FILTER_SETTINGS [=== Dual Filter Blur & Bloom v1.1 settings ===] 0 0 1 1 (unused)
+param BLUR_RADIUS [Blur radius] 1 0 7.5 0.1 = 2
+param MIN_EXP_INTENSITY [Bloom intensity] 0.6 0 2 0.05
+param BLOOM_THRESHOLD [Bloom threshold] 3.5 1 10 0.1
+param ADAPT_SPEED [Eye adaptation speed] 0.1 0 1 0.01
+param EYE_ADAPTION [Eye adaptation strength: Reduce bloom on bright screens] 0.8 0 1 0.05
+param MIN_EXP [Minimum exposure value (where bloom is strongest)] 0.1 0 0.95 0.01
+param MAX_EXP [Maximum exposure value (where bloom is weakest)] 0.55 0.05 1 0.01
+param SCALE_EMPH [Bloom scale emphasis] 1 0 5 0.1
+param SCALE_SPREAD [Bloom scale spread] 5 0.5 15 0.5
+param DEBUG_EXPOSURE_GRAPH [Debug overlay: Exposure graph] 0 0 1 1
+param AAOFFSET [AA offset first pass] 1 0.25 2 0.05
+param AAOFFSET2 [AA offset second pass] 0.5 0.25 2 0.05
+param FSR_SHARPENING [FSR RCAS Sharpening Amount (Lower = Sharper)] 0.2 0 2 0.1 = 0.3
+param FSR_FILMGRAIN [FSR LFGA Film Grain Intensity] 0.3 0 2 0.02
+param FSR_GRAINCOLOR [FSR LFGA Film Grain Color: Gray | RGB] 1 0 1 1
+param FSR_GRAINPDF [FSR LFGA Grain PDF Curve (0.5 = Triangular, Lower = Gaussian)] 0.3 0.1 0.5 0.05
+param mixer [Gamma Boost (%)] 150 100 200 1 = 130
+param g_csize [Corner Size] 0.02 0 0.07 0.01 = 0
+param g_bsize [Border Smoothness] 600 100 600 25 = 4096
+param g_flicker [Screen Flicker] 0.25 0 1 0.01
+param g_shaker [Screen Shake] 0.02 0 0.5 0.01
+param g_refltog [Reflection Toggle] 1 0 1 1
+param g_reflgrain [Refl. Deband Grain] 0 0 2 0.01
+param g_reflstr [Refl. Brightness] 0.15 0 1 0.01
+param g_fresnel [Refl. Fresnel] 1 0 1 0.1
+param g_reflblur [Refl. Blur] 0.6 0 1 0.1
+param gz [Zoom] 1.2 1 1.5 0.01
+param gx [Shift-X] 0 -1 1 0.01
+param gy [Shift-Y] -0.01 -1 1 0.01
+param gzr [Zoom Red] 1.03 1 1.5 0.01 = 1
+param gzg [Zoom Green] 1.01 1 1.5 0.01 = 1
+param gzb [Zoom Blue] 1 1 1.5 0.01
+param goxr [Shift-X Red] 0 -1 1 0.01
+param goyr [Shift-Y Red] -0.01 -1 1 0.01
+param goxg [Shift-X Green] 0 -1 1 0.01
+param goyg [Shift-Y Green] -0.01 -1 1 0.01
+param goxb [Shift-X Blue] 0 -1 1 0.01
+param goyb [Shift-Y Blue] 0 -1 1 0.01
+param TO [Afterglow OFF/ON] 1 0 1 1
+param PH [AG Phosphor (0:RGB 1:NTSC-U 2:NTSC-J 3:PAL)] 2 0 3 1
+param ASAT [Afterglow Saturation] 0.2 0 1 0.01
+param PER [Persistence (more is less)] 0.75 0.5 2 0.1
+param temperature [White Point] 6500 1031 12047 72
+param luma_preserve [Preserve Luminance] 1 0 1 1
+param wp_red [Red Shift] 0 -1 1 0.01
+param wp_green [Green Shift] 0 -1 1 0.01
+param wp_blue [Blue Shift] 0 -1 1 0.01
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	6 input history
+	7 shared RTs
+	1 RTs transitioned after final pass
+	18 RTs:
+		 0: 0.7*viewport R16G16B16A16_SFLOAT (shared)
+		 1: 0.35*viewport R16G16B16A16_SFLOAT (shared)
+		 2: 0.175*viewport R16G16B16A16_SFLOAT (shared)
+		 3: 0.0875*viewport R16G16B16A16_SFLOAT (shared)
+		 4: 0.04375*viewport R16G16B16A16_SFLOAT (shared)
+		 5: 0.021875*viewport R16G16B16A16_SFLOAT (shared)
+		 6: 1*viewport (shared)
+		 7: 1*input R16G16B16A16_SFLOAT for pass 0
+		 8: 0.7*viewport R16G16B16A16_SFLOAT for pass 2
+		 9: 0.0109375*viewport R16G16B16A16_SFLOAT for pass 18
+		10: 128 R16G16B16A16_SFLOAT mipmapped for pass 20
+		11: 1*viewport R16G16B16A16_SFLOAT for pass 22
+		12: 1*viewport R16G16B16A16_SFLOAT for pass 23
+		13: 2*viewport for pass 24
+		14: 4*viewport for pass 25
+		15: 1*viewport for pass 27
+		16: 2 R16G16B16A16_SFLOAT for pass 21
+		17: 2 R16G16B16A16_SFLOAT for pass 21
+	Pass  0:
+		RT: 7
+		No read transitions
+	Pass  1: RT: 0
+	Pass  2: RT: 8
+	Pass  3: RT: 1
+	Pass  4: RT: 0
+	Pass  5: RT: 1
+	Pass  6: RT: 2
+	Pass  7: RT: 1
+	Pass  8: RT: 2
+	Pass  9: RT: 3
+	Pass 10: RT: 2
+	Pass 11: RT: 3
+	Pass 12: RT: 4
+	Pass 13: RT: 3
+	Pass 14: RT: 4
+	Pass 15: RT: 5
+	Pass 16: RT: 4
+	Pass 17: RT: 5
+	Pass 18: RT: 9
+	Pass 19:
+		RT: 5
+		Write transition pass 19-20
+	Pass 20:
+		RT: 10
+		No read transitions
+		No write transitions
+	Pass 21:
+		RT: 16-17
+		Read transition pass 19-20
+	Pass 22: RT: 11
+	Pass 23: RT: 12
+	Pass 24: RT: 13
+	Pass 25: RT: 14
+	Pass 26: RT: 6
+	Pass 27: RT: 15
+	Pass 28: RT: 6
+	Pass 29:
+		RT: Output Framebuffer
+		No write transitions

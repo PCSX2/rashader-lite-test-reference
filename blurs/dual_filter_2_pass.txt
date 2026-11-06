@@ -1,0 +1,73 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+pass 2:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 1 Output linear mirrored_repeat
+pass 3:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+0 textures
+2 declared parameters
+param DUAL_FILTER_SETTINGS [=== Dual Filter Blur & Bloom v1.1 settings ===] 0 0 1 1 (unused)
+param BLUR_RADIUS [Blur radius] 1 0 7.5 0.1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input R16G16B16A16_SFLOAT (shared)
+		1: 0.5*input R16G16B16A16_SFLOAT for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0
+	Pass 3:
+		RT: Output Framebuffer
+		No write transitions

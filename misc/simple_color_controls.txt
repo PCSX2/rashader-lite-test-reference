@@ -1,0 +1,70 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (116 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+	Push (84 bytes, FS):
+		User Parameter sc_sat
+		User Parameter sc_black
+		User Parameter sc_temp
+		User Parameter sc_sega
+		User Parameter sc_brightness
+		User Parameter sc_postbr
+		User Parameter sc_contrast
+		User Parameter sc_gamma_out
+		User Parameter sc_gamma_in
+		User Parameter sc_mono
+		User Parameter sc_r
+		User Parameter sc_g
+		User Parameter sc_b
+		User Parameter sc_cs
+		User Parameter sc_rg
+		User Parameter sc_rb
+		User Parameter sc_gb
+		User Parameter r_out
+		User Parameter g_out
+		User Parameter b_out
+		User Parameter sc_postdk
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+21 declared parameters
+param sc_cs [Colors: sRGB, PAL, NTSC-U, NTSC-J] 0 0 3 1
+param sc_temp [Color Temperature in Kelvins (NTSC-J 9300)] 6863 1031 12047 72
+param sc_gamma_in [Gamma In] 2.4 1 4 0.05
+param sc_rg [Green <-to-> Red Hue] 0 -0.25 0.25 0.01
+param sc_rb [Blue <-to-> Red Hue] 0 -0.25 0.25 0.01
+param sc_gb [Blue <-to-> Green Hue] 0 -0.25 0.25 0.01
+param r_out [CRT Red Vibrancy] 0.29 0 1 0.01
+param g_out [CRT Green Vibrancy] 0.62 0 1 0.01
+param b_out [CRT Blue Vibrancy] 0.09 0 1 0.01
+param sc_brightness [Brightness] 1 0 2 0.01
+param sc_contrast [Contrast] 1 0 2 0.01
+param sc_sat [Saturation] 1 0 2 0.01
+param sc_black [Black Level] 0 -0.2 0.2 0.01
+param sc_sega [Lum Fix: ST/GEN-CPC-AMIGA] 0 0 3 1
+param sc_postbr [Bright Boost] 1 1 2 0.05
+param sc_postdk [Dark Boost] 1 1 2 0.05
+param sc_gamma_out [Gamma out] 2.2 1 4 0.05
+param sc_mono [Mono Display On/Off] 0 0 1 1
+param sc_r [Mono Red/Channel] 1 0 2 0.01
+param sc_g [Mono Green/Channel] 1 0 2 0.01
+param sc_b [Mono Blue/Channel] 1 0 2 0.01
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

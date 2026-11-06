@@ -1,0 +1,31 @@
+ERROR: crt/newpixie-mini.slangp:4: Non-path parameters specified for shader but `shader =` parameter missing
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (40 bytes, FS):
+		Input Size
+		Pass 0 Output Size
+		User Parameter curvature
+		User Parameter vignette
+	Bound Textures:
+		FS 3: Input nearest clamp_to_border
+0 textures
+2 declared parameters
+param curvature [Curvature] 2 0.0001 4 0.25
+param vignette [Vignette] 1 0 1 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

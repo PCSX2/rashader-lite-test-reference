@@ -1,0 +1,70 @@
+3 passes
+pass 0:
+	name:    XbrSource
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+	Push (20 bytes, FS):
+		User Parameter SMALL_DETAILS
+		User Parameter WP4
+		User Parameter KA
+		User Parameter XBR_EQ_THRESHOLD
+		User Parameter FD
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+	Push (4 bytes, FS):
+		User Parameter XBR_BLENDING
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+0 textures
+6 declared parameters
+param SMALL_DETAILS [XBR - MODE (VANILLA | SMALL DETAILS)] 0 0 1 1
+param WP4 [XBR - SMOOTHNESS LOCAL WEIGHT] 1 0 1 0.2
+param KA [XBR - SMOOTHNESS THRESHOLD] 1 0 1 0.05
+param XBR_EQ_THRESHOLD [XBR - COLOR DISTINCTION THRESHOLD] 0.26 0 1 0.01
+param FD [XBR - DITHERING/SMOOTHNESS COMPROMISE (MEDIUM | HIGH)] 0 0 1 1
+param XBR_BLENDING [BLENDING [ NOBLEND | AA ]] 1 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

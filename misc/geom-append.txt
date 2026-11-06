@@ -1,0 +1,58 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (96 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+	Push (64 bytes, VS FS):
+		FrameCount
+		User Parameter geom_target_gamma (FS)
+		User Parameter geom_monitor_gamma (FS)
+		User Parameter geom_d
+		User Parameter geom_R
+		User Parameter geom_cornersize (FS)
+		User Parameter geom_cornersmooth (FS)
+		User Parameter geom_x_tilt (VS)
+		User Parameter geom_y_tilt (VS)
+		User Parameter geom_overscan_x (FS)
+		User Parameter geom_overscan_y (FS)
+		User Parameter geom_sharper (FS)
+		User Parameter geom_lod_bias (FS)
+		User Parameter geom_curvature (FS)
+		User Parameter geom_lum (FS)
+		User Parameter geom_invert_aspect
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+16 declared parameters
+param geom_params [[ GEOM USER PARAMETERS ]] 0 0 1 1 (unused)
+param geom_curvature [Geom Curvature Toggle] 1 0 1 1
+param geom_R [Geom Curvature Radius] 2 0.1 10 0.1
+param geom_d [Geom Distance] 1.5 0.1 3 0.1
+param geom_invert_aspect [Geom Curvature Aspect Inversion] 0 0 1 1
+param geom_cornersize [Geom Corner Size] 0.03 0.001 1 0.005
+param geom_cornersmooth [Geom Corner Smoothness] 1000 80 2000 100
+param geom_x_tilt [Geom Horizontal Tilt] 0 -0.5 0.5 0.05
+param geom_y_tilt [Geom Vertical Tilt] 0 -0.5 0.5 0.05
+param geom_overscan_x [Geom Horiz. Overscan %] 100 -125 125 0.5
+param geom_overscan_y [Geom Vert. Overscan %] 100 -125 125 0.5
+param geom_sharper [Geom Sharpness] 1 1 3 1
+param geom_lod_bias [Geom LOD Bias] 0 0 1 0.05 = 0.5
+param geom_lum [Geom Luminance] 1 0.5 2 0.01
+param geom_target_gamma [Geom Target Gamma] 2.4 0.1 5 0.1
+param geom_monitor_gamma [Geom Monitor Gamma] 2.2 0.1 5 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

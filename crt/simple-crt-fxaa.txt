@@ -1,0 +1,136 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter FXAA_EDGE_THRESHOLD
+		User Parameter FXAA_EDGE_THRESHOLD_MIN
+		User Parameter FXAA_SEARCH_STEPS
+		User Parameter FXAA_SEARCH_THRESHOLD
+		User Parameter FXAA_SUBPIX_TRIM
+		User Parameter FXAA_SUBPIX_CAP
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (108 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter SHARPNESS
+		User Parameter COLOR_BRIGHTNESS
+		User Parameter COLOR_BRIGHTNESS_O
+		User Parameter COLOR_SATURATION
+		User Parameter COLOR_CONTRAST_SIG
+		User Parameter COLOR_CONTRAST_SQR
+		User Parameter COLOR_CONTRAST_SQRL
+		User Parameter COLOR_GAMMA
+		User Parameter COLOR_BMIN
+		User Parameter COLOR_BMAX
+		User Parameter VIGNETTE_STRENGTH
+		User Parameter VIGNETTE_SIZE
+		User Parameter VIGNETTE_POW
+		User Parameter MAX_COLOR_BITS
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter OSC_STRENGTH (VS)
+		User Parameter OSC_SPEED (VS)
+		User Parameter NOISE_STRENGTH (FS)
+		User Parameter NOISE_SIZE (VS)
+		User Parameter NOISE_MIN (FS)
+		User Parameter NOISE_MAX (FS)
+		User Parameter FLICKER_STRENGTH (FS)
+		User Parameter FLICKER_MIN (FS)
+		User Parameter FLICKER_MAX (FS)
+		User Parameter CRT_MASK_STRENGTH
+		User Parameter CRT_MASK_RES_X (FS)
+		User Parameter CRT_MASK_RES_Y (FS)
+		User Parameter CRT_MASK_MODE (FS)
+		User Parameter LUMA_INTENSITY (FS)
+		User Parameter LUMA_THRESHOLD (FS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+0 textures
+35 declared parameters
+param FXAA_EDGE_THRESHOLD [[FXAA] Edge threshold] 4 2 8 1
+param FXAA_EDGE_THRESHOLD_MIN [[FXAA] Edge threshold min] 16 8 32 4
+param FXAA_SEARCH_STEPS [[FXAA] Search steps] 8 8 32 4
+param FXAA_SEARCH_THRESHOLD [[FXAA] Search threshold] 8 2 8 1
+param FXAA_SUBPIX_TRIM [[FXAA] Sub-pixel trim] 2 2 8 1
+param FXAA_SUBPIX_CAP [[FXAA] Sub-pixel cap] 0.1 0.1 0.9 0.1
+param SHARPNESS [[IMG] Sharpness/Blur] -0.25 -1 1 0.05 = -0.5
+param COLOR_BRIGHTNESS [[IMG] Brightness (Exposure)] 1.25 0 2 0.05
+param COLOR_BRIGHTNESS_O [[IMG] Brightness (Offset)] 0 -0.25 0.25 0.01
+param COLOR_SATURATION [[IMG] Saturation] 0.75 -2 2 0.05
+param COLOR_CONTRAST_SIG [[IMG] Contrast (sigmoid)] 0.2 0 1 0.05
+param COLOR_CONTRAST_SQR [[IMG] Contrast (squared)] 1.1 0 2 0.05
+param COLOR_CONTRAST_SQRL [[IMG] Contrast (squared) [luma]] 1.1 0 2 0.05
+param COLOR_GAMMA [[IMG] Gamma] 1.1 0 2 0.05
+param COLOR_BMIN [[IMG] Brightness min] 0 0 1 0.05
+param COLOR_BMAX [[IMG] Brightness max] 1 0 1 0.05
+param VIGNETTE_STRENGTH [[IMG] Vignette strength] 0.5 0 1 0.1
+param VIGNETTE_SIZE [[IMG] Vignette size] 4 1 4 0.25
+param VIGNETTE_POW [[IMG] Vignette hardness] 4 1 4 0.25
+param MAX_COLOR_BITS [[IMG] Color bits] 6 1 8 1
+param LUMA_INTENSITY [[CRT] Luma boost strength] 4 0 8 1
+param LUMA_THRESHOLD [[CRT] Luma boost threshold] 0.5 0 1 0.1
+param OSC_STRENGTH [[CRT] Oscillate brightness strength] 0.05 0 0.25 0.01
+param OSC_SPEED [[CRT] Oscillate brightness speed] 0.5 0 0.75 0.05
+param NOISE_STRENGTH [[CRT] Noise strength] 0.2 0 0.5 0.01
+param NOISE_SIZE [[CRT] Noise size] 2 0.25 4 0.25
+param NOISE_MIN [[CRT] Noise lower threshold] 0.05 0 1 0.05
+param NOISE_MAX [[CRT] Noise upper threshold] 0.25 0 1 0.05
+param FLICKER_STRENGTH [[CRT] Flicker strength] 0.05 0 0.5 0.01
+param FLICKER_MIN [[CRT] Flicker lower threshold] 0.05 0 1 0.05
+param FLICKER_MAX [[CRT] Flicker upper threshold] 0.25 0 1 0.05
+param CRT_MASK_STRENGTH [[CRT] Mask strength] 1 0 1 0.1
+param CRT_MASK_RES_X [[CRT] Mask resolution X] 1 0.25 4 0.25
+param CRT_MASK_RES_Y [[CRT] Mask resolution Y] 3 0.25 4 0.25
+param CRT_MASK_MODE [[CRT] Mask mode SD/HD] 2 1 2 1
+
+1 explicit parameters:
+SHARPNESS
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*viewport for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

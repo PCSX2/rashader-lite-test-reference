@@ -1,0 +1,321 @@
+5 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter SoloLines
+		User Parameter TestGrid
+		User Parameter IPD
+		User Parameter StereoSwitch
+		User Parameter FOV
+		User Parameter LensType
+		User Parameter K1
+		User Parameter K2
+		User Parameter K3
+		User Parameter K4
+		User Parameter P1
+		User Parameter P2
+		User Parameter P3
+		User Parameter ImageScale
+		User Parameter PerspectiveSwitch
+		User Parameter ChGreenK1
+		User Parameter ChGreenK2
+		User Parameter ChGreenK3
+		User Parameter ChGreenK4
+		User Parameter SoloGreen
+		User Parameter ChBlueK1
+		User Parameter ChBlueK2
+		User Parameter ChBlueK3
+		User Parameter ChBlueK4
+		User Parameter SoloBlue
+		User Parameter ChromaticAbrSwitch
+		User Parameter ChGreenOffsetL_x
+		User Parameter ChGreenOffsetL_y
+		User Parameter ChBlueOffsetL_x
+		User Parameter ChBlueOffsetL_y
+		User Parameter ChGreenOffsetR_x
+		User Parameter ChGreenOffsetR_y
+		User Parameter ChBlueOffsetR_x
+		User Parameter ChBlueOffsetR_y
+		User Parameter Strength
+		User Parameter Clamp
+		User Parameter Offset
+		User Parameter Preview
+		User Parameter Sharpen
+		User Parameter Nose
+		User Parameter Brightness
+		User Parameter Scale_x
+		User Parameter Scale_y
+		User Parameter imgzoom
+		User Parameter aspect_x
+		User Parameter aspect_y
+	Push (36 bytes, FS):
+		Pass 0 Output Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter SoloLines
+		User Parameter TestGrid
+		User Parameter IPD
+		User Parameter StereoSwitch
+		User Parameter FOV
+		User Parameter LensType
+		User Parameter K1
+		User Parameter K2
+		User Parameter K3
+		User Parameter K4
+		User Parameter P1
+		User Parameter P2
+		User Parameter P3
+		User Parameter ImageScale
+		User Parameter PerspectiveSwitch
+		User Parameter ChGreenK1
+		User Parameter ChGreenK2
+		User Parameter ChGreenK3
+		User Parameter ChGreenK4
+		User Parameter SoloGreen
+		User Parameter ChBlueK1
+		User Parameter ChBlueK2
+		User Parameter ChBlueK3
+		User Parameter ChBlueK4
+		User Parameter SoloBlue
+		User Parameter ChromaticAbrSwitch
+		User Parameter ChGreenOffsetL_x
+		User Parameter ChGreenOffsetL_y
+		User Parameter ChBlueOffsetL_x
+		User Parameter ChBlueOffsetL_y
+		User Parameter ChGreenOffsetR_x
+		User Parameter ChGreenOffsetR_y
+		User Parameter ChBlueOffsetR_x
+		User Parameter ChBlueOffsetR_y
+		User Parameter Strength
+		User Parameter Clamp
+		User Parameter Offset
+		User Parameter Preview
+		User Parameter Sharpen
+		User Parameter Nose
+		User Parameter Brightness
+		User Parameter Scale_x
+		User Parameter Scale_y
+		User Parameter imgzoom
+		User Parameter aspect_x
+		User Parameter aspect_y
+	Push (52 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter SoloLines
+		User Parameter TestGrid
+		User Parameter IPD
+		User Parameter StereoSwitch
+		User Parameter FOV
+		User Parameter LensType
+		User Parameter K1
+		User Parameter K2
+		User Parameter K3
+		User Parameter K4
+		User Parameter P1
+		User Parameter P2
+		User Parameter P3
+		User Parameter ImageScale
+		User Parameter PerspectiveSwitch
+		User Parameter ChGreenK1
+		User Parameter ChGreenK2
+		User Parameter ChGreenK3
+		User Parameter ChGreenK4
+		User Parameter SoloGreen
+		User Parameter ChBlueK1
+		User Parameter ChBlueK2
+		User Parameter ChBlueK3
+		User Parameter ChBlueK4
+		User Parameter SoloBlue
+		User Parameter ChromaticAbrSwitch
+		User Parameter ChGreenOffsetL_x
+		User Parameter ChGreenOffsetL_y
+		User Parameter ChBlueOffsetL_x
+		User Parameter ChBlueOffsetL_y
+		User Parameter ChGreenOffsetR_x
+		User Parameter ChGreenOffsetR_y
+		User Parameter ChBlueOffsetR_x
+		User Parameter ChBlueOffsetR_y
+		User Parameter Strength
+		User Parameter Clamp
+		User Parameter Offset
+		User Parameter Preview
+		User Parameter Sharpen
+		User Parameter Nose
+		User Parameter Brightness
+		User Parameter Scale_x
+		User Parameter Scale_y
+		User Parameter imgzoom
+		User Parameter aspect_x
+		User Parameter aspect_y
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter SoloLines
+		User Parameter TestGrid
+		User Parameter IPD
+		User Parameter StereoSwitch
+		User Parameter FOV
+		User Parameter LensType
+		User Parameter K1
+		User Parameter K2
+		User Parameter K3
+		User Parameter K4
+		User Parameter P1
+		User Parameter P2
+		User Parameter P3
+		User Parameter ImageScale
+		User Parameter PerspectiveSwitch
+		User Parameter ChGreenK1
+		User Parameter ChGreenK2
+		User Parameter ChGreenK3
+		User Parameter ChGreenK4
+		User Parameter SoloGreen
+		User Parameter ChBlueK1
+		User Parameter ChBlueK2
+		User Parameter ChBlueK3
+		User Parameter ChBlueK4
+		User Parameter SoloBlue
+		User Parameter ChromaticAbrSwitch
+		User Parameter ChGreenOffsetL_x
+		User Parameter ChGreenOffsetL_y
+		User Parameter ChBlueOffsetL_x
+		User Parameter ChBlueOffsetL_y
+		User Parameter ChGreenOffsetR_x
+		User Parameter ChGreenOffsetR_y
+		User Parameter ChBlueOffsetR_x
+		User Parameter ChBlueOffsetR_y
+		User Parameter Strength
+		User Parameter Clamp
+		User Parameter Offset
+		User Parameter Preview
+		User Parameter Sharpen
+		User Parameter Nose
+		User Parameter Brightness
+		User Parameter Scale_x
+		User Parameter Scale_y
+		User Parameter imgzoom
+		User Parameter aspect_x
+		User Parameter aspect_y
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+		FS 3: User Texture 0 (noseTex) nearest clamp_to_border
+1 textures
+tex 0:
+	name:   noseTex
+	path:   stereoscopic-3d/shaders/fubax_vr/nose.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+46 declared parameters
+param TestGrid [Toggle Calibration Grid] 0 0 1 1
+param StereoSwitch [Toggle Stereo Vision] 1 0 1 1
+param PerspectiveSwitch [Toggle Lens Correction] 1 0 1 1
+param ChromaticAbrSwitch [Toggle Chromatic Correction] 1 0 1 1
+param Nose [Toggle Virtual Nose (helps nausea)] 0 0 1 1
+param Sharpen [Toggle Sharpening] 1 0 1 1
+param SoloLines [Lines (All, Horz, Vert, Rad)] 0 0 3 1
+param IPD [IPD (Interpupillary Distance)] 0.5 0 0.75 0.001
+param imgzoom [Image Zoom] 1.6 0.1 5 0.01
+param aspect_x [Image Aspect Ratio Numerator] 64 1 256 1
+param aspect_y [Image Aspect Ratio Denominator] 49 1 256 1
+param FOV [Lens Distortion Power] 96 0 170 0.1
+param LensType [Lens Dist Type (Ortho, Equisolid, Equidist, Stereo)] 0 0 3 1
+param K1 [Radial Correction #1 (Brown-Conrady Model)] 0 0 1 0.01
+param K2 [Radial Correction #2 (Brown-Conrady Model)] 0 0 1 0.01
+param K3 [Radial Correction #3 (Brown-Conrady Model)] 0 0 1 0.01
+param K4 [Radial Correction #4 (Brown-Conrady Model)] 0 0 1 0.01
+param P1 [Tangential Correction #1 (Brown-Conrady Model)] 0 0 1 0.001
+param P2 [Tangential Correction #2 (Brown-Conrady Model)] 0 0 1 0.001
+param P3 [Tangential Correction #3 (Brown-Conrady Model)] 0 0 1 0.001
+param ImageScale [Image Scale] 1 0.25 1 0.01
+param ChGreenK1 [Chromatic Green Correction (Zoom)] 0 0 1 0.001
+param ChGreenK2 [Chromatic Green Correction (K1)] 0 0 1 0.001
+param ChGreenK3 [Chromatic Green Correction (K2)] 0 0 1 0.001
+param ChGreenK4 [Chromatic Green Correction (K3)] 0 0 1 0.001
+param SoloGreen [Green Channel Adj Solo] 0 0 1 1
+param ChBlueK1 [Chromatic Blue Correction (Zoom)] 0 0 1 0.001
+param ChBlueK2 [Chromatic Blue Correction (K1)] 0 0 1 0.001
+param ChBlueK3 [Chromatic Blue Correction (K2)] 0 0 1 0.001
+param ChBlueK4 [Chromatic Blue Correction (K3)] 0 0 1 0.001
+param SoloBlue [Blue Channel Adj Solo] 0 0 1 1
+param ChGreenOffsetL_x [Left Green Center Offset X] 0 -0.2 0.2 0.001
+param ChGreenOffsetL_y [Left Green Center Offset Y] 0 -0.2 0.2 0.001
+param ChBlueOffsetL_x [Left Blue Center Offset X] 0 -0.2 0.2 0.001
+param ChBlueOffsetL_y [Left Blue Center Offset Y] 0 -0.2 0.2 0.001
+param ChGreenOffsetR_x [Right Green Center Offset X] 0 -0.2 0.2 0.001
+param ChGreenOffsetR_y [Right Green Center Offset Y] 0 -0.2 0.2 0.001
+param ChBlueOffsetR_x [Right Blue Center Offset X] 0 -0.2 0.2 0.001
+param ChBlueOffsetR_y [Right Blue Center Offset Y] 0 -0.2 0.2 0.001
+param Strength [Sharpen Strength] 25 0 100 0.5
+param Clamp [Sharpen Clamping] 0.65 0.5 1 0.001
+param Offset [High-pass Offset] 0.1 0.01 2 0.002
+param Preview [Preview Sharpen Layer] 0 0 1 1
+param Brightness [Virtual Nose Brightness] 1 0 1 0.01
+param Scale_x [Virtual Nose Scale X] 0.382 0.1 1 0.01
+param Scale_y [Virtual Nose Scale Y] 0.618 0.1 1 0.01
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*viewport (shared)
+		1: 1*viewport (shared)
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0
+	Pass 3: RT: 1
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

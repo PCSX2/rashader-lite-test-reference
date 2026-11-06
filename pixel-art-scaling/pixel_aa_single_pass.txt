@@ -1,0 +1,34 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (48 bytes, VS FS):
+		Input Size
+		Pass 0 Output Size
+		Rotation
+		User Parameter PIX_AA_SHARP (VS)
+		User Parameter PIX_AA_SUBPX (FS)
+		User Parameter PIX_AA_SUBPX_ORIENTATION (VS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+4 declared parameters
+param PIX_AA_SETTINGS [=== Pixel AA v1.9 settings ===] 0 0 1 1 (unused)
+param PIX_AA_SHARP [Pixel AA sharpening amount] 1.5 0 2 0.05
+param PIX_AA_SUBPX [Enable subpixel AA] 0 0 1 1
+param PIX_AA_SUBPX_ORIENTATION [Subpixel layout (0=RGB, 1=RGB vert., 2=BGR, 3=BGR vert.)] 0 0 3 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

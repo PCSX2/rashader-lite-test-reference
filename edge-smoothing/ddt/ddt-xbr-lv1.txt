@@ -1,0 +1,40 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter USE_DYNAMIC_SHARPNESS (FS)
+		User Parameter USE_SHARPENING_BIAS (FS)
+		User Parameter DYNAMIC_SHARPNESS_MIN (FS)
+		User Parameter DYNAMIC_SHARPNESS_MAX (FS)
+		User Parameter STATIC_SHARPNESS (FS)
+		User Parameter DDT_THRESHOLD (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+6 declared parameters
+param USE_DYNAMIC_SHARPNESS [Dynamic Sharpness [ 0FF | ON ]] 1 0 1 1
+param USE_SHARPENING_BIAS [Sharpness Bias [ 0FF | ON ]] 1 0 1 1
+param DYNAMIC_SHARPNESS_MIN [Dynamic Sharpness Min] 0 0 1 0.1
+param DYNAMIC_SHARPNESS_MAX [Dynamic Sharpness Max] 0.3 0 1 0.1
+param STATIC_SHARPNESS [Static Sharpness] 0.5 0 1 0.1
+param DDT_THRESHOLD [DDT Diagonal Threshold] 2.6 1 6 0.2
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

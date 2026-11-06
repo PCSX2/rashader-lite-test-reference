@@ -1,0 +1,41 @@
+SPIRV ERROR: VS 0: Type of member doesn't match type expected from name: FrameDirection
+SPIRV ERROR: FS 0: Type of member doesn't match type expected from name: FrameDirection
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (148 bytes, VS FS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FinalViewportSize
+		FrameCount
+		FrameDirection
+		CurrentSubFrame
+		TotalSubFrames
+		Rotation
+	Push (8 bytes, VS FS):
+		User Parameter deadline (FS)
+		User Parameter debug_toggle
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: Pass 0 Output History 1 nearest clamp_to_border
+0 textures
+2 declared parameters
+param deadline [Max Cadence Flip Interval (in min)] 1 0.25 10 0.25
+param debug_toggle [Debug (show only cadence swaps)] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 0
+	Pass 0:
+		RT: 0-1
+		No read transitions

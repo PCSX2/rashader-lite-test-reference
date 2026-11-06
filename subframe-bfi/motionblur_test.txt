@@ -1,0 +1,62 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		TotalSubFrames
+		CurrentSubFrame
+		FinalViewportSize
+		User Parameter inv_speed
+		OriginalAspect
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (base) nearest clamp_to_border
+		FS 4: User Texture 1 (twoSub) nearest clamp_to_border
+		FS 5: User Texture 2 (threeSub) nearest clamp_to_border
+		FS 6: User Texture 3 (fourSub) nearest clamp_to_border
+4 textures
+tex 0:
+	name:   base
+	path:   subframe-bfi/shaders/motionblur_test/resources/60.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   twoSub
+	path:   subframe-bfi/shaders/motionblur_test/resources/120.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2:
+	name:   threeSub
+	path:   subframe-bfi/shaders/motionblur_test/resources/180.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 3:
+	name:   fourSub
+	path:   subframe-bfi/shaders/motionblur_test/resources/240.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+1 declared parameters
+param inv_speed [Invader Speed] 1 1 20 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

@@ -1,0 +1,32 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (44 bytes, FS):
+		Input Size
+		Pass 0 Output Size
+		User Parameter blend_none
+		User Parameter blend_normal
+		User Parameter blend_dominant
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+3 declared parameters
+param blend_none [Blend None] 0 0 2 1
+param blend_normal [Blend Normal] 1 0 2 1
+param blend_dominant [Blend Dominant] 2 0 2 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

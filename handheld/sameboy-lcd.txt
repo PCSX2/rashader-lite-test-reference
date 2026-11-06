@@ -1,0 +1,33 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (112 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		MVP
+	Push (12 bytes, FS):
+		User Parameter COLOR_LOW
+		User Parameter COLOR_HIGH
+		User Parameter SCANLINE_DEPTH
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+3 declared parameters
+param COLOR_LOW [Color Low] 0.8 0 1.5 0.05
+param COLOR_HIGH [Color High] 1 0 1.5 0.05
+param SCANLINE_DEPTH [Scanline Depth] 0.1 0 2 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

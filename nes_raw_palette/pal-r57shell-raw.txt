@@ -1,0 +1,76 @@
+1 passes
+pass 0:
+	name:    ORIG_LINEARIZED
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (124 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter Gamma (FS)
+		User Parameter Brightness (FS)
+		User Parameter Contrast (FS)
+		User Parameter Saturation (FS)
+		User Parameter HueShift (FS)
+		User Parameter HueRotation (FS)
+		User Parameter Ywidth (FS)
+		User Parameter Uwidth (FS)
+		User Parameter Vwidth (FS)
+		User Parameter TV_Pixels (unused)
+		User Parameter SizeX (FS)
+		User Parameter SizeY (FS)
+		User Parameter dark_scanline (unused)
+		User Parameter Phase_Y (FS)
+		User Parameter Phase_One (FS)
+		User Parameter Phase_Two (unused)
+		User Parameter USE_RAW_param
+		User Parameter USE_LUT_param
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (nes_lut) nearest repeat
+1 textures
+tex 0:
+	name:   nes_lut
+	path:   pal/resources/nes_lut.png
+	linear: false
+	mipmap: false
+	wrap:   repeat
+18 declared parameters
+param USE_RAW_param [(NES ONLY) Decode RAW Colors] 0 0 1 1 = 1
+param USE_LUT_param [(NES ONLY) Use RAW LUT For Speed] 0 0 1 1 = 1
+param Gamma [PAL Gamma] 2.5 0 10 0.03125
+param Brightness [PAL Brightness] 0 -1 2 0.03125
+param Contrast [PAL Contrast] 1 -1 2 0.03125
+param Saturation [PAL Saturation] 1 -1 2 0.03125
+param HueShift [PAL Hue Shift] -2.5 -6 6 0.015625
+param HueRotation [PAL Hue Rotation] 2 -5 5 0.015625
+param Ywidth [PAL Y Width] 12 1 32 1
+param Uwidth [PAL U Width] 23 1 32 1
+param Vwidth [PAL V Width] 23 1 32 1
+param SizeX [Active Width] 256 1 4096 1
+param SizeY [Active Height] 240 1 4096 1
+param TV_Pixels [PAL TV Pixels] 200 1 2400 1
+param dark_scanline [PAL Scanline] 0.5 0 1 0.025
+param Phase_Y [PAL Phase Y] 2 0 12 0.025
+param Phase_One [PAL Phase One] 0 0 12 0.025
+param Phase_Two [PAL Phase Two] 8 0 12 0.025
+
+2 explicit parameters:
+USE_RAW_param
+USE_LUT_param
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*viewport x 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

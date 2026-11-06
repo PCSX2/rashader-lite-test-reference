@@ -1,0 +1,91 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (116 bytes, VS FS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Push (112 bytes, VS FS):
+		User Parameter CN_VSCANLINES
+		User Parameter CN_BEAM_MIN_WIDTH (FS)
+		User Parameter CN_BEAM_MAX_WIDTH (FS)
+		User Parameter CN_SCAN_SIZE
+		User Parameter CN_BRIGHTBOOST (FS)
+		User Parameter CN_VIG_TOGGLE (FS)
+		User Parameter CN_VIG_BASE (FS)
+		User Parameter CN_VIG_EXP (FS)
+		User Parameter CN_PHOSPHOR_LAYOUT (FS)
+		User Parameter CN_MASK_STRENGTH (FS)
+		User Parameter CN_MONITOR_SUBPIXELS (FS)
+		User Parameter CN_InputGamma (FS)
+		User Parameter CN_OutputGamma (FS)
+		User Parameter CN_MaskGamma (FS)
+		User Parameter fr_zoom
+		User Parameter fr_scale_x
+		User Parameter fr_scale_y
+		User Parameter fr_center_x
+		User Parameter fr_center_y
+		User Parameter h_shape (FS)
+		User Parameter h_radius
+		User Parameter h_cornersize
+		User Parameter h_cornersmooth
+		User Parameter h_overscan_x
+		User Parameter h_overscan_y
+		User Parameter h_angle_x (FS)
+		User Parameter h_angle_y (FS)
+		User Parameter h_curvature
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+35 declared parameters
+param CN_NONONO [** CRT-NOBODY **] 0 0 0 1 (unused)
+param NO_NONONO [ ] 0 0 0 1 (unused)
+param col_nonono [COLOR SETTINGS:] 0 0 0 1 (unused)
+param CN_InputGamma [    Input Gamma] 2.4 0 4 0.1
+param CN_OutputGamma [    Output Gamma] 2.2 0 3 0.1
+param CN_BRIGHTBOOST [    Brightness Boost] 1 0.5 1.5 0.01
+param CN_VIG_TOGGLE [    Vignette Toggle] 0 0 1 1
+param CN_VIG_BASE [        Vignette Range] 48 2 100 2
+param CN_VIG_EXP [        Vignette Strength] 0.16 0 2 0.02
+param scan_nonono [SCANLINES SETTINGS:] 0 0 0 1 (unused)
+param CN_BEAM_MIN_WIDTH [    Min Beam Width] 0.8 0 1 0.01
+param CN_BEAM_MAX_WIDTH [    Max Beam Width] 1 0 1 0.01
+param CN_SCAN_SIZE [    Scanlines Thickness] 0.86 0 1 0.01
+param CN_VSCANLINES [    Orientation [ HORIZONTAL, VERTICAL ]] 0 0 1 1
+param msk_nonono [MASK SETTINGS:] 0 0 0 1 (unused)
+param CN_PHOSPHOR_LAYOUT [    Mask [1-6 APERT, 7-10 DOT, 11-14 SLOT, 15-17 LOTTES]] 1 0 17 1
+param CN_MASK_STRENGTH [    Mask Strength] 1 0 1 0.02
+param CN_MaskGamma [    Mask Gamma] 2.4 1 5 0.1
+param CN_MONITOR_SUBPIXELS [    Monitor Subpixels Layout [ RGB, BGR ]] 0 0 1 1
+param scl_nonono [SCALING SETTINGS:] 0 0 0 1 (unused)
+param fr_zoom [    Zoom %] 100 20 200 1
+param fr_scale_x [    Scale X%] 100 20 200 0.2
+param fr_scale_y [    Scale Y%] 100 20 200 0.2
+param fr_center_x [    Center X] 0 -100 100 0.1
+param fr_center_y [    Center Y] 0 -100 100 0.1
+param h_nonono [CURVATURE SETTINGS:] 0 0 0 1 (unused)
+param h_curvature [    Curvature Toggle] 1 0 1 1
+param h_shape [        Shape [ SPHERE, CYLINDER ]] 0 0 1 1
+param h_radius [        Curvature Radius] 6 1 10 0.1
+param h_cornersize [        Corner Size] 0.04 0.01 1 0.01
+param h_cornersmooth [        Corner Smoothness] 0.5 0.1 1 0.1
+param h_angle_x [        Angle X] 0 -1 1 0.001
+param h_angle_y [        Angle Y] 0 -1 1 0.001
+param h_overscan_x [        Curved Overscan X%] 100 20 200 0.2
+param h_overscan_y [        Curved Overscan Y%] 100 20 200 0.2
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

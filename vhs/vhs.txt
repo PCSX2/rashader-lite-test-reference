@@ -1,0 +1,65 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		FrameDirection
+		User Parameter wiggle
+		User Parameter smear
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: User Texture 1 (play) nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		FrameDirection
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+		FS 3: User Texture 0 (rew) nearest clamp_to_border
+2 textures
+tex 0:
+	name:   rew
+	path:   vhs/resources/rew.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   play
+	path:   vhs/resources/play.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+2 declared parameters
+param wiggle [Wiggle] 0 0 10 1
+param smear [Chroma Smear] 0.5 0 1 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1

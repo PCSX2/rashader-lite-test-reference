@@ -1,0 +1,140 @@
+5 passes
+pass 0:
+	name:    artifact_colors_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    Pass1
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter F_COL
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    Pass2
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter FIR_SIZE
+		User Parameter F_COL
+		User Parameter F_LUMA_LP
+		User Parameter F_COL_BW
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter FIR_SIZE
+		User Parameter F_COL
+		User Parameter SATURATION
+		User Parameter BRIGHTNESS
+		User Parameter F_LUMA_LP
+		User Parameter HUE
+		User Parameter split
+		User Parameter split_line
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+		FS 5: Pass 1 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 4 Output Size
+		Input Size
+		Pass 3 Output Size
+	Push (52 bytes, FS):
+		User Parameter hardScan
+		User Parameter hardPix
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter maskDark
+		User Parameter maskLight
+		User Parameter scaleInLinearGamma
+		User Parameter shadowMask
+		User Parameter brightBoost
+		User Parameter hardBloomScan
+		User Parameter hardBloomPix
+		User Parameter bloomAmount
+		User Parameter shape
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+0 textures
+22 declared parameters
+param F_COL [F Col] 0.25 0.25 0.5 0.25
+param FIR_SIZE [FIR Size] 29 1 50 1
+param F_LUMA_LP [F Luma LP] 0.16667 0.0001 0.333333 0.02
+param F_COL_BW [F Col BW] 50 10 200 1
+param SATURATION [Saturation] 30 0 100 1
+param BRIGHTNESS [Brightness] 1 0 2 0.01
+param HUE [Hue] 0 0 1 0.01
+param split [Split Toggle] 0 0 1 1
+param split_line [Split Line Location] 0.5 0 1 0.05
+param hardScan [hardScan] -8 -20 0 1
+param hardPix [hardPix] -3 -20 0 1
+param warpX [warpX] 0.031 0 0.125 0.01
+param warpY [warpY] 0.041 0 0.125 0.01
+param maskDark [maskDark] 0.5 0 2 0.1
+param maskLight [maskLight] 1.5 0 2 0.1
+param scaleInLinearGamma [scaleInLinearGamma] 1 0 1 1
+param shadowMask [shadowMask] 3 0 4 1
+param brightBoost [brightness boost] 1 0 2 0.05
+param hardBloomPix [bloom-x soft] -1.5 -2 -0.5 0.1
+param hardBloomScan [bloom-y soft] -2 -4 -1 0.1
+param bloomAmount [bloom ammount] 0.15 0 1 0.05
+param shape [filter kernel shape] 2 0 10 0.05
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 640 x 1*input (shared)
+		1: 640 x 1*input (shared)
+		2: 640 x 1*input R16G16B16A16_SFLOAT for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 0
+	Pass 4: RT: 1

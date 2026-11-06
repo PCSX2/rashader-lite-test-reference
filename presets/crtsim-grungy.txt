@@ -1,0 +1,230 @@
+5 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter Tuning_Sharp
+		User Parameter Tuning_Persistence_R
+		User Parameter Tuning_Persistence_G
+		User Parameter Tuning_Persistence_B
+		User Parameter Tuning_Bleed
+		User Parameter Tuning_Artifacts
+		User Parameter NTSCLerp
+		User Parameter NTSCArtifactScale
+		User Parameter animate_artifacts
+	Bound Textures:
+		FS 2: Pass 0 Output History 1 nearest clamp_to_border
+		FS 3: Input nearest clamp_to_border
+		FS 4: User Texture 0 (NTSCArtifactSampler) linear clamp_to_border
+pass 1:
+	name:    CRTPASS
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (72 bytes, VS):
+		MVP
+		User Parameter ia_FLIP_HORZ
+		User Parameter ia_FLIP_VERT
+	Push (108 bytes, VS FS):
+		Pass 0 Output Size
+		FrameCount
+		User Parameter ia_target_gamma (FS)
+		User Parameter ia_monitor_gamma (FS)
+		User Parameter ia_overscan_percent_x (VS)
+		User Parameter ia_overscan_percent_y (VS)
+		User Parameter ia_saturation (FS)
+		User Parameter ia_contrast (FS)
+		User Parameter ia_luminance (FS)
+		User Parameter ia_black_level (FS)
+		User Parameter ia_bright_boost (FS)
+		User Parameter ia_invert (FS)
+		User Parameter ia_R (FS)
+		User Parameter ia_G (FS)
+		User Parameter ia_B (FS)
+		User Parameter ia_ZOOM (VS)
+		User Parameter ia_XPOS (VS)
+		User Parameter ia_YPOS (VS)
+		User Parameter ia_TOPMASK (FS)
+		User Parameter ia_BOTMASK (FS)
+		User Parameter ia_LMASK (FS)
+		User Parameter ia_RMASK (FS)
+		User Parameter ia_GRAIN_STR (FS)
+		User Parameter ia_SHARPEN (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter bloom_scale_down
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter bloom_scale_up
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (136 bytes, VS FS):
+		MVP
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter BloomPower (FS)
+		User Parameter BloomScalar (FS)
+		User Parameter Tuning_Overscan (FS)
+		User Parameter Tuning_Barrel (FS)
+		User Parameter mask_toggle (FS)
+	Push (16 bytes, FS):
+		User Parameter CRTMask_Scale
+		User Parameter Tuning_Satur
+		User Parameter Tuning_Mask_Brightness
+		User Parameter Tuning_Mask_Opacity
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+		FS 4: User Texture 1 (shadowMaskSampler) linear clamp_to_border
+2 textures
+tex 0:
+	name:   NTSCArtifactSampler
+	path:   crt/shaders/crtsim/artifacts.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   shadowMaskSampler
+	path:   crt/shaders/crtsim/mask.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+45 parameters (44 declared)
+param Tuning_Sharp [Composite Sharp] 0.2 0 1 0.05 = 0.2
+param Tuning_Persistence_R [Red Persistence] 0.065 0 1 0.01 = 0.075
+param Tuning_Persistence_G [Green Persistence] 0.05 0 1 0.01 = 0.06
+param Tuning_Persistence_B [Blue Persistence] 0.05 0 1 0.01 = 0.06
+param Tuning_Bleed [Composite Bleed] 0.5 0 1 0.05 = 1
+param Tuning_Artifacts [Composite Artifacts] 0.5 0 1 0.05 = 0.7
+param NTSCLerp [NTSC Artifacts] 1 0 1 1 = 1
+param NTSCArtifactScale [NTSC Artifact Scale] 255 0 1000 5 = 200
+param animate_artifacts [Animate NTSC Artifacts] 1 0 1 1 = 1
+param ia_target_gamma [Target Gamma] 2.2 0.1 5 0.1
+param ia_monitor_gamma [Monitor Gamma] 2.2 0.1 5 0.1
+param ia_overscan_percent_x [Horizontal Overscan %] 0 -25 25 1
+param ia_overscan_percent_y [Vertical Overscan %] 0 -25 25 1
+param ia_saturation [Saturation] 1 0 5 0.1
+param ia_contrast [Contrast] 1 0 10 0.05
+param ia_luminance [Luminance] 1 0 2 0.1
+param ia_black_level [Black Level] 0 -0.3 0.3 0.01
+param ia_bright_boost [Brightness Boost] 0 -1 1 0.05
+param ia_invert [Invert Colors] 0 0 1 1
+param ia_R [Red Channel] 1 0 2 0.05
+param ia_G [Green Channel] 1 0 2 0.05
+param ia_B [Blue Channel] 1 0 2 0.05
+param ia_ZOOM [Zoom Factor] 1 0 4 0.01
+param ia_XPOS [X Modifier] 0 -2 2 0.005
+param ia_YPOS [Y Modifier] 0 -2 2 0.005
+param ia_TOPMASK [Overscan Mask Top] 0 0 1 0.0025
+param ia_BOTMASK [Overscan Mask Bottom] 0 0 1 0.0025
+param ia_LMASK [Overscan Mask Left] 0 0 1 0.0025
+param ia_RMASK [Overscan Mask Right] 0 0 1 0.0025
+param ia_GRAIN_STR [Film Grain] 0 0 72 6
+param ia_SHARPEN [Sharpen] 0 0 1 0.05
+param ia_FLIP_HORZ [Flip Horiz Axis] 0 0 1 1
+param ia_FLIP_VERT [Flip Vert Axis] 0 0 1 1
+param bloom_scale_down [Downsample Bloom Scale] 0.015 0 0.03 0.001 = 0.015
+param bloom_scale_up [Upsample Bloom Scale] 0.02 0 0.03 0.001 = 0.02
+param BloomPower [Bloom Power] 1 0 10 0.1 = 1
+param BloomScalar [Bloom Scalar] 0.1 0 1 0.05 = 0.1
+param Tuning_Overscan [Overscan] 0.95 0 1 0.05 = 0.95
+param Tuning_Barrel [Barrel Distortion] 0.25 0 1 0.05 = 0.25
+param mask_toggle [Mask Toggle] 1 0 1 1 = 1
+param CRTMask_Scale [CRT Mask Scale] 1 0 10 0.5 = 1
+param Tuning_Satur [Saturation] 1 0 1 0.05 = 0.9
+param Tuning_Mask_Brightness [Mask Brightness] 0.5 0 1 0.05 = 0.6
+param Tuning_Mask_Opacity [Mask Opacity] 0.3 0 1 0.05 = 0.5
+param GRAIN_STR [] 0 0 0 0 = 3 (unused)
+
+21 explicit parameters:
+GRAIN_STR
+Tuning_Sharp
+Tuning_Persistence_R
+Tuning_Persistence_G
+Tuning_Persistence_B
+Tuning_Bleed
+Tuning_Artifacts
+NTSCLerp
+NTSCArtifactScale
+animate_artifacts
+CRTMask_Scale
+Tuning_Satur
+Tuning_Mask_Brightness
+Tuning_Mask_Opacity
+bloom_scale_down
+bloom_scale_up
+BloomPower
+BloomScalar
+Tuning_Overscan
+Tuning_Barrel
+mask_toggle
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	5 RTs:
+		0: 1*input (shared)
+		1: 1*input for pass 1
+		2: 1*input for pass 3
+		3: 1*input for pass 0
+		4: 1*input for pass 0
+	Pass 0:
+		RT: 3-4
+		No read transitions
+	Pass 1:
+		RT: 1
+		Write transition pass 1-2
+	Pass 2:
+		RT: 0
+		No read transitions
+		No write transitions
+	Pass 3:
+		RT: 2
+		Read transition pass 1-2
+	Pass 4: RT: 0

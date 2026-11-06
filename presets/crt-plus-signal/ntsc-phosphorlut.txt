@@ -1,0 +1,291 @@
+9 passes
+pass 0:
+	name:    PrePass0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    NPass1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 4
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter quality (unused)
+		User Parameter ntsc_sat (VS)
+		User Parameter cust_fringing (VS)
+		User Parameter cust_artifacting (VS)
+		User Parameter ntsc_bright (VS)
+		User Parameter ntsc_scale
+		User Parameter ntsc_fields (VS)
+		User Parameter ntsc_phase
+		User Parameter ntsc_gamma (FS)
+		User Parameter ntsc_rainbow1 (FS)
+		User Parameter ntsc_taps (FS)
+		User Parameter auto_res
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (unused)
+		User Parameter speedup (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		User Parameter ntsc_scale (FS)
+		User Parameter ntsc_phase (FS)
+		User Parameter ntsc_ring (FS)
+		User Parameter ntsc_cscale (FS)
+		User Parameter ntsc_cscale1 (FS)
+		User Parameter ntsc_taps (FS)
+		User Parameter auto_res
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (unused)
+		User Parameter speedup
+		User Parameter nscale (FS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (104 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter ntsc_phase (FS)
+		User Parameter auto_res
+		User Parameter ntsc_sharp (FS)
+		User Parameter ntsc_fonts (FS)
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (FS)
+		User Parameter ntsc_shape (FS)
+		User Parameter ntsc_gamma (FS)
+		User Parameter ntsc_rainbow1 (FS)
+		User Parameter speedup
+		User Parameter RFNOISE
+		User Parameter RFNOISE1 (FS)
+		User Parameter RFNOISE2 (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+		FS 4: Pass 0 Output nearest clamp_to_border
+pass 4:
+	name:    firstPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 4
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter percent
+		User Parameter enable_480i
+		User Parameter top_field_first
+		User Parameter input_gamma
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+pass 5:
+	name:    blurPassV
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 4
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+pass 6:
+	name:    blurPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 4
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+pass 7:
+	name:    phosphorPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 16
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter PHOSPHOR_SCALE_X
+		User Parameter PHOSPHOR_SCALE_Y
+		User Parameter phosphor_layout
+	Bound Textures:
+		FS 3: User Texture 0 (shadow) nearest clamp_to_border
+		FS 4: User Texture 1 (aperture) nearest clamp_to_border
+		FS 5: User Texture 2 (slot) nearest clamp_to_border
+		FS 6: Pass 4 Output linear clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 16
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter diffusion
+		User Parameter out_gamma
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+		FS 3: Pass 6 Output linear clamp_to_border
+		FS 4: Pass 7 Output linear clamp_to_border
+3 textures
+tex 0:
+	name:   shadow
+	path:   crt/crt-effects/shaders/phosphorlut/luts/shadowmask.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   aperture
+	path:   crt/crt-effects/shaders/phosphorlut/luts/aperture-grille.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2:
+	name:   slot
+	path:   crt/crt-effects/shaders/phosphorlut/luts/slotmask.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+42 declared parameters
+param ntsc-row0 [------------------------------------------------] 0 0 0 1 (unused)
+param auto_res [          SNES/Amiga Hi-Res Auto Mode] 0 0 1 1
+param filter_res [          Horizontal Filtering Resolution] 1 0.5 8 0.1 (unused)
+param speedup [          Speedup w. higher Internal Res.] 1 1 4 1
+param ntsc-row1 [------------------------------------------------] 0 0 0 1 (unused)
+param quality [INFO --> A&F Values: Svideo = 0.0 | Composite = 1.0 | RF = 2.0] 0 0 0 1 = 1
+param cust_artifacting [NTSC Artifacting Value] 1 0 5 0.1
+param cust_fringing [NTSC Fringing Value] 1 0 5 0.1
+param ntsc-row2 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_fields [NTSC Merge Fields: Auto | NO | YES] -1 -1 1 1
+param ntsc_phase [NTSC Phase: Auto | 2 phase | 3 phase | Mixed | PCE] 1 1 5 1
+param ntsc_scale [NTSC Resolution Scaling] 1 0.2 2.5 0.025
+param nscale [NTSC Filter Scaling] 1 0.2 2.5 0.025
+param ntsc_sat [NTSC Color Saturation] 1 0 2 0.01
+param ntsc_bright [NTSC Brightness] 1 0 1.5 0.01
+param ntsc_gamma [NTSC Filtering Gamma Correction] 1 0.25 2.5 0.025
+param ntsc_rainbow1 [NTSC Coloring/Rainbow Effect (2-phase)] 0 0 3 1
+param ntsc-row3 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_taps [NTSC # of Taps (Filter Width)] 32 6 48 1
+param ntsc_charp [NTSC Preserve 'Edge' Colors 2-phase] 0 0 10 0.5
+param ntsc_charp3 [NTSC Preserve 'Edge' Colors 3-phase] 0 0 10 0.5
+param ntsc_cscale [NTSC Chroma Scaling / Bleeding (2-phase)] 1 0.5 4 0.05
+param ntsc_cscale1 [NTSC Chroma Scaling / Bleeding (3-phase)] 1 0.2 2.25 0.05
+param ntsc-row4 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_ring [NTSC Anti-Ringing] 0.5 0 1 0.1
+param ntsc_sharp [NTSC Sharpness (Adaptive)] 0 -10 10 0.5
+param ntsc_fonts [NTSC Sharpness - Preserve Fonts (0.35 is a Good Spot)] 0.25 0.25 1 0.01
+param ntsc_shape [NTSC Sharpness Shape] 0.8 0.5 1 0.025
+param ntsc-row5 [------------------------------------------------] 0 0 0 1 (unused)
+param RFNOISE [NTSC RF Noise Frequency  ] 0.3 0 1 0.01
+param RFNOISE1 [NTSC RF Noise Luma+      ] 0 0 0.7 0.01
+param RFNOISE2 [NTSC RF Noise Chroma+    ] 0 0 0.7 0.01
+param ntsc-row6 [------------------------------------------------] 0 0 0 1 (unused)
+param input_gamma [CRT Gamma] 2.5 0 5 0.1
+param percent [Interlacing Scanline Bright %] 0 0 1 0.05
+param enable_480i [Enable 480i Mode] 1 0 1 1
+param top_field_first [Top Field First Enable] 0 0 1 1
+param PHOSPHOR_SCALE_X [Phosphor Scale X] 2 1 12 1 = 4
+param PHOSPHOR_SCALE_Y [Phosphor Scale Y] 4 1 12 1
+param phosphor_layout [Phosphor Layout] 1 1 3 1
+param diffusion [Halation Strength] 0.5 0 1 0.01 = 0.6
+param out_gamma [Display Gamma] 2.2 1.5 3 0.1
+
+2 explicit parameters:
+diffusion
+PHOSPHOR_SCALE_X
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	9 RTs:
+		0: 1*input for pass 0
+		1: 4*input x 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 2*input x 1*input R16G16B16A16_SFLOAT for pass 2
+		3: 2*input x 1*input for pass 3
+		4: 4*input x 2*input R8G8B8A8_SRGB for pass 4
+		5: 4*input x 2*input R8G8B8A8_SRGB for pass 5
+		6: 4*input x 2*input R8G8B8A8_SRGB for pass 6
+		7: 16*input x 4*input R8G8B8A8_SRGB for pass 7
+		8: 16*input x 4*input for pass 8
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4: RT: 4
+	Pass 5: RT: 5
+	Pass 6:
+		RT: 6
+		Write transition pass 6-7
+	Pass 7:
+		RT: 7
+		No read transitions
+		No write transitions
+	Pass 8:
+		RT: 8
+		Read transition pass 6-7

@@ -1,0 +1,2752 @@
+10 passes
+pass 0:
+	name:    DerezedPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Input Size
+		Input Size
+		Input History 1 Size
+		Pass 0 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (unused)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (unused)
+		User Parameter HSM_INTERLACE_MODE (unused)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (unused)
+		User Parameter iscans (unused)
+		User Parameter vga_mode (unused)
+		User Parameter hiscan (unused)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (unused)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (unused)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (unused)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (unused)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (unused)
+		User Parameter HSM_MONOCHROME_MODE (unused)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (unused)
+		User Parameter HSM_MONOCHROME_GAMMA (unused)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (unused)
+		User Parameter HSM_MONOCHROME_SATURATION (unused)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (unused)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (unused)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (unused)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE (unused)
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (unused)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (unused)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN (unused)
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG (unused)
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS (unused)
+		User Parameter HSM_BG_OPACITY (unused)
+		User Parameter HSM_BG_BRIGHTNESS (unused)
+		User Parameter HSM_BG_BLEND_MODE (unused)
+		User Parameter GAMMA_INPUT (unused)
+		User Parameter gamma_out (unused)
+		User Parameter post_br (unused)
+		User Parameter post_br_affect_black_level (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (unused)
+		User Parameter g_Dark_to_Dim (unused)
+		User Parameter g_GCompress (unused)
+		User Parameter wp_temperature (unused)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (unused)
+		User Parameter g_SMS_bl (unused)
+		User Parameter g_CRT_br (unused)
+		User Parameter g_CRT_bg (unused)
+		User Parameter g_CRT_bb (unused)
+		User Parameter g_CRT_rf (unused)
+		User Parameter g_CRT_sl (unused)
+		User Parameter g_satr (unused)
+		User Parameter g_satg (unused)
+		User Parameter g_satb (unused)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    InfoCachePass
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 1 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (FS)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (FS)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (FS)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (unused)
+		User Parameter HSM_INTERLACE_MODE (unused)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (unused)
+		User Parameter iscans (unused)
+		User Parameter vga_mode (unused)
+		User Parameter hiscan (unused)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (FS)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (FS)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (unused)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (unused)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (unused)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (unused)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (unused)
+		User Parameter HSM_MONOCHROME_MODE (unused)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (unused)
+		User Parameter HSM_MONOCHROME_GAMMA (unused)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (unused)
+		User Parameter HSM_MONOCHROME_SATURATION (unused)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (FS)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (FS)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (FS)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (FS)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (FS)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (FS)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (FS)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (FS)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (FS)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (FS)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (FS)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (FS)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS
+		User Parameter HSM_BG_OPACITY
+		User Parameter HSM_BG_BRIGHTNESS
+		User Parameter HSM_BG_BLEND_MODE
+		User Parameter GAMMA_INPUT (unused)
+		User Parameter gamma_out (unused)
+		User Parameter post_br (unused)
+		User Parameter post_br_affect_black_level (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (unused)
+		User Parameter g_Dark_to_Dim (unused)
+		User Parameter g_GCompress (unused)
+		User Parameter wp_temperature (unused)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (unused)
+		User Parameter g_SMS_bl (unused)
+		User Parameter g_CRT_br (unused)
+		User Parameter g_CRT_bg (unused)
+		User Parameter g_CRT_bb (unused)
+		User Parameter g_CRT_rf (unused)
+		User Parameter g_CRT_sl (unused)
+		User Parameter g_satr (unused)
+		User Parameter g_satg (unused)
+		User Parameter g_satb (unused)
+	Bound Textures:
+		FS 1: Pass 0 Output nearest clamp_to_border
+		FS 2: Pass 1 Output History 1 nearest clamp_to_border
+		FS 3: User Texture 4 (ScreenPlacementImage) nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 3:
+	name:    ColorCorrectPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	mipmapped
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Pass 2 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 3 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (unused)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (unused)
+		User Parameter HSM_INTERLACE_MODE (unused)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (unused)
+		User Parameter iscans (unused)
+		User Parameter vga_mode (unused)
+		User Parameter hiscan (unused)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (unused)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (unused)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (unused)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (unused)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (unused)
+		User Parameter HSM_MONOCHROME_MODE (unused)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (unused)
+		User Parameter HSM_MONOCHROME_GAMMA (unused)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (unused)
+		User Parameter HSM_MONOCHROME_SATURATION (unused)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (unused)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (unused)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (unused)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE (unused)
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (unused)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (unused)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN (unused)
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG (unused)
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS (unused)
+		User Parameter HSM_BG_OPACITY (unused)
+		User Parameter HSM_BG_BRIGHTNESS (unused)
+		User Parameter HSM_BG_BLEND_MODE (unused)
+		User Parameter GAMMA_INPUT (unused)
+		User Parameter gamma_out (unused)
+		User Parameter post_br (FS)
+		User Parameter post_br_affect_black_level (FS)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (FS)
+		User Parameter g_Dark_to_Dim (FS)
+		User Parameter g_GCompress (FS)
+		User Parameter wp_temperature (FS)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (FS)
+		User Parameter g_SMS_bl (FS)
+		User Parameter g_CRT_br (FS)
+		User Parameter g_CRT_bg (FS)
+		User Parameter g_CRT_bb (FS)
+		User Parameter g_CRT_rf (FS)
+		User Parameter g_CRT_sl (FS)
+		User Parameter g_satr (FS)
+		User Parameter g_satg (FS)
+		User Parameter g_satb (FS)
+	Push (120 bytes, FS):
+		User Parameter g_signal_type
+		User Parameter g_crtgamut
+		User Parameter g_space_out
+		User Parameter g_hue_degrees
+		User Parameter g_U_SHIFT
+		User Parameter g_V_SHIFT
+		User Parameter g_U_MUL
+		User Parameter g_V_MUL
+		User Parameter g_CRT_b
+		User Parameter g_CRT_c
+		User Parameter g_CRT_l
+		User Parameter g_lum_fix
+		User Parameter g_sat
+		User Parameter g_vibr
+		User Parameter g_lum
+		User Parameter g_cntrst
+		User Parameter g_mid
+		User Parameter g_lift
+		User Parameter blr
+		User Parameter blg
+		User Parameter blb
+		User Parameter wlr
+		User Parameter wlg
+		User Parameter wlb
+		User Parameter rg
+		User Parameter rb
+		User Parameter gr
+		User Parameter gb
+		User Parameter br
+		User Parameter bg
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    PrePass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	name:    AvgLumPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, FS):
+		FrameCount
+		Pass 4 Output Size
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+		FS 3: Pass 5 Output History 1 linear clamp_to_border
+pass 6:
+	name:    LinearizePass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Pass 5 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 6 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (unused)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (FS)
+		User Parameter HSM_INTERLACE_MODE (FS)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (FS)
+		User Parameter iscans (FS)
+		User Parameter vga_mode (FS)
+		User Parameter hiscan (FS)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (FS)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (FS)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (FS)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (FS)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (FS)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (FS)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (unused)
+		User Parameter HSM_MONOCHROME_MODE (unused)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (unused)
+		User Parameter HSM_MONOCHROME_GAMMA (unused)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (unused)
+		User Parameter HSM_MONOCHROME_SATURATION (unused)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (unused)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (unused)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (unused)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE (unused)
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (unused)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (unused)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN (unused)
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG (unused)
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS (unused)
+		User Parameter HSM_BG_OPACITY (unused)
+		User Parameter HSM_BG_BRIGHTNESS (unused)
+		User Parameter HSM_BG_BLEND_MODE (unused)
+		User Parameter GAMMA_INPUT (FS)
+		User Parameter gamma_out (unused)
+		User Parameter post_br (unused)
+		User Parameter post_br_affect_black_level (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (unused)
+		User Parameter g_Dark_to_Dim (unused)
+		User Parameter g_GCompress (unused)
+		User Parameter wp_temperature (unused)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (unused)
+		User Parameter g_SMS_bl (unused)
+		User Parameter g_CRT_br (unused)
+		User Parameter g_CRT_bg (unused)
+		User Parameter g_CRT_bb (unused)
+		User Parameter g_CRT_rf (unused)
+		User Parameter g_CRT_sl (unused)
+		User Parameter g_satr (unused)
+		User Parameter g_satg (unused)
+		User Parameter g_satb (unused)
+	Push (36 bytes, FS):
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+		FS 3: Pass 1 Output nearest clamp_to_border
+pass 7:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Pass 6 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 7 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (unused)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (unused)
+		User Parameter HSM_INTERLACE_MODE (unused)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (unused)
+		User Parameter iscans (unused)
+		User Parameter vga_mode (unused)
+		User Parameter hiscan (unused)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (unused)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (unused)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (unused)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (unused)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (unused)
+		User Parameter HSM_MONOCHROME_MODE (unused)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (unused)
+		User Parameter HSM_MONOCHROME_GAMMA (unused)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (unused)
+		User Parameter HSM_MONOCHROME_SATURATION (unused)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (unused)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (unused)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (unused)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE (unused)
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (unused)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (unused)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN (unused)
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG (unused)
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS (unused)
+		User Parameter HSM_BG_OPACITY (unused)
+		User Parameter HSM_BG_BRIGHTNESS (unused)
+		User Parameter HSM_BG_BLEND_MODE (unused)
+		User Parameter GAMMA_INPUT (unused)
+		User Parameter gamma_out (FS)
+		User Parameter post_br (unused)
+		User Parameter post_br_affect_black_level (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (unused)
+		User Parameter g_Dark_to_Dim (unused)
+		User Parameter g_GCompress (unused)
+		User Parameter wp_temperature (unused)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (unused)
+		User Parameter g_SMS_bl (unused)
+		User Parameter g_CRT_br (unused)
+		User Parameter g_CRT_bg (unused)
+		User Parameter g_CRT_bb (unused)
+		User Parameter g_CRT_rf (unused)
+		User Parameter g_CRT_sl (unused)
+		User Parameter g_satr (unused)
+		User Parameter g_satg (unused)
+		User Parameter g_satb (unused)
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_border
+pass 8:
+	name:    CRTPass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Pass 7 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 8 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (unused)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (unused)
+		User Parameter HSM_INTERLACE_MODE (unused)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (unused)
+		User Parameter iscans (unused)
+		User Parameter vga_mode (unused)
+		User Parameter hiscan (unused)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (FS)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (FS)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (unused)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (unused)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (unused)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (unused)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (unused)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (unused)
+		User Parameter HSM_MONOCHROME_MODE (unused)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (unused)
+		User Parameter HSM_MONOCHROME_GAMMA (unused)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (unused)
+		User Parameter HSM_MONOCHROME_SATURATION (unused)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (unused)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (unused)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (unused)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (unused)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (unused)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (unused)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (unused)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS
+		User Parameter HSM_BG_OPACITY
+		User Parameter HSM_BG_BRIGHTNESS
+		User Parameter HSM_BG_BLEND_MODE
+		User Parameter GAMMA_INPUT (FS)
+		User Parameter gamma_out (FS)
+		User Parameter post_br (unused)
+		User Parameter post_br_affect_black_level (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (FS)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (unused)
+		User Parameter g_Dark_to_Dim (unused)
+		User Parameter g_GCompress (unused)
+		User Parameter wp_temperature (unused)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (unused)
+		User Parameter g_SMS_bl (unused)
+		User Parameter g_CRT_br (unused)
+		User Parameter g_CRT_bg (unused)
+		User Parameter g_CRT_bb (unused)
+		User Parameter g_CRT_rf (unused)
+		User Parameter g_CRT_sl (unused)
+		User Parameter g_satr (unused)
+		User Parameter g_satg (unused)
+		User Parameter g_satb (unused)
+	Push (96 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		User Parameter brightboost
+		User Parameter saturation
+		User Parameter scanline
+		User Parameter beam_min
+		User Parameter beam_max
+		User Parameter h_sharp
+		User Parameter shadowMask
+		User Parameter masksize (unused)
+		User Parameter mcut
+		User Parameter maskDark
+		User Parameter maskLight
+		User Parameter CGWG
+	Bound Textures:
+		FS 1: Pass 7 Output linear clamp_to_border
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 9:
+	name:    PostCRTPass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (2856 bytes, VS FS):
+		MVP
+		Pass 8 Output Size
+		Input Size
+		Input History 1 Size
+		Pass 9 Output Size
+		FinalViewportSize
+		Pass 0 Output Size
+		FrameDirection
+		FrameCount
+		User Parameter HSM_RESOLUTION_DEBUG_ON
+		User Parameter HSM_SINDEN_BORDER_ON
+		User Parameter HSM_SINDEN_BORDER_BRIGHTNESS
+		User Parameter HSM_SINDEN_BORDER_THICKNESS
+		User Parameter HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION
+		User Parameter HSM_CACHE_GRAPHICS_ON
+		User Parameter HSM_CACHE_UPDATE_INDICATOR_MODE
+		User Parameter HSM_GLOBAL_GRAPHICS_BRIGHTNESS
+		User Parameter HSM_STATIC_LAYERS_GAMMA
+		User Parameter HSM_AMBIENT_LIGHTING_OPACITY
+		User Parameter HSM_AMBIENT1_OPACITY
+		User Parameter HSM_AMBIENT2_OPACITY
+		User Parameter HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE
+		User Parameter HSM_AMBIENT1_HUE
+		User Parameter HSM_AMBIENT1_SATURATION
+		User Parameter HSM_AMBIENT1_VALUE
+		User Parameter HSM_AMBIENT1_CONTRAST
+		User Parameter HSM_AMBIENT1_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT1_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_SCALE
+		User Parameter HSM_AMBIENT1_SCALE_X
+		User Parameter HSM_AMBIENT1_ROTATE
+		User Parameter HSM_AMBIENT1_MIRROR_HORZ
+		User Parameter HSM_AMBIENT1_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT1_POSITION_X
+		User Parameter HSM_AMBIENT1_POSITION_Y
+		User Parameter HSM_AMBIENT2_HUE
+		User Parameter HSM_AMBIENT2_SATURATION
+		User Parameter HSM_AMBIENT2_VALUE
+		User Parameter HSM_AMBIENT2_CONTRAST
+		User Parameter HSM_AMBIENT2_SCALE_KEEP_ASPECT
+		User Parameter HSM_AMBIENT2_SCALE_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_SCALE
+		User Parameter HSM_AMBIENT2_SCALE_X
+		User Parameter HSM_AMBIENT2_ROTATE
+		User Parameter HSM_AMBIENT2_MIRROR_HORZ
+		User Parameter HSM_AMBIENT2_POS_INHERIT_MODE
+		User Parameter HSM_AMBIENT2_POSITION_X
+		User Parameter HSM_AMBIENT2_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM
+		User Parameter HSM_VIEWPORT_POSITION_X
+		User Parameter HSM_VIEWPORT_POSITION_Y
+		User Parameter HSM_VIEWPORT_ZOOM_MASK
+		User Parameter HSM_FLIP_VIEWPORT_VERTICAL
+		User Parameter HSM_FLIP_VIEWPORT_HORIZONTAL
+		User Parameter HSM_FLIP_CORE_VERTICAL
+		User Parameter HSM_FLIP_CORE_HORIZONTAL
+		User Parameter HSM_ROTATE_CORE_IMAGE
+		User Parameter HSM_ASPECT_RATIO_ORIENTATION
+		User Parameter HSM_ASPECT_RATIO_MODE
+		User Parameter HSM_ASPECT_RATIO_EXPLICIT
+		User Parameter HSM_INT_SCALE_MODE (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET (unused)
+		User Parameter HSM_INT_SCALE_MULTIPLE_OFFSET_LONG (unused)
+		User Parameter HSM_INT_SCALE_MAX_HEIGHT
+		User Parameter HSM_VERTICAL_PRESET
+		User Parameter HSM_NON_INTEGER_SCALE
+		User Parameter HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER
+		User Parameter HSM_PHYSICAL_MONITOR_ASPECT_RATIO
+		User Parameter HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE
+		User Parameter HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE
+		User Parameter HSM_USE_IMAGE_FOR_PLACEMENT
+		User Parameter HSM_PLACEMENT_IMAGE_USE_HORIZONTAL
+		User Parameter HSM_PLACEMENT_IMAGE_MODE
+		User Parameter HSM_NON_INTEGER_SCALE_OFFSET
+		User Parameter HSM_USE_SNAP_TO_CLOSEST_INT_SCALE
+		User Parameter HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE
+		User Parameter HSM_SCREEN_POSITION_X
+		User Parameter HSM_SCREEN_POSITION_Y
+		User Parameter HSM_CROP_MODE
+		User Parameter HSM_CROP_PERCENT_ZOOM
+		User Parameter HSM_CROP_PERCENT_TOP
+		User Parameter HSM_CROP_PERCENT_BOTTOM
+		User Parameter HSM_CROP_PERCENT_LEFT
+		User Parameter HSM_CROP_PERCENT_RIGHT
+		User Parameter HSM_CROP_BLACK_THRESHOLD
+		User Parameter HSM_SCANLINE_DIRECTION
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR
+		User Parameter HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR
+		User Parameter HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR
+		User Parameter HSM_INTERLACE_TRIGGER_RES (unused)
+		User Parameter HSM_INTERLACE_MODE (unused)
+		User Parameter HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS (unused)
+		User Parameter HSM_INTERLACE_SCANLINE_EFFECT (unused)
+		User Parameter iscans (unused)
+		User Parameter vga_mode (unused)
+		User Parameter hiscan (unused)
+		User Parameter HSM_FAKE_SCANLINE_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_OPACITY (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES_MODE (unused)
+		User Parameter HSM_FAKE_SCANLINE_RES (unused)
+		User Parameter HSM_FAKE_SCANLINE_INT_SCALE (unused)
+		User Parameter HSM_FAKE_SCANLINE_ROLL (unused)
+		User Parameter HSM_FAKE_SCANLINE_CURVATURE (unused)
+		User Parameter HSM_DUALSCREEN_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS
+		User Parameter HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET
+		User Parameter HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION
+		User Parameter HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE
+		User Parameter HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS
+		User Parameter HSM_2ND_SCREEN_ASPECT_RATIO_MODE
+		User Parameter HSM_2ND_SCREEN_INDEPENDENT_SCALE
+		User Parameter HSM_2ND_SCREEN_SCALE_OFFSET
+		User Parameter HSM_2ND_SCREEN_POS_X
+		User Parameter HSM_2ND_SCREEN_POS_Y
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_ZOOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_TOP
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_LEFT
+		User Parameter HSM_2ND_SCREEN_CROP_PERCENT_RIGHT
+		User Parameter HSM_CURVATURE_MODE
+		User Parameter HSM_CURVATURE_2D_SCALE_LONG_AXIS (FS)
+		User Parameter HSM_CURVATURE_2D_SCALE_SHORT_AXIS (FS)
+		User Parameter HSM_CURVATURE_3D_RADIUS
+		User Parameter HSM_CURVATURE_3D_VIEW_DIST
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_X
+		User Parameter HSM_CURVATURE_3D_TILT_ANGLE_Y
+		User Parameter HSM_CRT_CURVATURE_SCALE
+		User Parameter HSM_SIGNAL_NOISE_ON (unused)
+		User Parameter HSM_SIGNAL_NOISE_AMOUNT (unused)
+		User Parameter HSM_SIGNAL_NOISE_BLACK_LEVEL (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MODE (unused)
+		User Parameter HSM_SIGNAL_NOISE_SIZE_MULT (unused)
+		User Parameter HSM_SIGNAL_NOISE_TYPE (unused)
+		User Parameter HSM_ANTI_FLICKER_ON (unused)
+		User Parameter HSM_ANTI_FLICKER_THRESHOLD (unused)
+		User Parameter HSM_AB_COMPARE_SHOW_MODE
+		User Parameter HSM_AB_COMPARE_AREA
+		User Parameter HSM_AB_COMPARE_FREEZE_CRT_TUBE
+		User Parameter HSM_AB_COMPARE_FREEZE_GRAPHICS
+		User Parameter HSM_AB_COMPARE_SPLIT_POSITION
+		User Parameter HSM_SHOW_PASS_INDEX
+		User Parameter HSM_SHOW_PASS_ALPHA
+		User Parameter HSM_SHOW_PASS_APPLY_SCREEN_COORD
+		User Parameter HSM_SCREEN_VIGNETTE_ON (FS)
+		User Parameter HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_VIGNETTE_STRENGTH (FS)
+		User Parameter HSM_SCREEN_VIGNETTE_POWER (FS)
+		User Parameter HSM_SCREEN_VIGNETTE_IN_REFLECTION (FS)
+		User Parameter HSM_MONOCHROME_MODE (FS)
+		User Parameter HSM_MONOCHROME_BRIGHTNESS (FS)
+		User Parameter HSM_MONOCHROME_GAMMA (FS)
+		User Parameter HSM_MONOCHROME_HUE_OFFSET (FS)
+		User Parameter HSM_MONOCHROME_SATURATION (FS)
+		User Parameter HSM_MONOCHROME_DUALSCREEN_VIS_MODE
+		User Parameter HSM_SCREEN_REFLECTION_SCALE
+		User Parameter HSM_SCREEN_REFLECTION_POS_X
+		User Parameter HSM_SCREEN_REFLECTION_POS_Y
+		User Parameter HSM_TUBE_DIFFUSE_MODE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_OPACITY
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMOUNT
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_HUE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SATURATION
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_GAMMA
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_DIFFUSE_IMAGE_ROTATION
+		User Parameter HSM_TUBE_EMPTY_THICKNESS (unused)
+		User Parameter HSM_TUBE_EMPTY_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_TUBE_DIFFUSE_FORCE_ASPECT (unused)
+		User Parameter HSM_TUBE_EXPLICIT_ASPECT (unused)
+		User Parameter HSM_SCREEN_CORNER_RADIUS_SCALE (unused)
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ON
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT
+		User Parameter HSM_TUBE_SHADOW_IMAGE_ON
+		User Parameter HSM_TUBE_SHADOW_IMAGE_OPACITY
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_SCALE_Y
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_X
+		User Parameter HSM_TUBE_SHADOW_IMAGE_POS_Y
+		User Parameter HSM_TUBE_SHADOW_CURVATURE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_SCALE
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL
+		User Parameter HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_ON
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE
+		User Parameter HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY
+		User Parameter HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY
+		User Parameter HSM_TUBE_STATIC_BLACK_LEVEL
+		User Parameter HSM_TUBE_STATIC_AMBIENT_LIGHTING
+		User Parameter HSM_TUBE_STATIC_AMBIENT2_LIGHTING
+		User Parameter HSM_TUBE_STATIC_SCALE
+		User Parameter HSM_TUBE_STATIC_SCALE_X
+		User Parameter HSM_TUBE_STATIC_POS_X
+		User Parameter HSM_TUBE_STATIC_POS_Y
+		User Parameter HSM_TUBE_STATIC_SHADOW_OPACITY
+		User Parameter HSM_TUBE_STATIC_DITHER_SAMPLES
+		User Parameter HSM_TUBE_STATIC_DITHER_DISTANCE
+		User Parameter HSM_TUBE_STATIC_DITHER_AMOUNT
+		User Parameter HSM_CRT_BLEND_MODE (unused)
+		User Parameter HSM_CRT_BLEND_AMOUNT (unused)
+		User Parameter HSM_CRT_SCREEN_BLEND_MODE
+		User Parameter HSM_GLOBAL_CORNER_RADIUS (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_SHARPNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE (FS)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS (unused)
+		User Parameter HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_INDEPENDENT_SCALE (unused)
+		User Parameter HSM_BZL_USE_INDEPENDENT_CURVATURE (FS)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS (FS)
+		User Parameter HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS (FS)
+		User Parameter HSM_BZL_OPACITY
+		User Parameter HSM_BZL_BLEND_MODE
+		User Parameter HSM_BZL_WIDTH
+		User Parameter HSM_BZL_HEIGHT
+		User Parameter HSM_BZL_SCALE_OFFSET (unused)
+		User Parameter HSM_BZL_INNER_CURVATURE_SCALE (FS)
+		User Parameter HSM_BZL_INNER_CORNER_RADIUS_SCALE
+		User Parameter HSM_REFLECT_SHOW_TUBE_FX_AMOUNT (unused)
+		User Parameter HSM_POTATO_SHOW_BG_OVER_SCREEN
+		User Parameter HSM_POTATO_COLORIZE_CRT_WITH_BG
+		User Parameter HSM_POTATO_COLORIZE_BRIGHTNESS
+		User Parameter HSM_BG_OPACITY
+		User Parameter HSM_BG_BRIGHTNESS
+		User Parameter HSM_BG_BLEND_MODE
+		User Parameter GAMMA_INPUT (unused)
+		User Parameter gamma_out (unused)
+		User Parameter post_br (FS)
+		User Parameter post_br_affect_black_level (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_ON (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_MODE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE (unused)
+		User Parameter HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER (unused)
+		User Parameter HSM_OVERSCAN_AMOUNT (unused)
+		User Parameter HSM_OVERSCAN_X (unused)
+		User Parameter HSM_OVERSCAN_Y (unused)
+		User Parameter brightboost (unused)
+		User Parameter beam_min (unused)
+		User Parameter beam_max (unused)
+		User Parameter no_scanlines (unused)
+		User Parameter h_sharp (unused)
+		User Parameter shadowMask (unused)
+		User Parameter mcut (unused)
+		User Parameter masksize (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter g_grade_on (unused)
+		User Parameter g_Dark_to_Dim (unused)
+		User Parameter g_GCompress (unused)
+		User Parameter wp_temperature (unused)
+		User Parameter g_analog (unused)
+		User Parameter g_digital (unused)
+		User Parameter g_sfixes (unused)
+		User Parameter g_MD_Pal (unused)
+		User Parameter g_SMS_bl (unused)
+		User Parameter g_CRT_br (unused)
+		User Parameter g_CRT_bg (unused)
+		User Parameter g_CRT_bb (unused)
+		User Parameter g_CRT_rf (unused)
+		User Parameter g_CRT_sl (unused)
+		User Parameter g_satr (unused)
+		User Parameter g_satg (unused)
+		User Parameter g_satb (unused)
+	Bound Textures:
+		FS  1: Pass 8 Output nearest clamp_to_border
+		FS  2: Pass 1 Output nearest clamp_to_border
+		FS  7: User Texture 5 (BackgroundImage) linear clamp_to_border
+		FS  8: User Texture 6 (BackgroundVertImage) linear clamp_to_border
+		FS 11: Pass 9 Output History 1 nearest clamp_to_border
+22 textures (7 explicit)
+tex 0 (unused):
+	name:   SamplerLUT1
+	path:   bezel/Mega_Bezel/shaders/guest/lut/trinitron-lut.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1 (unused):
+	name:   SamplerLUT2
+	path:   bezel/Mega_Bezel/shaders/guest/lut/inv-trinitron-lut.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2 (unused):
+	name:   SamplerLUT3
+	path:   bezel/Mega_Bezel/shaders/guest/lut/nec-lut.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 3 (unused):
+	name:   SamplerLUT4
+	path:   bezel/Mega_Bezel/shaders/guest/lut/ntsc-lut.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 4:
+	name:   ScreenPlacementImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 5:
+	name:   BackgroundImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: true
+	mipmap: true
+	wrap:   clamp_to_border
+tex 6:
+	name:   BackgroundVertImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: true
+	mipmap: true
+	wrap:   clamp_to_border
+tex 7 (unused):
+	name:   IntroImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 8 (unused):
+	name:   NightLightingImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 9 (unused):
+	name:   NightLighting2Image
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 10 (unused):
+	name:   TubeDiffuseImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 11 (unused):
+	name:   TubeColoredGelImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 12 (unused):
+	name:   TubeShadowImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 13 (unused):
+	name:   TubeStaticReflectionImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 14 (unused):
+	name:   FrameTextureImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 15 (unused):
+	name:   LEDImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 16 (unused):
+	name:   DeviceImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 17 (unused):
+	name:   DeviceVertImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 18 (unused):
+	name:   DeviceLEDImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 19 (unused):
+	name:   DecalImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 20 (unused):
+	name:   CabinetGlassImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 21 (unused):
+	name:   TopLayerImage
+	path:   bezel/Mega_Bezel/shaders/textures/Placeholder_Transparent_16x16.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+438 parameters (436 declared)
+param HSM_MEGA_BEZEL_TITLE [[ --- HSM MEGA BEZEL V1.17.2_2024-05-18 --- ]] 0 0 0.001 0.001 (unused)
+param HSM_RESOLUTION_DEBUG_ON [          Show Resolution Info] 0 0 1 1
+param HSM_CRT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_CRT_TITLE [[ CRT BRIGHTNESS & GAMMA ]:] 0 0 0.001 0.001 (unused)
+param GAMMA_INPUT [          Gamma In (Game Embedded Gamma) Def 2.4] 2.4 0.1 5 0.05
+param gamma_out [          Gamma Out (Electron Gun Gamma) Def 2.4] 2.4 0.1 5 0.05
+param post_br [          Post CRT Brightness] 1 0.01 5 0.01
+param post_br_affect_black_level [          Post CRT Brightness Affects Grade Black Level] 100 0 100 10
+param HSM_GLOBAL_GRAPHICS_BRIGHTNESS_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_GLOBAL_GRAPHICS_BRIGHTNESS_TITLE [[ GRAPHICS GLOBAL BRIGHTNESS ]:] 0 0 0.001 0.001 (unused)
+param HSM_GLOBAL_GRAPHICS_BRIGHTNESS [          Graphics Brightness] 100 0 500 1
+param HSM_STATIC_LAYERS_GAMMA [          Graphics Gamma Adjust] 1 0.01 5 0.01
+param HSM_AMBIENT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_AMBIENT_TITLE [[ AMBIENT LIGHTING ]:] 0 0 0.001 0.001 (unused)
+param HSM_AMBIENT_LIGHTING_OPACITY [          Ambient Global Opacity Multiplier] 0 0 100 1
+param HSM_AMBIENT1_OPACITY [          Ambient 1st Image Opacity] 100 0 100 1
+param HSM_AMBIENT2_OPACITY [          Ambient 2nd Image Opacity (Used for BG by Default)] 100 0 100 1
+param HSM_AMBIENT_LIGHTING_SWAP_IMAGE_MODE [          Which Images to Use: BOTH | 1 ONLY | 2 ONLY | SWAP] 0 0 3 1
+param HSM_SINDEN_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SINDEN_TITLE [[ SINDEN LIGHTGUN BORDER ]:] 0 0 0.001 0.001 (unused)
+param HSM_SINDEN_BORDER_ON [         Show Border] 0 0 1 1 = 1
+param HSM_SINDEN_BORDER_BRIGHTNESS [         Brightness] 60 0 200 5
+param HSM_SINDEN_BORDER_THICKNESS [         Thickness] 2 0 30 0.5 = 3
+param HSM_SINDEN_BORDER_EMPTY_TUBE_COMPENSATION [         Compensate Empty Tube] 0 0 1 1 = 1
+param HSM_ZOOM_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_VIEWPORT_ZOOM_TITLE [[ VIEWPORT ZOOM ]:] 0 0 0.001 0.001 (unused)
+param HSM_VIEWPORT_ZOOM [          Viewport Zoom] 100 10 500 0.2
+param HSM_VIEWPORT_ZOOM_MASK [          Zoom CRT Mask] 0 0 1 1
+param HSM_VIEWPORT_POSITION_X [          Viewport Position X] 0 -500 500 1
+param HSM_VIEWPORT_POSITION_Y [          Viewport Position Y] 0 -500 500 1
+param HSM_FLIP_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_FLIP_ROTATE_TITLE [[ FLIP & ROTATE ]:] 0 0 0.001 0.001 (unused)
+param HSM_FLIP_VIEWPORT_VERTICAL [          Flip Viewport Vertical] 0 0 1 1
+param HSM_FLIP_VIEWPORT_HORIZONTAL [          Flip Viewport Horizontal] 0 0 1 1
+param HSM_FLIP_CORE_VERTICAL [          Flip Core Image Vertical] 0 0 1 1
+param HSM_FLIP_CORE_HORIZONTAL [          Flip Core Image Horizontal] 0 0 1 1
+param HSM_ROTATE_CORE_IMAGE [          Rotate CRT Tube --  -1:270 | 0 | 1:90] 0 -1 1 1
+param HSM_ASPECT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_ASPECT_RATIO_TITLE [[ ASPECT RATIO ]:] 0 0 0.001 0.001 (unused)
+param HSM_ASPECT_RATIO_ORIENTATION [          Orientation - Auto | Horizontal | Vertical] 0 0 2 1
+param HSM_ASPECT_RATIO_MODE [         Type - Auto | Explicit | 4:3 | 3:2 | 16:9 | PAR | Full] 0 0 6 1 = 1
+param HSM_ASPECT_RATIO_EXPLICIT [          Explicit Aspect Ratio (Also Auto Ratio Fallback)] 1.3333 0 8 0.002
+param HSM_SCALING_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SCALING_TITLE [[ CRT SCREEN SCALING GENERAL ]:] 0 0 0.001 0.001 (unused)
+param HSM_INT_SCALE_MODE [          Integer Scale Mode - OFF | ShortAxis | BothAxes] 0 0 2 1
+param HSM_VERTICAL_PRESET [       Preset is for Monitor Portrait Mode (Smaller CRT Screen)] 0 0 1 1
+param HSM_INTEGER_SCALE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_INTEGER_SCALE_TITLE [[ INTEGER SCALE ]:] 0 0 0.001 0.001 (unused)
+param HSM_INT_SCALE_MAX_HEIGHT [          Base Integer Scale Max Height %] 89 60 140 0.5
+param HSM_INT_SCALE_MULTIPLE_OFFSET [          Integer Scale Multiple Offset] 0 -20 20 1
+param HSM_INT_SCALE_MULTIPLE_OFFSET_LONG [          Integer Scale Multiple Offset on Long Axis] 0 -20 20 1
+param HSM_NON_INTEGER_SCALE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_NON_INTEGER_SCALE_PERCENT_TITLE [[ NON-INTEGER SCALE PERCENT ]:] 0 0 0.001 0.001 (unused)
+param HSM_NON_INTEGER_SCALE [          Non-Integer Scale %] 82.97 1 200 0.2
+param HSM_PHYSICAL_SIZE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_PHYSICAL_SIZE_TITLE [[ NON-INTEGER - PHYSICAL SIZES ]:] 0 0 0.001 0.001 (unused)
+param HSM_USE_PHYSICAL_SIZE_FOR_NON_INTEGER [          Use Physical Monitor and Tube Sizes for Non-Integer] 0 0 1 1
+param HSM_PHYSICAL_MONITOR_ASPECT_RATIO [          Your Monitor's Aspect Ratio] 1.77 0.25 5 0.01
+param HSM_PHYSICAL_MONITOR_DIAGONAL_SIZE [          Your Monitor's Size (Diagonal)] 27 1 100 0.1
+param HSM_PHYSICAL_SIM_TUBE_DIAGONAL_SIZE [          Simulated Tube Size (Diagonal)] 18.1 1 100 0.1
+param HSM_AUTOMATIC_SCREEN_SCALE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_AUTOMATIC_SCREEN_SCALE_TITLE [[ NON-INTEGER - AUTOMATIC SCREEN SCALE & PLACEMENT ]:] 0 0 0.001 0.001 (unused)
+param HSM_USE_IMAGE_FOR_PLACEMENT [          Use Image For Automatic Placement (Scale and Y Pos)] 0 0 1 1
+param HSM_PLACEMENT_IMAGE_USE_HORIZONTAL [          Auto Place Horizontal (X Pos)] 0 0 1 1
+param HSM_PLACEMENT_IMAGE_MODE [          Placement Image Mode: TRANSPARENCY : WHITE ON BLACK] 0 0 1 1
+param HSM_NONINTEGER_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_NONINTEGER_SCALE_OFFSET_TITLE [[ NON-INTEGER SCALE OFFSET ]:] 0 0 0.001 0.001 (unused)
+param HSM_NON_INTEGER_SCALE_OFFSET [          Non-Integer Scale Offset] 100 5 400 0.1
+param HSM_SNAP_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SNAP_NONINTEGER_TITLE [[ SNAP NON-INTEGER TO CLOSEST INTEGER SCALE ]:] 0 0 0.001 0.001 (unused)
+param HSM_USE_SNAP_TO_CLOSEST_INT_SCALE [          Snap to Closest Integer Scale: OFF | ON] 0 0 1 1
+param HSM_SNAP_TO_CLOSEST_INT_SCALE_TOLERANCE [          Snap To Closest Integer Scale Tolerance] 20 0 300 1
+param HSM_SCREEN_POS_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SCREEN_POSITION_TITLE [[ POSITION OFFSET ]:] 0 0 0.001 0.001 (unused)
+param HSM_SCREEN_POSITION_X [          Position X] 0 -1000 1000 1
+param HSM_SCREEN_POSITION_Y [          Position Y] 0 -1000 1000 1
+param HSM_CROPPING_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_CROPPING_TITLE [[ CROPPING CORE IMAGE ]:] 0 0 0.001 0.001 (unused)
+param HSM_CROP_FYI [    FYI !!! Negative Crop is currently Disabled] 0 0 0.001 0.001 (unused)
+param HSM_CROP_MODE [          Crop Mode  -  OFF | CROP BLACK ONLY | CROP ANY] 2 0 2 1
+param HSM_CROP_PERCENT_ZOOM [          Crop Zoom %] 0 -50 100 0.1
+param HSM_CROP_PERCENT_TOP [          Crop Top %] 0 -50 100 0.1
+param HSM_CROP_PERCENT_BOTTOM [          Crop Bottom %] 0 -50 100 0.1
+param HSM_CROP_PERCENT_LEFT [          Crop Left %] 0 -50 100 0.1
+param HSM_CROP_PERCENT_RIGHT [          Crop Right %] 0 -50 100 0.1
+param HSM_CROP_BLACK_THRESHOLD [          Black Threshold for 'CROP BLACK ONLY'] 0 0 100 1
+param HSM_GSHARP_DREZ_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param GSHARP_DREZ_TITLE [[ --- DREZ DOWNSAMPLE FILTER - GUEST.R G-SHARP RESAMPLER --- ]:] 0 0 0.01 0.01 (unused)
+param HSM_DREZ_GSHARP_ON [          G-SHARP ON] 1 0 1 1 (unused)
+param HSM_DREZ_THRESHOLD_RATIO [         Downsample Threshold (Original Res Vs Downsampled Res)] 1.5 1 4 0.1 (unused)
+param HSM_DREZ_HSHARP0 [          Filter Range] 2.3 1 6 0.1 (unused)
+param HSM_DREZ_SIGMA_HV [          Gaussian Blur Sigma] 0.75 0.1 7 0.05 (unused)
+param HSM_DREZ_SHAR [          Sharpness Definition] 0.5 0 2 0.05 (unused)
+param HSM_DREZ_HAR [          Anti-Ringing] 0.5 0 1 0.1 (unused)
+param HSM_SAMPLING_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SAMPLING_TITLE [[ CORE RES SAMPLING ]:] 0 0 0.001 0.001 (unused)
+param HSM_CORE_RES_SAMPLING_MULT_SCANLINE_DIR [          Scanline Dir Multiplier] 100 25 1600 25
+param HSM_DOWNSAMPLE_BLUR_SCANLINE_DIR [          Scanline Dir Downsample Blur] 0 0 200 1
+param HSM_CORE_RES_SAMPLING_MULT_OPPOSITE_DIR [          Opposite Dir Multiplier] 100 25 1600 25
+param HSM_DOWNSAMPLE_BLUR_OPPOSITE_DIR [          Opposite Dir Downsample Blur] 0 0 200 1
+param SHARPEN_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param SHARPEN_TITLE [[ FAST SHARPEN - GUEST.R ]:] 0 0 2 0.05 (unused)
+param SHARPEN_ON [          FSharpen - ON] 1 0 1 1 (unused)
+param CSHARPEN [          FSharpen - Sharpen strength] 0 0 5 0.1 (unused)
+param CCONTR [          FSharpen - Sharpen Contrast/Ringing] 0.05 0 0.25 0.01 (unused)
+param CDETAILS [          FSharpen - Details sharpened] 1 0 1 0.05 (unused)
+param DEBLUR [          FSharpen - Deblur Strength (For NTSC Only)] 1 1 7 0.25 (unused)
+param HSM_INTERLACE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_INTERLACE_TITLE [[ SCANLINES & INTERLACING( By Guest.r) ]:] 0 0 0.001 0.001 (unused)
+param HSM_SCANLINE_DIRECTION [          Scanline Direction - Auto | Horiz | Vert] 0 0 2 1
+param hiscan [          High Resolution Scanlines (ScaleFx or XBR Only)] 0 0 1 1
+param no_scanlines [          No-Scanline Mode (Guest Advanced Only)] 0 0 1.5 0.05
+param HSM_INTERLACE_SUPPORT1 [[  Interlace Mode: What Happens if Vertical Res > Trigger Res ]] 0 0 0.001 0.001 (unused)
+param HSM_INTERLACE_SUPPORT2 [[ -1:NO SCANLN 0:NO LACE 1-3:NORM LACE 4-5:INTERPOLATE FIELDS ]] 0 0 0.0001 1 (unused)
+param HSM_INTERLACE_MODE [          Interlace Mode:] 4 -1 5 1
+param HSM_INTERLACE_TRIGGER_RES [          Trigger Res for Interlace, Fake Scanlines & VGA] 375 100 2000 25
+param HSM_INTERLACE_EFFECT_SMOOTHNESS_INTERS [          Interlace Effect Smoothness] 0 0 100 10
+param HSM_INTERLACE_SCANLINE_EFFECT [          Interlace Scanline Effect ('Laced brightness)] 0.2 0 1 0.05
+param iscans [          Interlace (Scanline) Saturation] 0.25 0 1 0.05
+param vga_mode [          VGA Single/Double Scan mode] 0 0 1 1
+param HSM_FAKE_SCANLINES_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_FAKE_SCANLINE_TITLE [[ FAKE SCANLINES ]] 0 0 0.001 0.001 (unused)
+param HSM_FAKE_SCANLINE_MODE [          Show Fake Scanlines - OFF | ON | USE TRIGGER RES] 2 0 2 1
+param HSM_FAKE_SCANLINE_OPACITY [          Opacity - Def 70] 0 0 100 5
+param HSM_FAKE_SCANLINE_RES_MODE [          Scan Resolution Mode: AUTO (CORE RES) : EXPLICIT] 1 0 1 1
+param HSM_FAKE_SCANLINE_RES [          Explicit Scan Resolution] 240 0 480 8
+param HSM_FAKE_SCANLINE_INT_SCALE [          Int Scale Scanlines] 1 0 1 1
+param HSM_FAKE_SCANLINE_ROLL [          Rolling Scanline] 0 -100 100 1
+param HSM_FAKE_SCANLINE_CURVATURE [          Scanline Curvature] 0 0 100 1
+param HSM_OVERSCAN_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_OVERSCAN_TITLE [[ OVERSCAN & RASTER BLOOM ]: ] 0 0 1 1 (unused)
+param HSM_OVERSCAN_AMOUNT [          Overscan %] 0 -50 100 0.5
+param HSM_OVERSCAN_X [          Overscan X %] 0 -50 100 0.5
+param HSM_OVERSCAN_Y [          Overscan Y %] 0 -50 100 0.5
+param HSM_OVERSCAN_RASTER_BLOOM_ON [          Raster Bloom ON -- (Scaling based on average luma)] 0 0 1 1
+param HSM_OVERSCAN_RASTER_BLOOM_MODE [          Raster Bloom Overscan Mode] 2 0 2 1
+param HSM_OVERSCAN_RASTER_BLOOM_AMOUNT [          Raster Bloom %] 5 0 20 1
+param HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE [          Raster Bloom Overscan Neutral Area] 0.3 0 1 0.05
+param HSM_OVERSCAN_RASTER_BLOOM_NEUTRAL_RANGE_CENTER [          Raster Bloom Overscan Neutral Area Center] 0.5 0 1 0.05
+param HSM_CURVATURE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_CURVATURE_TITLE [[ CURVATURE ]:] 0 0 0.001 0.001 (unused)
+param HSM_CURVATURE_MODE [       Curvature Mode  OFF | 2D | 2D-CYL | 3D-1 | 3D-2 | 3D CYL] 1 0 5 1
+param HSM_CURVATURE_2D_SCALE_LONG_AXIS [          2D Curvature on Long Axis] 100 5 400 5
+param HSM_CURVATURE_2D_SCALE_SHORT_AXIS [          2D Curvature on Short Axis] 100 5 400 5
+param HSM_CURVATURE_3D_RADIUS [          3D Radius] 200 16 102400 1
+param HSM_CURVATURE_3D_VIEW_DIST [          3D View Distance - Def 150] 150 50 102400 5
+param HSM_CURVATURE_3D_TILT_ANGLE_X [          3D Tilt Angle X] 0 -120 120 1
+param HSM_CURVATURE_3D_TILT_ANGLE_Y [          3D Tilt Angle Y] 0 -120 120 1
+param HSM_CRT_CURVATURE_SCALE [       CRT Curvature Scale Multiplier: 0 = Less Moire Artifacts] 100 0 100 1
+param HSM_SIGNAL_NOISE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SIGNAL_NOISE_TITLE [[ Signal-Noise ]:] 0 0 0.001 0.001 (unused)
+param HSM_SIGNAL_NOISE_ON [          Signal Noise ON] 0 0 1 1
+param HSM_SIGNAL_NOISE_AMOUNT [          Amount] 0.2 -1 1 0.02
+param HSM_SIGNAL_NOISE_BLACK_LEVEL [          Contrast] 100 0 300 5
+param HSM_SIGNAL_NOISE_SIZE_MODE [          Noise Resolution Mode:  SCANLINE | CORE | SMOOTHED] 0 0 2 1
+param HSM_SIGNAL_NOISE_SIZE_MULT [          Size Mult] 0.5 0.5 4 0.5
+param HSM_SIGNAL_NOISE_TYPE [          Noise Type:  LUMA ADD | COLORED] 0 0 1 1
+param HSM_ANTI_FLICKER_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_ANTI_FLICKER_TITLE [[ ANTI-FLICKER ]:] 0 0 0.001 0.001 (unused)
+param HSM_ANTI_FLICKER_ON [          Anti-Flicker ON] 0 0 1 1
+param HSM_ANTI_FLICKER_THRESHOLD [          Luma Difference Threshold] 25 0 100 5
+param HSM_GLOBAL_GRAPHICS_CACHE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_GLOBAL_GRAPHICS_CACHE_TITLE [[ GRAPHICS CACHE ]:] 0 0 0.001 0.001 (unused)
+param HSM_CACHE_GRAPHICS_ON [         Cache Graphics: OFF | ON] 1 0 1 1
+param HSM_CACHE_UPDATE_INDICATOR_MODE [        Cache Update Indicator: OFF | ON | ONLY IF CACHE IS OFF] 2 0 2 1
+param HSM_CRT_AB_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_CRT_AB_COMPARE_TITLE [[ A/B SPLITSCREEN COMPARE ]:] 0 0 0.001 0.001 (unused)
+param HSM_AB_COMPARE_SHOW_MODE [          Show:  CRT SHADER | ORIGINAL] 0 0 1 1
+param HSM_AB_COMPARE_AREA [          Compare Area:  LEFT | RIGHT | TOP | BOTTOM] 0 0 3 1
+param HSM_AB_COMPARE_SPLIT_POSITION [          Splitscreen Position] 50 0 100 0.2
+param HSM_AB_COMPARE_FREEZE_CRT_TUBE [          Freeze CRT Tube (Freeze Left, New changes on Right)] 0 0 1 1
+param HSM_AB_COMPARE_FREEZE_GRAPHICS [          Freeze Graphics (Freeze Left, New changes on Right)] 0 0 1 1
+param HSM_PASS_VIEWER_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_PASS_VIEWER_TITLE [[ SHOW PASS (For Debugging) ]:] 0 0 0.001 0.001 (unused)
+param HSM_SHOW_PASS_INDEX_INFO1 [     0:END | 1:REFLECTION | 2:TUBE | 3:CRT] 0 0 0.001 0.001 (unused)
+param HSM_SHOW_PASS_INDEX_INFO2 [     4:INTERLACE | 5:COLOR CORRECT & UPSCALE] 0 0 0.001 0.001 (unused)
+param HSM_SHOW_PASS_INDEX_INFO3 [     6:DEDITHER | 7:DREZ | 8:CORE] 0 0 0.001 0.001 (unused)
+param HSM_SHOW_PASS_INDEX_INFO4 [     9:LAYERS TOP | 10:LAYERS BOTTOM] 0 0 0.001 0.001 (unused)
+param HSM_SHOW_PASS_INDEX [          Show Pass Index] 0 0 10 1
+param HSM_SHOW_PASS_APPLY_SCREEN_COORD [          Apply Screen Scale & Curvature to Unscaled Passes] 1 0 1 1
+param HSM_SHOW_PASS_ALPHA [          Show Alpha Channel] 0 0 1 1
+param HSM_SCREEN_VIGNETTE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SCREEN_VIGNETTE_TITLE [[ SCREEN VIGNETTE ]:] 0 0 0.001 0.001 (unused)
+param HSM_SCREEN_VIGNETTE_ON [          Use Vignette] 1 0 1 1
+param HSM_SCREEN_VIGNETTE_DUALSCREEN_VIS_MODE [          Dual Screen Visibility - BOTH | SCREEN 1 | SCREEN 2] 0 0 2 1
+param HSM_SCREEN_VIGNETTE_STRENGTH [          Amount (Strength)] 40 0 98 2
+param HSM_SCREEN_VIGNETTE_POWER [          Corner Amount (Power)] 26 0 200 2
+param HSM_SCREEN_VIGNETTE_IN_REFLECTION [          Amount of Vignette in Reflection] 100 0 100 1
+param HSM_MONOCHROME_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_MONOCHROME_TITLE [[ MONOCHROME ]:] 0 0 0.001 0.001 (unused)
+param HSM_MONOCHROME_MODE [          Monochrome Color: OFF | BW | AMBER | GREEN] 0 0 3 1
+param HSM_MONOCHROME_BRIGHTNESS [          Monochrome Brightness] 100 1 500 1
+param HSM_MONOCHROME_GAMMA [          Monochrome Gamma] 1 0.1 5 0.1
+param HSM_MONOCHROME_HUE_OFFSET [          Monochrome Hue Offset] 0 -180 180 1
+param HSM_MONOCHROME_SATURATION [          Monochrome Saturation] 100 -100 200 1
+param HSM_MONOCHROME_DUALSCREEN_VIS_MODE [          Dual Screen Visibility - BOTH | SCREEN 1 | SCREEN 2] 0 0 2 1
+param HSM_TUBE_ASPECT_AND_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_ASPECT_AND_EMPTY_TITLE [[ TUBE ASPECT & EMPTY SPACE ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_DIFFUSE_FORCE_ASPECT [          Tube Aspect - EVEN | SCREEN | Explicit] 1 0 2 1
+param HSM_TUBE_EXPLICIT_ASPECT [          Explicit Tube Aspect ] 1.3333 0.5 3 0.01
+param HSM_TUBE_EMPTY_THICKNESS [          Empty Tube Thickness] 0 0 6000 10
+param HSM_TUBE_EMPTY_THICKNESS_X_SCALE [          Empty Tube Thicknes X Scale] 100 0 3000 1
+param HSM_SCREEN_CORNER_RADIUS_SCALE [          Screen (Game Image) Corner Radius Scale] 100 5 3000 1
+param HSM_TUBE_DIFFUSE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_DIFFUSE_IMAGE_TITLE [[ TUBE DIFFUSE IMAGE ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_DIFFUSE_MODE [          Tube Diffuse Color - BLACK | IMAGE | TRANSPARENT] 0 0 2 1
+param HSM_TUBE_DIFFUSE_IMAGE_AMOUNT [          Amount] 100 0 100 1
+param HSM_TUBE_DIFFUSE_IMAGE_DUALSCREEN_VIS_MODE [          Dual Screen Visibility - BOTH | SCREEN 1 | SCREEN 2] 0 0 2 1
+param HSM_TUBE_DIFFUSE_IMAGE_COLORIZE_ON [          Colorize On] 0 0 1 1
+param HSM_TUBE_DIFFUSE_IMAGE_HUE [          Hue Offset] 0 0 360 1
+param HSM_TUBE_DIFFUSE_IMAGE_SATURATION [          Saturation] 100 0 200 1
+param HSM_TUBE_DIFFUSE_IMAGE_BRIGHTNESS [          Brightness] 15 0 500 1
+param HSM_TUBE_DIFFUSE_IMAGE_GAMMA [          Gamma Adjust] 1 0 5 0.01
+param HSM_TUBE_DIFFUSE_IMAGE_AMBIENT_LIGHTING [          Ambient Lighting Multiplier] 100 0 100 1
+param HSM_TUBE_DIFFUSE_IMAGE_AMBIENT2_LIGHTING [          Ambient 2nd Image Lighting Multiplier] 0 0 100 1
+param HSM_TUBE_DIFFUSE_IMAGE_SCALE [          Image Scale] 140 0 1000 1
+param HSM_TUBE_DIFFUSE_IMAGE_SCALE_X [          Image Scale X] 100 0 1000 1
+param HSM_TUBE_DIFFUSE_IMAGE_ROTATION [          Image Rotation: -1: 270 | 0 | 1: 90] 0 -1 1 1
+param HSM_TUBE_SHADOW_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_SHADOW_IMAGE_TITLE [[ TUBE SHADOW IMAGE ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_SHADOW_IMAGE_ON [          Tube Shadow Image - OFF | ON] 1 0 1 1
+param HSM_TUBE_SHADOW_IMAGE_OPACITY [          Opacity] 60 0 100 2
+param HSM_TUBE_SHADOW_IMAGE_POS_X [          Position X] 0 -500 500 0.1
+param HSM_TUBE_SHADOW_IMAGE_POS_Y [          Position Y] 9 -500 500 0.1
+param HSM_TUBE_SHADOW_IMAGE_SCALE_X [          Scale X] 122 0 1000 0.1
+param HSM_TUBE_SHADOW_IMAGE_SCALE_Y [          Scale Y] 130 0 1000 0.1
+param HSM_TUBE_SHADOW_CURVATURE_SCALE [          Curvature Scale] 300 0 2000 1
+param HSM_TUBE_STATIC_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_STATIC_TITLE [[ TUBE GLASS STATIC REFLECTION IMAGE ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_STATIC_REFLECTION_IMAGE_ON [          Use Tube Static Reflection Image - OFF | ON] 0 0 1 1
+param HSM_TUBE_STATIC_REFLECTION_IMAGE_DUALSCREEN_VIS_MODE [          Dual Screen Visibility - BOTH | SCREEN 1 | SCREEN 2] 0 0 2 1
+param HSM_TUBE_STATIC_REFLECTION_IMAGE_OPACITY [          Opacity] 14 0 100 0.1
+param HSM_TUBE_STATIC_OPACITY_DIFFUSE_MULTIPLY [          Multiply Opacity by Diffuse Amount ] 25 0 100 5
+param HSM_TUBE_STATIC_BLACK_LEVEL [          Black Level] 25 -100 100 0.5
+param HSM_TUBE_STATIC_AMBIENT_LIGHTING [          Ambient Lighting Multiplier] 60 0 100 1
+param HSM_TUBE_STATIC_AMBIENT2_LIGHTING [          Ambient 2nd Image Lighting Multiplier] 0 0 100 1
+param HSM_TUBE_STATIC_SCALE [          Scale] 120 0 1000 1
+param HSM_TUBE_STATIC_SCALE_X [          Scale X] 100 0 1000 1
+param HSM_TUBE_STATIC_POS_X [          Pos X] 10 -500 500 1
+param HSM_TUBE_STATIC_POS_Y [          Pos Y] 10 -500 500 1
+param HSM_TUBE_STATIC_SHADOW_OPACITY [          Shadow Opacity] 0 0 100 1
+param HSM_TUBE_STATIC_DITHER_SAMPLES [          Noise Samples (Reduces Banding)] 0 0 10 1
+param HSM_TUBE_STATIC_DITHER_DISTANCE [          Noise Distance] 5 0 10 0.5
+param HSM_TUBE_STATIC_DITHER_AMOUNT [          Noise Amount] 0.6 0 10 0.1
+param HSM_CRT_BLEND_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_CRT_BLEND_TITLE [[ CRT & TUBE BLENDING ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_OPACITY [          Tube Opacity] 100 0 100 0.1
+param HSM_CRT_BLEND_MODE [          CRT Blend Mode: OFF | ADD | MULTIPLY] 1 0 2 1
+param HSM_CRT_BLEND_AMOUNT [          CRT Blend Amount] 100 0 100 1
+param HSM_TUBE_COLORED_GEL_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_COLORED_GEL_TITLE [[ TUBE COLORED GEL IMAGE GENERAL ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_COLORED_GEL_IMAGE_ON [          Use Tube Colored Gel - OFF | ON] 0 0 1 1
+param HSM_TUBE_COLORED_GEL_IMAGE_SCALE [          Scale] 100 0 1000 1
+param HSM_TUBE_COLORED_GEL_IMAGE_FLIP_HORIZONTAL [          Flip Horizontal] 0 0 1 1
+param HSM_TUBE_COLORED_GEL_IMAGE_FLIP_VERTICAL [          Flip Vertical] 0 0 1 1
+param HSM_TUBE_COLORED_GEL_IMAGE_DUALSCREEN_VIS_MODE [          Dual Screen Visibility - BOTH | SCREEN 1 | SCREEN 2] 0 0 2 1
+param HSM_TUBE_COLORED_GEL_IMAGE_MULTIPLY_AMOUNT [          Multiply Blend Amount] 90 0 100 1
+param HSM_TUBE_COLORED_GEL_IMAGE_ADDITIVE_AMOUNT [          Additive Blend Amount] 0 0 100 0.05
+param HSM_TUBE_COLORED_GEL_NORMAL_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_COLORED_GEL_NORMAL_TITLE [[ TUBE COLORED GEL NORMAL BLEND ]:] 0 0 0.001 0.001 (unused)
+param HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_AMOUNT [          Blend Amount] 15 0 100 1
+param HSM_TUBE_COLORED_GEL_IMAGE_TRANSPARENCY_THRESHOLD [          Transparency Threshold] 23 0 100 1
+param HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_BRIGHTNESS [          Brightness] 100 0 200 1
+param HSM_TUBE_COLORED_GEL_IMAGE_NORMAL_VIGNETTE [          Vignette Amount] 0 0 100 1
+param HSM_TUBE_COLORED_GEL_IMAGE_FAKE_SCANLINE_AMOUNT [          Fake Scanline Amount] 0 0 100 1
+param HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT_LIGHTING [          Ambient Lighting Multiplier] 100 0 100 1
+param HSM_TUBE_COLORED_GEL_IMAGE_AMBIENT2_LIGHTING [          Ambient 2nd Image Lighting Multiplier] 0 0 100 1
+param HSM_SCREEN_EDGE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_SCREEN_EDGE_TITLE [[ SCREEN BLACK EDGE ]:] 0 0 0.001 0.001 (unused)
+param HSM_GLOBAL_CORNER_RADIUS [          Global Corner Radius - Def 10] 10 4 500 2
+param HSM_TUBE_BLACK_EDGE_CORNER_RADIUS_SCALE [          Black Edge Corner Radius Scale] 100 10 8000 10
+param HSM_TUBE_BLACK_EDGE_SHARPNESS [          Black Edge Sharpness - Def 70] 70 0 90 1
+param HSM_TUBE_BLACK_EDGE_CURVATURE_SCALE [          Black Edge Curvature Scale Multiplier] 100 20 8000 10
+param HSM_TUBE_BLACK_EDGE_THICKNESS [          Black Edge Thickness] 100 -800 6000 5
+param HSM_TUBE_BLACK_EDGE_THICKNESS_X_SCALE [          Black Edge Thickness X Scale] 100 0 3000 10
+param HSM_DUALSCREEN_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_DUALSCREEN_TITLE [[ DUAL SCREEN ]:] 0 0 0.001 0.001 (unused)
+param HSM_DUALSCREEN_MODE [          Dual Screen Mode - OFF | VERTICAL | HORIZONTAL] 0 0 2 1
+param HSM_DUALSCREEN_CORE_IMAGE_SPLIT_MODE [          Core Image Split Mode  - AUTO | VERTICAL | HORIZONTAL] 1 0 2 1
+param HSM_DUALSCREEN_CORE_IMAGE_SWAP_SCREENS [          Core Image Swap Screen Content] 0 0 1 1
+param HSM_DUALSCREEN_CORE_IMAGE_SPLIT_OFFSET [          Core Image Split Offset] 0 -100 100 1
+param HSM_DUALSCREEN_VIEWPORT_SPLIT_LOCATION [          Viewport Split Offset] 0 -500 500 1
+param HSM_DUALSCREEN_SHIFT_POSITION_WITH_SCALE [          Scale Screens from Center of Split] 1 0 1 1
+param HSM_DUALSCREEN_POSITION_OFFSET_BETWEEN_SCREENS [          Position Offset Between Screens] 0 -250 250 0.2
+param HSM_2ND_SCREEN_ASPECT_RATIO_MODE [        2nd Screen Aspect Ratio Mode - Same as 1st Screen | PAR] 0 0 1 1
+param HSM_2ND_SCREEN_INDEPENDENT_SCALE [          2nd Screen Use Independent Scale] 0 0 1 1
+param HSM_2ND_SCREEN_SCALE_OFFSET [          2nd Screen Scale Offset] 100 1 500 0.5
+param HSM_2ND_SCREEN_POS_X [          2nd Screen Pos X] 0 -500 500 1
+param HSM_2ND_SCREEN_POS_Y [          2nd Screen Pos Y] 0 -500 500 1
+param HSM_2ND_SCREEN_CROP_PERCENT_ZOOM [          2nd Screen Crop Zoom %] 0 -10 100 0.1
+param HSM_2ND_SCREEN_CROP_PERCENT_TOP [          2nd Screen Crop Top %] 0 -10 100 0.1
+param HSM_2ND_SCREEN_CROP_PERCENT_BOTTOM [          2nd Screen Crop Bottom %] 0 -10 100 0.1
+param HSM_2ND_SCREEN_CROP_PERCENT_LEFT [          2nd Screen Crop Left %] 0 -10 100 0.1
+param HSM_2ND_SCREEN_CROP_PERCENT_RIGHT [          2nd Screen Crop Right %] 0 -10 100 0.1
+param HSM_REFLECTION_APPEARANCE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_REFLECTION_APPEARANCE_TITLE [[ REFLECTION POSITION & SCALE ]:] 0 0 0.001 0.001 (unused)
+param HSM_SCREEN_REFLECTION_SCALE [          Screen Reflection Scale] 100 1 300 1
+param HSM_SCREEN_REFLECTION_POS_X [          Screen Reflection Pos X] 0 -100 100 1
+param HSM_SCREEN_REFLECTION_POS_Y [          Screen Reflection Pos Y] 0 -100 100 1
+param HSM_AMBIENT1_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_AMBIENT1_TITLE [[ AMBIENT LIGHTING IMAGE 1 ]:] 0 0 0.001 0.001 (unused)
+param HSM_AMBIENT1_HUE [          Hue] 0 -180 180 1
+param HSM_AMBIENT1_SATURATION [          Saturation] 100 0 300 1
+param HSM_AMBIENT1_VALUE [          Value] 120 0 400 1
+param HSM_AMBIENT1_CONTRAST [          Contrast] 100 0 200 0.5
+param HSM_AMBIENT1_SCALE_KEEP_ASPECT [        Scale Aspect - MATCH VIEWPORT | USE TEXURE ASPECT] 1 0 1 1
+param HSM_AMBIENT1_SCALE_INHERIT_MODE [          Scale Inheritance - OFF | ZOOM | TUBE] 2 0 2 1
+param HSM_AMBIENT1_SCALE [          Scale Offset] 250 10 1000 1
+param HSM_AMBIENT1_SCALE_X [          Scale Offset X] 100 10 1000 0.5
+param HSM_AMBIENT1_ROTATE [          Rotate] 0 0 1 1
+param HSM_AMBIENT1_MIRROR_HORZ [          Mirror Horizontal] 0 0 1 1
+param HSM_AMBIENT1_POS_INHERIT_MODE [          Position Inheritance - OFF | ON] 1 0 1 1
+param HSM_AMBIENT1_POSITION_X [          Position X] 0 -1500 1500 1
+param HSM_AMBIENT1_POSITION_Y [          Position Y] 0 -1500 1500 1
+param HSM_AMBIENT2_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_AMBIENT2_TITLE [[ AMBIENT LIGHTING IMAGE 2 ]:] 0 0 0.001 0.001 (unused)
+param HSM_AMBIENT2_HUE [          Hue] 0 -180 180 1
+param HSM_AMBIENT2_SATURATION [          Saturation] 100 0 300 1
+param HSM_AMBIENT2_VALUE [          Value] 100 0 400 1
+param HSM_AMBIENT2_CONTRAST [          Contrast] 100 0 200 0.5
+param HSM_AMBIENT2_SCALE_KEEP_ASPECT [        Scale Aspect - MATCH VIEWPORT | USE TEXURE ASPECT] 0 0 1 1
+param HSM_AMBIENT2_SCALE_INHERIT_MODE [          Scale Inheritance - OFF | ZOOM | TUBE] 1 0 2 1
+param HSM_AMBIENT2_SCALE [          Scale Offset] 100 10 1000 0.5
+param HSM_AMBIENT2_SCALE_X [          Scale Offset X] 100 10 1000 0.5
+param HSM_AMBIENT2_ROTATE [          Rotate] 0 0 1 1
+param HSM_AMBIENT2_MIRROR_HORZ [          Mirror Horizontal] 0 0 1 1
+param HSM_AMBIENT2_POS_INHERIT_MODE [          Position Inheritance - OFF | ON] 1 0 1 1
+param HSM_AMBIENT2_POSITION_X [          Position X] 0 -1000 1000 1
+param HSM_AMBIENT2_POSITION_Y [          Position Y] 0 -1000 1000 1
+param HSM_BEZEL_INDEPENDENT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_BEZEL_INDEPENDENT_TITLE [[ BEZEL INDEPENDENT SCALE & CURVATURE ]:] 0 0 0.001 0.001 (unused)
+param HSM_BZL_USE_INDEPENDENT_SCALE [          Use Independent Scale] 0 0 1 1
+param HSM_BZL_INDEPENDENT_SCALE [          Independent Scale (When scale from image is not used)] 82.97 1 200 0.1
+param HSM_BZL_USE_INDEPENDENT_CURVATURE [          Use Independent Curvature] 0 0 1 1
+param HSM_BZL_INDEPENDENT_CURVATURE_SCALE_LONG_AXIS [          Independent Curvature X] 100 0 400 5
+param HSM_BZL_INDEPENDENT_CURVATURE_SCALE_SHORT_AXIS [          Independent Curvature Y] 100 0 400 5
+param HSM_BEZEL_GENERAL_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param HSM_BEZEL_GENERAL_TITLE [[ BEZEL GENERAL ]:] 0 0 0.001 0.001 (unused)
+param HSM_BZL_OPACITY [          Opacity] 100 0 100 5
+param HSM_BZL_BLEND_MODE [          Blend Mode - Off | Normal | Add | Mult] 1 0 3 1
+param HSM_BZL_WIDTH [          Width - Def 125] 125 -250 5000 1
+param HSM_BZL_HEIGHT [          Height] 100 -250 5000 1
+param HSM_BZL_SCALE_OFFSET [          Scale Offset] 100 1 200 0.1
+param HSM_BZL_INNER_CURVATURE_SCALE [          Inner Curvature Scale Multiplier] 100 0 8000 10
+param HSM_BZL_INNER_CORNER_RADIUS_SCALE [          Inner Corner Radius Scale - Def 80] 80 0 8000 1
+param HSM_CRT_SCREEN_BLEND_MODE [          CRT POTATO Blend Mode - OFF | NORMAL | ADD (Backdrop)] 1 0 2 1
+param HSM_BASIC_BG_IMG_TITLE [[ POTATO BACKGROUND IMAGE LAYER ]:] 0 0 0.01 0.01 (unused)
+param HSM_POTATO_SHOW_BG_OVER_SCREEN [          Show BG: 0:UNDER SCREEN | 1:OVER SCREEN] 1 0 1 1
+param HSM_BG_BLEND_MODE [          Blend Mode - OFF | NORMAL | ADD | MULTIPLY] 1 -1 3 1
+param HSM_POTATO_COLORIZE_CRT_WITH_BG [          Colorize CRT with BG] 0 0 100 1
+param HSM_POTATO_COLORIZE_BRIGHTNESS [          Colorize Brightness] 100 0 1000 10
+param HSM_BG_OPACITY [          Opacity] 100 0 100 0.1 = 0
+param HSM_BG_BRIGHTNESS [          Brightness] 100 0 200 1
+param DG_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_TITLE [[ --- COLOR CORRECTION - GRADE by DOGWAY --- ]:] 0 0 0 1 (unused)
+param g_grade_on [          Grade ON] 1 0 1 1
+param DG_COLOR_SPACE_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_SIGNAL_CSPACE_TITLE [[ SIGNAL & COLOR SPACE ]:] 0 0 0 1 (unused)
+param dg_support1 [[ Phosphor Gamuts for the different Regions/Eras: ]] 0 0 0.0001 0.0001 (unused)
+param dg_support2 [[ -3:SMPTE 170M  -2:Rear Proj TV 95  -1:P22 80s  0:sRGB Prims ]] 0 0 0.0001 0.0001 (unused)
+param dg_support3 [[  1: P22 90s     2: P22 NTSC-J       3: SMPTE 470BG ]] 0 0 0.0001 0.0001 (unused)
+param g_crtgamut [   Phosphor Gamut] 1 -3 3 1
+param g_space_out [   Diplay Color Space (-1:709 0:sRGB 1:P3-D65 2:2020 3:Adobe)] 0 -1 3 1
+param g_signal_type [   Signal Type (0:RGB 1:Composite)] 1 0 1 1
+param g_Dark_to_Dim [   Dark to Dim adaptation] 1 0 1 1
+param g_GCompress [   Gamut Compression] 1 0 1 1
+param DG_ANALOG_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param g_analog [[ ANALOG CONTROLS ]] 0 0 1 1
+param wp_temperature [          White Point] 7200 5000 12000 100
+param g_CRT_l [          CRT Gamma] 2.5 2.3 2.6 0.01
+param g_CRT_b [          CRT Brightness] 50 0 100 1
+param g_CRT_c [          CRT Contrast] 50 0 100 1
+param g_hue_degrees [          CRT Hue (Composite Signal Type Only)] 0 -180 180 1
+param g_U_SHIFT [          CRT U Shift (Composite Signal Type Only)] 0 -0.2 0.2 0.01
+param g_V_SHIFT [          CRT V Shift (Composite Signal Type Only)] 0 -0.2 0.2 0.01
+param g_U_MUL [          CRT U Multiplier (Composite Signal Type Only)] 1 0 2 0.01
+param g_V_MUL [          CRT V Multiplier (Composite Signal Type Only)] 1 0 2 0.01
+param g_CRT_br [          CRT Beam Red] 1 0 1.2 0.01
+param g_CRT_bg [          CRT Beam Green] 1 0 1.2 0.01
+param g_CRT_bb [          CRT Beam Blue] 1 0 1.2 0.01
+param g_CRT_rf [          CRT Lambert Reflection % from Surround Luminance] 5 2 5 0.1
+param g_CRT_sl [          Surround Luminance -nits-] 34 0 100 1
+param DG_SEGA_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param g_sfixes [[ SEGA FIXES ]] 0 0 1 1
+param g_lum_fix [          Sega Luma Fix] 0 0 1 1
+param g_MD_Pal [          MD Palette] 0 0 1 1
+param g_SMS_bl [          SMS Blue Lift] 0 0 1 1
+param DG_GIGITAL_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param g_digital [[ DIGITAL CONTROLS ]] 0 0 1 1
+param g_lum [          Brightness] 0 -0.5 1 0.01 = 0.15
+param g_cntrst [          Contrast] 0 -1 1 0.05
+param g_mid [          Contrast Pivot] 0.5 0 1 0.01
+param g_lift [          Black Level] 0 -100 100 1
+param g_sat [          Saturation] 0 -1 1 0.01 = 0.25
+param g_vibr [          Dullness/Vibrance] 0 -1 1 0.05
+param DG_HVS_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_HUE_VS_SAT_TITLE [[ HUE VS SATURATION ]:] 0 0 0 1 (unused)
+param g_satr [          Hue vs Sat Red] 0 -1 1 0.01
+param g_satg [          Hue vs Sat Green] 0 -1 1 0.01
+param g_satb [          Hue vs Sat Blue] 0 -1 1 0.01
+param DG_BLACKTINT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_BLACKTINT_TITLE [[ BLACK TINT ]:] 0 0 0 1 (unused)
+param blr [          Black-Red Tint] 0 0 1 0.01
+param blg [          Black-Green Tint] 0 0 1 0.01
+param blb [          Black-Blue Tint] 0 0 1 0.01
+param DG_WHITETINT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_WHITETINT_TITLE [[ WHITE TINT ]:] 0 0 0 1 (unused)
+param wlr [          White-Red Tint] 1 0 2 0.01
+param wlg [          White-Green Tint] 1 0 2 0.01
+param wlb [          White-Blue Tint] 1 0 2 0.01
+param DG_REDTINT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_REDTINT_TITLE [[ RED TINT ]:] 0 0 0 1 (unused)
+param rg [          Red-Green Tint] 0 -1 1 0.005
+param rb [          Red-Blue Tint] 0 -1 1 0.005
+param DG_GREENTINT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_GREENTINT_TITLE [[ GREEN TINT ]:] 0 0 0 1 (unused)
+param gr [          Green-Red Tint] 0 -1 1 0.005
+param gb [          Green-Blue Tint] 0 -1 1 0.005
+param DG_BLUETINT_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param DG_BLUETINT_TITLE [[ BLUE TINT ]:] 0 0 0 1 (unused)
+param br [          Blue-Red Tint] 0 -1 1 0.005
+param bg [          Blue-Green Tint] 0 -1 1 0.005
+param GDVMINI_X_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param gdv_mini_title [[ GDV MINI - DariusG ]:] 0 0 1 1 (unused)
+param brightboost [          Bright boost -- brightboost] 1 0.5 2 0.05
+param saturation [          Saturation adjustment -- saturation] 1 0 2 0.05
+param scanline [          Scanline Adjust -- scanline] 8 1 12 1
+param beam_min [          Scanline Dark -- beam_min] 1.7 0.5 3 0.05
+param beam_max [          Scanline Bright -- beam_max] 2.1 0.5 3 0.05
+param h_sharp [          Horizontal Sharpness -- h_sharp] 2 1 5 0.05
+param shadowMask [          CRT Mask: 0:CGWG, 1-4:Lottes, 5-6:Trinitron] 0 -1 10 1
+param masksize [          Mask Size - 0:Auto | 2K | 4k -- masksize] 1 0 4 1
+param mcut [          Mask 5-7-10 cutoff -- mcut] 0.2 0 0.5 0.05
+param maskDark [          Lottes maskDark] 0.5 0 2 0.1
+param maskLight [          Lottes maskLight] 1.5 0 2 0.1
+param CGWG [          CGWG Mask Str. -- CGWG] 0.4 0 1 0.1
+param g_gamma_out [] 0 0 0 0 = 2.45 (unused)
+param HSM_REFLECT_SHOW_TUBE_FX_AMOUNT [] 0 0 0 0 = 30
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	13 RTs:
+		 0: 1*input R8G8B8A8_SRGB for pass 0
+		 1: 1*input R8G8B8A8_SRGB for pass 2
+		 2: 1*input mipmapped for pass 3
+		 3: 1*input mipmapped for pass 4
+		 4: 1*input R16G16B16A16_SFLOAT for pass 6
+		 5: 1*input R16G16B16A16_SFLOAT for pass 7
+		 6: 1*viewport R16G16B16A16_SFLOAT mipmapped for pass 8
+		 7: 1*input R32G32B32A32_SFLOAT for pass 1
+		 8: 1*input R32G32B32A32_SFLOAT for pass 1
+		 9: 1*input for pass 5
+		10: 1*input for pass 5
+		11: 1*viewport R16G16B16A16_SFLOAT for pass 9
+		12: 1*viewport R16G16B16A16_SFLOAT for pass 9
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: 7-8
+		Write transition pass 1-2
+	Pass 2:
+		RT: 1
+		No read transitions
+		No write transitions
+	Pass 3:
+		RT: 2
+		Read transition pass 1-2
+	Pass 4: RT: 3
+	Pass 5:
+		RT: 9-10
+		Write transition pass 5-6
+	Pass 6:
+		RT: 4
+		No read transitions
+		No write transitions
+	Pass 7:
+		RT: 5
+		Read transition pass 5-6
+	Pass 8: RT: 6
+	Pass 9: RT: 11-12

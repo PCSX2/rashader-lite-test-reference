@@ -1,0 +1,42 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  A2B10G10R10_UNORM_PACK32
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (68 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		User Parameter hcrt_hdr
+		User Parameter MaxNits
+		User Parameter PaperWhiteNits
+		User Parameter content_gamut
+		User Parameter DisplayGamma
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+13 parameters (12 declared)
+param hcrt_hdr [Enable HDR] 1 0 1 1
+param MaxNits [Peak Luminance] 100 0 10000 10
+param PaperWhiteNits [Paper White Luminance] 100 0 10000 10
+param DisplayGamma [Display Gamma] 2.2 0 5 0.1
+param content_gamut [Content Color Gamut] 17 0 27 1
+param gamutsupport1 [    0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964] 0 0 0.0001 0.0001 (unused)
+param gamutsupport2 [    5:PAL | 6:Rec601 | 7:P22-J | 8:1970sRP] 0 0 0.0001 0.0001 (unused)
+param gamutsupport3 [    9:1980sRP | 10:AppleRGB | 11:PhilipsPC | 12:P22-80] 0 0 0.0001 0.0001 (unused)
+param gamutsupport4 [    13:P22-90 | 14:RPTV | 15:GBA | 16:PSP | 17:Rec709] 0 0 0.0001 0.0001 (unused)
+param gamutsupport5 [    18:AdobeRGB | 19:DSLite | 20:OGiPhone(PH) | 21:PSP3K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport6 [    22:DisplayP3 | 23:AMOLED(PH) | 24:PSV(PH) | 25:PSV2K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport7 [    26:Ex709 | 27:Rec2020] 0 0 0.0001 0.0001 (unused)
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input A2B10G10R10_UNORM_PACK32 for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

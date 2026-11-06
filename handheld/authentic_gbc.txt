@@ -1,0 +1,49 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Input Size
+		Pass 1 Output Size
+		Rotation
+		User Parameter AUTH_GBC_BRIG (VS)
+		User Parameter AUTH_GBC_BLUR (VS)
+		User Parameter AUTH_GBC_SUBPX (VS)
+		User Parameter AUTH_GBC_SUBPX_ORIENTATION (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+0 textures
+5 declared parameters
+param AUTH_GBC_SETTINGS [=== Authentic GBC v2.2 settings ===] 0 0 1 1 (unused)
+param AUTH_GBC_BRIG [Add brightness] 0.6 0 1 0.05
+param AUTH_GBC_BLUR [Anti-banding smoothing] 0.3 0 1 0.05
+param AUTH_GBC_SUBPX [Enable subpixel rendering] 0 0 1 1
+param AUTH_GBC_SUBPX_ORIENTATION [Subpixel layout (0=RGB, 1=RGB vert., 2=BGR, 3=BGR vert.)] 0 0 3 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input R16G16B16A16_SFLOAT for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

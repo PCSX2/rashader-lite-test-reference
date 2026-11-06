@@ -1,0 +1,59 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter RVM_MODE_param
+		User Parameter RVM_WARP_param
+		User Parameter INPUT_BLUR_param
+		User Parameter RVM_DARK_param
+		User Parameter RVM_SCAN_DIV_param
+		User Parameter RVM_SCAN_MAX_param
+		User Parameter RVM_linear_in
+		User Parameter RVM_linear_out
+		User Parameter RVM_mask_mode_param
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+0 textures
+9 declared parameters
+param RVM_MODE_param [Scanline Mode (240p, 480p)] 0 0 1 1
+param RVM_mask_mode_param [Mask Mode (None, Aperture, Slot)] 2 0 2 1
+param RVM_WARP_param [RVM Warp (Screen Curvature)] 1 0 1 1
+param RVM_DARK_param [RVM Brightness] 0.875 0.005 1.505 0.01
+param RVM_SCAN_DIV_param [RVM Scan Gap] 3 0.01 5 0.1
+param RVM_SCAN_MAX_param [RVM Scan Max] 0.53 0.01 1 0.01
+param INPUT_BLUR_param [RVM Input Blur] 0.75 0.5 1 0.01
+param RVM_linear_in [Input Is Linearized?] 0 0 1 1 = 1
+param RVM_linear_out [Output Should Be Linear?] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input R8G8B8A8_SRGB for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

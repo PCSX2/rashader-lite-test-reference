@@ -1,0 +1,178 @@
+9 passes
+pass 0:
+	name:    Reference
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter bloom_threshold
+	Bound Textures:
+		FS 2: Pass 1 Output linear mirrored_repeat
+pass 3:
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear mirrored_repeat
+pass 4:
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output linear mirrored_repeat
+pass 5:
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output linear mirrored_repeat
+pass 6:
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output linear mirrored_repeat
+pass 7:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (108 bytes, VS FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter aspect_x (VS)
+		User Parameter aspect_y (VS)
+		User Parameter border_zoom (VS)
+		User Parameter BRIGHTNESS (FS)
+		User Parameter integer_scale (VS)
+		User Parameter overscale (VS)
+		User Parameter scanline_toggle (FS)
+		User Parameter interp_toggle (FS)
+		User Parameter THICKNESS (FS)
+		User Parameter DARKNESS (FS)
+		User Parameter OS_MASK_TOP (FS)
+		User Parameter OS_MASK_BOTTOM (FS)
+		User Parameter OS_MASK_LEFT (FS)
+		User Parameter OS_MASK_RIGHT (FS)
+	Bound Textures:
+		FS 2: Pass 7 Output linear clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+0 textures
+15 declared parameters
+param bloom_threshold [Glow Threshold] 0 0 1 0.05
+param aspect_x [Aspect Ratio Numerator] 64 1 256 1
+param aspect_y [Aspect Ratio Denominator] 49 1 256 1
+param border_zoom [Border Zoom] 1.5 0.5 10 0.5
+param BRIGHTNESS [Border Brightness Mod] 0 -1 1 0.05
+param integer_scale [Force Integer Scaling] 1 0 1 1
+param overscale [Integer Overscale] 0 0 1 1
+param scanline_toggle [Scanline Toggle] 0 0 1 1
+param interp_toggle [Sharpen Linear Scaling] 0 0 1 1
+param THICKNESS [Scanline Thickness] 2 1 12 1
+param DARKNESS [Scanline Darkness] 0.35 0 1 0.05
+param OS_MASK_TOP [OS Mask Top] 0 0 1 0.005
+param OS_MASK_BOTTOM [OS Mask Bottom] 0 0 1 0.005
+param OS_MASK_LEFT [OS Mask Left] 0 0 1 0.005
+param OS_MASK_RIGHT [OS Mask Right] 0 0 1 0.005
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*input R8G8B8A8_SRGB (shared)
+		1: 1*input R8G8B8A8_SRGB (shared)
+		2: 1*input for pass 0
+		3: 1*input for pass 7
+	Pass 0:
+		RT: 2
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 1
+	Pass 3: RT: 0
+	Pass 4: RT: 1
+	Pass 5: RT: 0
+	Pass 6: RT: 1
+	Pass 7: RT: 3
+	Pass 8:
+		RT: Output Framebuffer
+		No write transitions

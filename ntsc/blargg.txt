@@ -1,0 +1,98 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (96 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 1 Output Size
+	Push (76 bytes, FS):
+		Pass 0 Output Size
+		FrameCount
+		User Parameter kernel_half (unused)
+		User Parameter ntsc_sat (unused)
+		User Parameter ntsc_res (unused)
+		User Parameter ntsc_bri
+		User Parameter ntsc_hue
+		User Parameter ntsc_sharp (unused)
+		User Parameter fring (unused)
+		User Parameter afacts (unused)
+		User Parameter ntsc_bleed (unused)
+		User Parameter LUMA_CUTOFF (unused)
+		User Parameter stat_ph
+		User Parameter dummy (unused)
+		User Parameter pi_mod
+		User Parameter vert_scal
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 640
+	scale y: input 1
+	UBO @ 0 (96 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 2 Output Size
+	Push (76 bytes, FS):
+		Pass 1 Output Size
+		FrameCount
+		User Parameter kernel_half
+		User Parameter ntsc_sat
+		User Parameter ntsc_res
+		User Parameter ntsc_bri (unused)
+		User Parameter ntsc_hue (unused)
+		User Parameter ntsc_sharp
+		User Parameter fring
+		User Parameter afacts
+		User Parameter ntsc_bleed
+		User Parameter LUMA_CUTOFF
+		User Parameter stat_ph
+		User Parameter dummy (unused)
+		User Parameter pi_mod
+		User Parameter vert_scal
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+0 textures
+14 declared parameters
+param kernel_half [Kernel Half-Size (speed-up)] 16 1 16 1
+param ntsc_sat [Saturation] 2 0 6 0.05
+param ntsc_res [Resolution] 0 -1 1 0.05
+param ntsc_sharp [Sharpness] 0.1 -1 1 0.05
+param ntsc_bri [Brightness] 1 0 2 0.01
+param ntsc_hue [Hue] 0 -1 6.3 0.05
+param fring [Fringing] 0 0 1 0.05
+param afacts [Artifacts] 0 0 1 0.05
+param ntsc_bleed [Chroma Bleed] 0 -0.75 2 0.05
+param LUMA_CUTOFF [Luma Cutoff] 0.2 0 1 0.005
+param stat_ph [Dot Crawl On/Off] 0 0 1 1
+param dummy [ [ System Specific Tweaks] ] 0 0 0 0
+param pi_mod [Phase-Horiz. Angle] 96 1 360 1
+param vert_scal [Phase-Vertical Scale] 0.6667 0 2 0.05555
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 640 x 1*input (shared)
+		1: 640 x 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0

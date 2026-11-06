@@ -1,0 +1,276 @@
+10 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		TotalSubFrames
+		CurrentSubFrame
+		User Parameter GAIN_VS_BLUR (FS)
+		User Parameter GAMMA (FS)
+		User Parameter FPS_DIVISOR (FS)
+		User Parameter LCD_ANTI_RETENTION_TOGGLE
+		User Parameter POS_MOD (FS)
+		User Parameter LCD_INVERSION_COMPENSATION_SLEW
+		User Parameter SCAN_DIRECTION (VS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    glow_trails_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    Trails0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter mixfactor
+		User Parameter threshold
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 2 Output History 1 nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	name:    TRAIL_BLUR
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter trail_bright
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+		FS 3: Pass 1 Output nearest clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, VS FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter scanMax (FS)
+		User Parameter horzSharp
+		User Parameter brightBoost (FS)
+		User Parameter gammaIn (FS)
+		User Parameter gammaOut (FS)
+		User Parameter monoColParam (VS)
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+pass 7:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (116 bytes, VS FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter scurveStrengthY (FS)
+		User Parameter inflectionY (FS)
+		User Parameter pinPhaseStrengthX
+		User Parameter pinPhaseStrengthY
+		User Parameter pinCushionStrengthX
+		User Parameter pinCushionStrengthY
+		User Parameter vAngleStrengthX
+		User Parameter vAngleStrengthY
+		User Parameter vCenter (VS)
+		User Parameter hCenter (VS)
+		User Parameter hSize (VS)
+		User Parameter vSize (VS)
+		User Parameter scurveStrengthX (FS)
+		User Parameter inflectionX (FS)
+		User Parameter dummy1 (unused)
+		User Parameter dummy2 (unused)
+	Bound Textures:
+		FS 2: Pass 7 Output nearest clamp_to_border
+pass 9:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (128 bytes, VS FS):
+		MVP
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime
+		User Parameter geom_radius
+		User Parameter geom_view_dist
+		User Parameter geom_tilt_angle_x (VS)
+		User Parameter geom_tilt_angle_y (VS)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (VS)
+		User Parameter geom_overscan_y (VS)
+		User Parameter border_size (FS)
+		User Parameter border_darkness (FS)
+		User Parameter border_compress (FS)
+	Push (112 bytes, VS FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 8 Output nearest clamp_to_border
+0 textures
+48 declared parameters
+param GAIN_VS_BLUR [Brightness vs Clarity] 0.7 0.01 1 0.025
+param GAMMA [Gamma] 2.4 1 5 0.01
+param FPS_DIVISOR [FPS Divisor (debug)] 1 1 10 1
+param LCD_ANTI_RETENTION_TOGGLE [LCD Anti-Retention On/Off] 1 0 1 1
+param LCD_INVERSION_COMPENSATION_SLEW [LCD Anti-Retention Slew Multiplier] 1 0 150 10
+param POS_MOD [Raster Position Mod] 0 -10 10 0.01
+param SCAN_DIRECTION [Scan Direction (0 = No Scan)] 1 0 4 1
+param mixfactor [Motionblur Fadeout] 0.5 0 1 0.01
+param threshold [Brightness Threshold] 0.9 0 1 0.01
+param trail_bright [Phos. Trail Brightness] 0.25 0 1 0.01
+param brightBoost [BrightBoost] 1 1 29 1
+param scanMax [Scanline Max (should be very high for mono input)] 2.2 1 10 0.1 = 2.2
+param horzSharp [Horizontal Sharpening] 2 1 11 1 = 1
+param gammaIn [Input Gamma] 2.2 0.1 5 0.01
+param gammaOut [Output Gamma] 2.2 0.1 5 0.01
+param monoColParam [Monochrome Palette] 0 0 4 1
+param dummy1 [======== Analog Service Menu Start ========] 0 0 1e-05 1e-05
+param hSize [H Size] 1 0 2 0.01 = 1.01
+param vSize [V Size] 1 0 2 0.01 = 1.02
+param hCenter [H Center] 0 -1 1 0.01
+param vCenter [V Center] 0 -1 1 0.01
+param vAngleStrengthY [H Angle] 0 -1 1 0.01
+param vAngleStrengthX [V Angle] 0 -1 1 0.01
+param pinPhaseStrengthX [H Pin Phase] 0 -1 1 0.01
+param pinPhaseStrengthY [V Pin Phase] 0 -1 1 0.01
+param pinCushionStrengthX [H Pin Cushion] 0 -1 1 0.01 = 0.06
+param pinCushionStrengthY [V Pin Cushion] 0 -1 1 0.01 = 0.04
+param scurveStrengthY [S-Curve Correction (Vert)] 0 -1 1 0.01
+param inflectionY [S-Curve Inflection Point (Vert)] 0.5 0 1 0.01
+param scurveStrengthX [S-Curve Correction (Horz)] 0 -1 1 0.01
+param inflectionX [S-Curve Inflection Point (Horz)] 0.5 0 1 0.01
+param dummy2 [========= Analog Service Menu End =========] 0 0 1e-05 1e-05
+param aa_subpixel_r_offset_x_runtime [AA - Subpixel R Offset X] -0.333333 -0.333333 0.333333 0.333333
+param aa_subpixel_r_offset_y_runtime [AA - Subpixel R Offset Y] 0 -0.333333 0.333333 0.333333
+param aa_cubic_c [AA - Cubic Sharpness] 0.5 0 4 0.015625
+param aa_gauss_sigma [AA - Gaussian Sigma] 0.5 0.0625 1 0.015625
+param geom_mode_runtime [Geometry - Mode] 0 0 3 1 = 2
+param geom_radius [Geometry - Radius] 2 0.16 1024 0.1 = 1
+param geom_view_dist [Geometry - View Distance] 2 0.5 1024 0.25
+param geom_tilt_angle_x [Geometry - Tilt Angle X] 0 -3.14159 3.14159 0.0174533
+param geom_tilt_angle_y [Geometry - Tilt Angle Y] 0 -3.14159 3.14159 0.0174533 = -0.1
+param geom_aspect_ratio_x [Geometry - Aspect Ratio X] 432 1 512 1
+param geom_aspect_ratio_y [Geometry - Aspect Ratio Y] 329 1 512 1
+param geom_overscan_x [Geometry - Overscan X] 1 0.00390625 4 0.00390625
+param geom_overscan_y [Geometry - Overscan Y] 1 0.00390625 4 0.00390625
+param border_size [Border - Size] 0.015 1e-07 0.5 0.005
+param border_darkness [Border - Darkness] 2 0 16 0.0625
+param border_compress [Border - Compression] 2.5 1 64 0.0625 = 6
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	8 RTs:
+		0: 1*input (shared)
+		1: 1*viewport (shared)
+		2: 1*input for pass 1
+		3: 1*input R8G8B8A8_SRGB for pass 3
+		4: 1*input R8G8B8A8_SRGB for pass 4
+		5: 1*viewport R8G8B8A8_SRGB for pass 7
+		6: 1*input for pass 2
+		7: 1*input for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 2
+	Pass 2: RT: 6-7
+	Pass 3: RT: 3
+	Pass 4: RT: 4
+	Pass 5: RT: 0
+	Pass 6: RT: 1
+	Pass 7: RT: 5
+	Pass 8: RT: 1
+	Pass 9:
+		RT: Output Framebuffer
+		No write transitions

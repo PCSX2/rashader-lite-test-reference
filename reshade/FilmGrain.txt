@@ -1,0 +1,36 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (116 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+	Push (16 bytes, FS):
+		User Parameter Intensity
+		User Parameter Variance
+		User Parameter Mean
+		User Parameter SignalToNoiseRatio
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+4 declared parameters
+param Intensity [Intensity] 0.5 0 1 0.01
+param Variance [Variance - lower is smoother] 0.4 0 1 0.01
+param Mean [Mean - affects brightness] 0.5 0 1 0.01
+param SignalToNoiseRatio [SNR - higher is less grain on brighter pixels.] 6 0 16 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

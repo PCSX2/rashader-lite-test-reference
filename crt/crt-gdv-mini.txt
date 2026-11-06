@@ -1,0 +1,62 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (96 bytes, VS):
+		MVP
+		FinalViewportSize
+		Pass 0 Output Size
+	Push (116 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		User Parameter brightboost
+		User Parameter sat
+		User Parameter scanline
+		User Parameter beam_min
+		User Parameter beam_max
+		User Parameter h_sharp
+		User Parameter shadowMask
+		User Parameter masksize
+		User Parameter mcut
+		User Parameter maskDark
+		User Parameter maskLight
+		User Parameter CGWG
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter gamma_out
+		User Parameter vignette
+	Bound Textures:
+		FS 1: Input nearest clamp_to_border
+0 textures
+17 declared parameters
+param gdv_mini_title [[ GDV MINI - DariusG ]:] 0 0 1 1 (unused)
+param brightboost [Bright boost] 1 0.5 2 0.05
+param sat [Saturation adjustment] 1 0 2 0.05
+param scanline [Scanline Adjust] 8 1 12 1
+param beam_min [Scanline Dark] 1.35 0.5 3 0.05
+param beam_max [Scanline Bright] 1.05 0.5 3 0.05
+param h_sharp [Horizontal Sharpness] 2 1 5 0.05
+param gamma_out [Gamma out] 0.5 0.2 0.6 0.01
+param shadowMask [CRT Mask: 0:CGWG, 1-4:Lottes, 5-6:Trinitron] 0 -1 10 1
+param masksize [CRT Mask Size (2.0 is nice in 4k)] 1 1 2 1
+param mcut [Mask 5-7-10 cutoff] 0.2 0 0.5 0.05
+param maskDark [Lottes maskDark] 0.5 0 2 0.1
+param maskLight [Lottes maskLight] 1.5 0 2 0.1
+param CGWG [CGWG Mask Str.] 0.3 0 1 0.1
+param warpX [CurvatureX (default 0.03)] 0 0 0.25 0.01
+param warpY [CurvatureY (default 0.04)] 0 0 0.25 0.01
+param vignette [Vignette On/Off] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

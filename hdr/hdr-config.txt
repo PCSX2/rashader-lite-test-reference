@@ -1,0 +1,32 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (68 bytes, VS FS):
+		MVP
+		HDRMode
+	Push (12 bytes, FS):
+		User Parameter BrightnessNits
+		User Parameter ExpandGamut
+		User Parameter DisplayGamma
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+4 parameters (3 declared)
+param BrightnessNits [Brightness (cd/m2)] 200 0 10000 10
+param ExpandGamut [Colour Boost: Accurate | Expanded | Wide | Super] 0 0 3 1
+param DisplayGamma [Display Gamma] 2.2 0 5 0.1
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input R16G16B16A16_SFLOAT for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

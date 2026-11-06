@@ -1,0 +1,63 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Push (72 bytes, FS):
+		User Parameter gamma_boost_r
+		User Parameter gamma_boost_g
+		User Parameter gamma_boost_b
+		User Parameter sat
+		User Parameter lum
+		User Parameter cntrst
+		User Parameter r
+		User Parameter g
+		User Parameter b
+		User Parameter rg
+		User Parameter rb
+		User Parameter gr
+		User Parameter gb
+		User Parameter br
+		User Parameter bg
+		User Parameter blr
+		User Parameter blg
+		User Parameter blb
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+18 declared parameters
+param gamma_boost_r [Gamma Mod Red Channel] 0 -5 5 0.1
+param gamma_boost_g [Gamma Mod Green Channel] 0 -5 5 0.1
+param gamma_boost_b [Gamma Mod Blue Channel] 0 -5 5 0.1
+param sat [Saturation] 1 0 3 0.01
+param lum [Luminance] 1 0 5 0.01
+param cntrst [Contrast] 1 0 2 0.01
+param r [Red] 1 0 2 0.01
+param g [Green] 1 0 2 0.01
+param b [Blue] 1 0 2 0.01
+param rg [Red-Green Tint] 0 0 1 0.005
+param rb [Red-Blue Tint] 0 0 1 0.005
+param gr [Green-Red Tint] 0 0 1 0.005
+param gb [Green-Blue Tint] 0 0 1 0.005
+param br [Blue-Red Tint] 0 0 1 0.005
+param bg [Blue-Green Tint] 0 0 1 0.005
+param blr [Black-Red Tint] 0 0 1 0.005
+param blg [Black-Green Tint] 0 0 1 0.005
+param blb [Black-Blue Tint] 0 0 1 0.005
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

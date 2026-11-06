@@ -1,0 +1,42 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (80 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter XBR_Y_WEIGHT (FS)
+		User Parameter XBR_EQ_THRESHOLD (FS)
+		User Parameter XBR_LV1_COEFFICIENT (unused)
+		User Parameter XBR_LV2_COEFFICIENT (FS)
+		User Parameter XBR_RES
+		User Parameter XBR_SCALE
+		User Parameter XBR_TEX (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+7 declared parameters
+param XBR_Y_WEIGHT [Y Weight] 48 0 100 1
+param XBR_EQ_THRESHOLD [Eq Threshold] 15 0 50 1
+param XBR_LV1_COEFFICIENT [Lv1 Coefficient] 0.5 0 30 0.5
+param XBR_LV2_COEFFICIENT [Lv2 Coefficient] 2 1 3 0.1
+param XBR_RES [Internal Res Multiplier] 2 1 8 1
+param XBR_SCALE [xBR Scale] 3 1 5 1
+param XBR_TEX [Reduce Artifact] 0.25 0.25 0.49 0.01
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

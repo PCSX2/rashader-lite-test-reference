@@ -1,0 +1,98 @@
+3 passes
+pass 0:
+	name:    Reference
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    BloomPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+	Push (52 bytes, FS):
+		User Parameter hardScan (unused)
+		User Parameter hardPix
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter maskDark (unused)
+		User Parameter maskLight (unused)
+		User Parameter scaleInLinearGamma
+		User Parameter shadowMask (unused)
+		User Parameter brightBoost (unused)
+		User Parameter hardBloomScan
+		User Parameter hardBloomPix
+		User Parameter bloomAmount
+		User Parameter shape
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+	Push (52 bytes, FS):
+		User Parameter hardScan
+		User Parameter hardPix
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter maskDark
+		User Parameter maskLight
+		User Parameter scaleInLinearGamma
+		User Parameter shadowMask
+		User Parameter brightBoost
+		User Parameter hardBloomScan (unused)
+		User Parameter hardBloomPix (unused)
+		User Parameter bloomAmount
+		User Parameter shape
+	Bound Textures:
+		FS 3: Pass 1 Output linear clamp_to_border
+		FS 4: Pass 0 Output linear clamp_to_border
+0 textures
+13 declared parameters
+param hardScan [hardScan] -8 -20 0 1
+param hardPix [hardPix] -3 -20 0 1
+param warpX [warpX] 0.031 0 0.125 0.01
+param warpY [warpY] 0.041 0 0.125 0.01
+param maskDark [maskDark] 0.5 0 2 0.1
+param maskLight [maskLight] 1.5 0 2 0.1
+param scaleInLinearGamma [scaleInLinearGamma] 1 0 1 1
+param shadowMask [shadowMask] 3 0 4 1
+param brightBoost [brightness boost] 1 0 2 0.05
+param hardBloomPix [bloom-x soft] -1.5 -2 -0.5 0.1
+param hardBloomScan [bloom-y soft] -2 -4 -1 0.1
+param bloomAmount [bloom amount] 0.4 0 1 0.05
+param shape [filter kernel shape] 2 0 10 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

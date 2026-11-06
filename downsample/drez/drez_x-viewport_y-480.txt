@@ -1,0 +1,41 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: absolute 480
+	UBO @ 0 (140 bytes, VS FS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter DREZ_GSHARP_ON (FS)
+		User Parameter DREZ_SIGMA_HV (FS)
+		User Parameter DREZ_HSHARP0 (FS)
+		User Parameter DREZ_HAR (FS)
+		User Parameter DREZ_SHAR (FS)
+		User Parameter DREZ_THRESHOLD_RATIO (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_edge
+0 textures
+8 declared parameters
+param GSHARP_DREZ_EMPTY_LINE [ ] 0 0 0.001 0.001 (unused)
+param GSHARP_DREZ_TITLE [[ --- DREZ DOWNSAMPLE FILTER - GUEST.R G-SHARP RESAMPLER --- ]:] 0 0 0.01 0.01 (unused)
+param DREZ_GSHARP_ON [          G-SHARP ON] 1 0 1 1
+param DREZ_THRESHOLD_RATIO [         Downsample Threshold (Original Res Vs Downsampled Res)] 1.5 1 4 0.1
+param DREZ_HSHARP0 [          Filter Range] 2.3 1 6 0.1
+param DREZ_SIGMA_HV [          Gaussian Blur Sigma] 0.75 0.1 7 0.05
+param DREZ_SHAR [          Sharpness Definition] 0.5 0 2 0.05
+param DREZ_HAR [          Anti-Ringing] 0.5 0 1 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*viewport x 480 for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

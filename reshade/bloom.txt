@@ -1,0 +1,671 @@
+9 passes
+pass 0:
+	name:    SamplerBloom1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (FS)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (FS)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 3: Input nearest clamp_to_border
+pass 1:
+	name:    SamplerBloom2
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 4: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    SamplerBloom3
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 0.5
+	scale y: viewport 0.5
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 4: Pass 1 Output nearest clamp_to_border
+pass 3:
+	name:    SamplerBloom4
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 0.25
+	scale y: viewport 0.25
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (FS)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (FS)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 4: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    SamplerBloom5
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 0.125
+	scale y: viewport 0.125
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (FS)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 4: Pass 3 Output nearest clamp_to_border
+pass 5:
+	name:    LensFlare1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 0.125
+	scale y: viewport 0.125
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (FS)
+		User Parameter fLenzThreshold (FS)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (FS)
+		User Parameter iChapFlareCount (FS)
+		User Parameter fChapFlareDispersal (FS)
+		User Parameter fChapFlareSize (FS)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (FS)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (FS)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (FS)
+		User Parameter fGodrayDensity (FS)
+		User Parameter fGodrayThreshold (FS)
+		User Parameter iGodraySamples (FS)
+		User Parameter fFlareLuminance (FS)
+		User Parameter fFlareBlur (FS)
+		User Parameter fFlareIntensity (FS)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 3: Input nearest clamp_to_border
+pass 6:
+	name:    LensFlare2
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+pass 7:
+	name:    LensFlare3
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (unused)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (unused)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (unused)
+		User Parameter fLensdirtIntensity (unused)
+		User Parameter fLensdirtSaturation (unused)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (unused)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 2
+	scale y: viewport 2
+	UBO @ 0 (252 bytes, VS FS):
+		MVP
+		User Parameter iBloomMixmode (FS)
+		User Parameter fBloomThreshold (unused)
+		User Parameter fBloomAmount (unused)
+		User Parameter fBloomSaturation (FS)
+		User Parameter fBloomTint_r
+		User Parameter fBloomTint_g
+		User Parameter fBloomTint_b
+		User Parameter bLensdirtEnable_toggle
+		User Parameter iLensdirtMixmode (FS)
+		User Parameter fLensdirtIntensity (FS)
+		User Parameter fLensdirtSaturation (FS)
+		User Parameter fLensdirtTint_r
+		User Parameter fLensdirtTint_g
+		User Parameter fLensdirtTint_b
+		User Parameter bAnamFlareEnable_toggle
+		User Parameter fAnamFlareThreshold (unused)
+		User Parameter fAnamFlareWideness (unused)
+		User Parameter fAnamFlareAmount (unused)
+		User Parameter fAnamFlareCurve (FS)
+		User Parameter fAnamFlareColor_r
+		User Parameter fAnamFlareColor_g
+		User Parameter fAnamFlareColor_b
+		User Parameter bLenzEnable_toggle
+		User Parameter fLenzIntensity (unused)
+		User Parameter fLenzThreshold (unused)
+		User Parameter bChapFlareEnable_toggle
+		User Parameter fChapFlareThreshold (unused)
+		User Parameter iChapFlareCount (unused)
+		User Parameter fChapFlareDispersal (unused)
+		User Parameter fChapFlareSize (unused)
+		User Parameter fChapFlareCA_r
+		User Parameter fChapFlareCA_g
+		User Parameter fChapFlareCA_b
+		User Parameter fChapFlareIntensity (unused)
+		User Parameter bGodrayEnable_toggle
+		User Parameter fGodrayDecay (unused)
+		User Parameter fGodrayExposure (unused)
+		User Parameter fGodrayWeight (unused)
+		User Parameter fGodrayDensity (unused)
+		User Parameter fGodrayThreshold (unused)
+		User Parameter iGodraySamples (unused)
+		User Parameter fFlareLuminance (unused)
+		User Parameter fFlareBlur (unused)
+		User Parameter fFlareIntensity (unused)
+		User Parameter fFlareTint_r
+		User Parameter fFlareTint_g
+		User Parameter fFlareTint_b
+	Push (52 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+	Bound Textures:
+		FS 3: Input nearest clamp_to_border
+		FS 4: Pass 2 Output nearest clamp_to_border
+		FS 5: Pass 4 Output nearest clamp_to_border
+		FS 6: User Texture 0 (Dirt) nearest clamp_to_border
+		FS 7: User Texture 1 (Sprite) nearest clamp_to_border
+		FS 8: Pass 5 Output nearest clamp_to_border
+2 textures
+tex 0:
+	name:   Dirt
+	path:   reshade/shaders/bloom/LensDB.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   Sprite
+	path:   reshade/shaders/bloom/LensSprite.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+47 declared parameters
+param bLensdirtEnable_toggle [Lens Dirt Enable] 0 0 1 1
+param bAnamFlareEnable_toggle [Anam Flare Enable] 0 0 1 1
+param bLenzEnable_toggle [Lenz Enable] 0 0 1 1
+param bChapFlareEnable_toggle [Chap Flare Enable] 0 0 1 1
+param bGodrayEnable_toggle [Godray Enable] 0 0 1 1
+param iBloomMixmode [Bloom Mix Mode] 0 0 2 1
+param fBloomThreshold [Bloom Threshold] 0.8 0.1 1 0.1
+param fBloomAmount [Bloom Amount] 0.8 0 20 0.1
+param fBloomSaturation [Bloom Saturation] 0.8 0 2 0.1
+param fBloomTint_r [Bloom Tint R] 0.7 0 1 0.05
+param fBloomTint_g [Bloom Tint G] 0.8 0 1 0.05
+param fBloomTint_b [Bloom Tint B] 1 0 1 0.05
+param iLensdirtMixmode [Lens Dirt Mix Mode] 0 0 3 1
+param fLensdirtIntensity [Lens Dirt Intensity] 0.4 0 2 0.1
+param fLensdirtSaturation [Lens Dirt Saturation] 2 0 2 0.1
+param fLensdirtTint_r [Lens Dirt Tint R] 1 0 1 0.05
+param fLensdirtTint_g [Lens Dirt Tint G] 1 0 1 0.05
+param fLensdirtTint_b [Lens Dirt Tint B] 1 0 1 0.05
+param fAnamFlareThreshold [Anam Flare Threshold] 0.9 0.1 1 0.1
+param fAnamFlareWideness [Anam Flare Width] 2.4 1 2.5 0.1
+param fAnamFlareAmount [Anam Flare Amt] 14.5 1 20 0.5
+param fAnamFlareCurve [Anam Flare Curve] 1.2 1 2 0.1
+param fAnamFlareColor_r [Anam Flare Col R] 0.012 0 1 0.01
+param fAnamFlareColor_g [Anam Flare Col G] 0.313 0 1 0.01
+param fAnamFlareColor_b [Anam Flare Col B] 0.588 0 1 0.01
+param fLenzIntensity [Lenz Intensity] 1 0.2 3 0.1
+param fLenzThreshold [Lenz Threshold] 0.8 0.6 1 0.1
+param fChapFlareThreshold [Chap Flare Threshold] 0.9 0.7 0.99 0.05
+param iChapFlareCount [Chap Flare Count] 15 1 20 1
+param fChapFlareDispersal [Chap Flare Dispersal] 0.25 0.25 1 0.05
+param fChapFlareSize [Chap Flare Size] 0.45 0.2 0.8 0.05
+param fChapFlareCA_r [Chap Flare CA R] 0 0 1 0.01
+param fChapFlareCA_g [Chap Flare CA G] 0.01 0 1 0.01
+param fChapFlareCA_b [Chap Flare CA B] 0.02 0 1 0.01
+param fChapFlareIntensity [Chap Flare Intensity] 100 5 200 5
+param fGodrayDecay [Godray Decay] 0.99 0.5 0.9999 0.05
+param fGodrayExposure [Godray Exposure] 1 0.7 1.5 0.05
+param fGodrayWeight [Godray Weight] 1.25 0.8 1.7 0.05
+param fGodrayDensity [Godray Density] 1 0.2 2 0.2
+param fGodrayThreshold [Godray Threshold] 0.9 0.6 1 0.05
+param iGodraySamples [Godray Samples] 128 16 256 16
+param fFlareLuminance [Flare Luminance] 0.095 0 1 0.005
+param fFlareBlur [Flare Blur] 200 1 10000 50
+param fFlareIntensity [Flare Intensity] 2.07 0.2 5 0.1
+param fFlareTint_r [Flare Tint R] 0.137 0 1 0.05
+param fFlareTint_g [Flare Tint G] 0.216 0 1 0.05
+param fFlareTint_b [Flare Tint B] 1 0 1 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	2 RTs transitioned after final pass
+	9 RTs:
+		0: 1*input R16G16B16A16_SFLOAT for pass 0
+		1: 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 0.5*viewport R16G16B16A16_SFLOAT for pass 2
+		3: 0.25*viewport R16G16B16A16_SFLOAT for pass 3
+		4: 0.125*viewport R16G16B16A16_SFLOAT for pass 4
+		5: 0.125*viewport R16G16B16A16_SFLOAT for pass 5
+		6: 1*viewport R16G16B16A16_SFLOAT for pass 6
+		7: 1*viewport R16G16B16A16_SFLOAT for pass 7
+		8: 2*viewport for pass 8
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4:
+		RT: 4
+		Write transition pass 4-5
+	Pass 5:
+		RT: 5
+		No read transitions
+		No write transitions
+	Pass 6:
+		RT: 6
+		Read transition pass 4-5
+	Pass 7:
+		RT: 7
+		Write transition pass 7-8
+	Pass 8:
+		RT: 8
+		No read transitions
+		No write transitions

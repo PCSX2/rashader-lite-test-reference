@@ -1,0 +1,1082 @@
+22 passes
+pass 0:
+	name:    maximus_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (4 bytes, FS):
+		User Parameter Hsharpness
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    ORIG_LINEARIZED
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (FS)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (unused)
+		User Parameter mask_num_triads_desired (unused)
+		User Parameter mask_triad_size_desired (unused)
+		User Parameter mask_specify_num_triads (unused)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (FS)
+		User Parameter interlace_1080i (VS)
+		User Parameter interlace_detect_toggle
+	Push (52 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 0.5
+	scale y: input 1.5
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (FS)
+		User Parameter beam_max_sigma (FS)
+		User Parameter beam_spot_power (FS)
+		User Parameter beam_min_shape (FS)
+		User Parameter beam_max_shape (FS)
+		User Parameter beam_shape_power (FS)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (FS)
+		User Parameter convergence_offset_y_g (FS)
+		User Parameter convergence_offset_y_b (FS)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (unused)
+		User Parameter mask_num_triads_desired (unused)
+		User Parameter mask_triad_size_desired (unused)
+		User Parameter mask_specify_num_triads (unused)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (FS)
+		User Parameter interlace_1080i (VS)
+		User Parameter interlace_detect_toggle
+	Push (52 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	name:    VERTICAL_SCANLINES
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: input 0.5
+	scale y: viewport 1.95
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (12 bytes, VS):
+		User Parameter Xscale
+		User Parameter Yscale
+		User Parameter crtFrame
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: absolute 320
+	scale y: absolute 240
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (FS)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (FS)
+		User Parameter convergence_offset_x_g (FS)
+		User Parameter convergence_offset_x_b (FS)
+		User Parameter convergence_offset_y_r (FS)
+		User Parameter convergence_offset_y_g (FS)
+		User Parameter convergence_offset_y_b (FS)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (unused)
+		User Parameter mask_num_triads_desired (FS)
+		User Parameter mask_triad_size_desired (FS)
+		User Parameter mask_specify_num_triads (FS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (VS)
+		User Parameter geom_aspect_ratio_y (VS)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (VS)
+		User Parameter interlace_detect_toggle
+	Push (80 bytes, VS FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		Pass 2 Output Size
+	Bound Textures:
+		FS 3: Pass 2 Output linear clamp_to_border
+pass 6:
+	name:    BLOOM_APPROX
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: absolute 320
+	scale y: absolute 240
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (12 bytes, VS):
+		User Parameter Xscale
+		User Parameter Yscale
+		User Parameter crtFrame
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+pass 7:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: absolute 320
+	scale y: absolute 240
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+pass 8:
+	name:    HALATION_BLUR
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: absolute 320
+	scale y: absolute 240
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 7 Output linear clamp_to_border
+pass 9:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: absolute 128
+	scale y: viewport 0.975
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (FS)
+		User Parameter mask_sample_mode_desired
+		User Parameter mask_num_triads_desired (VS)
+		User Parameter mask_triad_size_desired (VS)
+		User Parameter mask_specify_num_triads (VS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (VS)
+		User Parameter geom_aspect_ratio_y (VS)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (52 bytes, VS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+	Bound Textures:
+		FS 3: User Texture 0 (mask_grille_texture_small) linear repeat
+		FS 4: User Texture 2 (mask_slot_texture_small) linear repeat
+		FS 5: User Texture 4 (mask_shadow_texture_small) linear repeat
+pass 10:
+	name:    MASK_RESIZE
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: viewport 0.73125
+	scale y: viewport 0.975
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired
+		User Parameter mask_num_triads_desired (VS)
+		User Parameter mask_triad_size_desired (VS)
+		User Parameter mask_specify_num_triads (VS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (52 bytes, VS FS):
+		Pass  9 Output Size
+		Input Size
+		Pass 10 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 9 Output nearest clamp_to_border
+pass 11:
+	name:    MASKED_SCANLINES
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.73125
+	scale y: viewport 0.975
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (FS)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (FS)
+		User Parameter beam_horiz_sigma (FS)
+		User Parameter beam_horiz_linear_rgb_weight (FS)
+		User Parameter convergence_offset_x_r (FS)
+		User Parameter convergence_offset_x_g (FS)
+		User Parameter convergence_offset_x_b (FS)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (FS)
+		User Parameter mask_sample_mode_desired
+		User Parameter mask_num_triads_desired (VS)
+		User Parameter mask_triad_size_desired (VS)
+		User Parameter mask_specify_num_triads (VS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (112 bytes, VS FS):
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		Pass  4 Output Size
+		Pass  6 Output Size
+		Pass  8 Output Size
+		Pass 10 Output Size
+	Bound Textures:
+		FS 3: User Texture 1 (mask_grille_texture_large) linear repeat
+		FS 4: User Texture 3 (mask_slot_texture_large) linear repeat
+		FS 5: User Texture 5 (mask_shadow_texture_large) linear repeat
+		FS 6: Pass  4 Output linear clamp_to_border
+		FS 8: Pass  8 Output linear clamp_to_border
+		FS 9: Pass 10 Output linear clamp_to_edge
+pass 12:
+	name:    BRIGHTPASS
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.73125
+	scale y: viewport 0.975
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (FS)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (FS)
+		User Parameter bloom_excess (FS)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (FS)
+		User Parameter mask_sample_mode_desired (VS)
+		User Parameter mask_num_triads_desired (VS)
+		User Parameter mask_triad_size_desired (VS)
+		User Parameter mask_specify_num_triads (VS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (96 bytes, VS FS):
+		Pass 11 Output Size
+		Input Size
+		Pass 12 Output Size
+		FrameCount
+		Pass 11 Output Size
+		Pass  6 Output Size
+	Bound Textures:
+		FS 2: Pass 11 Output linear clamp_to_border
+		FS 3: Pass  6 Output linear clamp_to_border
+pass 13:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.73125
+	scale y: viewport 0.975
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (VS)
+		User Parameter mask_num_triads_desired (VS)
+		User Parameter mask_triad_size_desired (VS)
+		User Parameter mask_specify_num_triads (VS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (96 bytes, VS FS):
+		Pass 12 Output Size
+		Input Size
+		Pass 13 Output Size
+		FrameCount
+		Pass 11 Output Size
+		Pass  6 Output Size
+	Bound Textures:
+		FS 2: Pass 12 Output linear clamp_to_border
+pass 14:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.73125
+	scale y: viewport 0.975
+	mipmapped
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (unused)
+		User Parameter levels_contrast (FS)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (FS)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (FS)
+		User Parameter mask_sample_mode_desired (VS)
+		User Parameter mask_num_triads_desired (VS)
+		User Parameter mask_triad_size_desired (VS)
+		User Parameter mask_specify_num_triads (VS)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (unused)
+		User Parameter aa_gauss_sigma (unused)
+		User Parameter geom_mode_runtime (unused)
+		User Parameter geom_radius (unused)
+		User Parameter geom_view_dist (unused)
+		User Parameter geom_tilt_angle_x (unused)
+		User Parameter geom_tilt_angle_y (unused)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (unused)
+		User Parameter geom_overscan_y (unused)
+		User Parameter border_size (unused)
+		User Parameter border_darkness (unused)
+		User Parameter border_compress (unused)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (96 bytes, VS FS):
+		Pass 13 Output Size
+		Input Size
+		Pass 14 Output Size
+		Pass 11 Output Size
+		Pass  8 Output Size
+		Pass 12 Output Size
+	Bound Textures:
+		FS 2: Pass 13 Output linear clamp_to_border
+		FS 3: Pass  8 Output linear clamp_to_border
+		FS 4: Pass 12 Output linear clamp_to_border
+		FS 5: Pass 11 Output linear clamp_to_border
+pass 15:
+	name:    LAST_PASS
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.73125
+	scale y: viewport 0.975
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (FS)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (unused)
+		User Parameter mask_num_triads_desired (unused)
+		User Parameter mask_triad_size_desired (unused)
+		User Parameter mask_specify_num_triads (unused)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (FS)
+		User Parameter aa_gauss_sigma (FS)
+		User Parameter geom_mode_runtime
+		User Parameter geom_radius
+		User Parameter geom_view_dist
+		User Parameter geom_tilt_angle_x (VS)
+		User Parameter geom_tilt_angle_y (VS)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (VS)
+		User Parameter geom_overscan_y (VS)
+		User Parameter border_size (FS)
+		User Parameter border_darkness (FS)
+		User Parameter border_compress (FS)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (112 bytes, VS FS):
+		Pass 14 Output Size
+		Input Size
+		Pass 15 Output Size
+		FrameCount
+		Pass 11 Output Size
+		Pass  8 Output Size
+		Pass 12 Output Size
+	Bound Textures:
+		FS 2: Pass 14 Output linear clamp_to_border
+pass 16:
+	name:    BORDER_REFLECTION
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: absolute 160
+	scale y: absolute 120
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (12 bytes, VS FS):
+		User Parameter crtFrame
+		User Parameter Xscale (VS)
+		User Parameter Yscale (VS)
+	Bound Textures:
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 17:
+	name:    BGPASS1
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 1
+	scale y: absolute 100
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (8 bytes, FS):
+		User Parameter bgMode
+		User Parameter ledMode
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 18:
+	name:    BGPASS2
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 1
+	scale y: absolute 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (8 bytes, FS):
+		User Parameter bgMode
+		User Parameter ledMode
+	Bound Textures:
+		FS 2: Pass 17 Output nearest clamp_to_border
+pass 19:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (84 bytes, VS FS):
+		MVP
+		Pass 19 Output Size
+		FrameCount
+	Push (44 bytes, FS):
+		User Parameter crtFrame
+		User Parameter bgMode
+		User Parameter bgR
+		User Parameter bgG
+		User Parameter bgB
+		User Parameter ledMode
+		User Parameter ledR
+		User Parameter ledG
+		User Parameter ledB
+		User Parameter ledSpeed
+		User Parameter ledBrightness
+	Bound Textures:
+		FS  2: Pass 18 Output linear clamp_to_border
+		FS  3: User Texture  6 (TVBORDER1) nearest clamp_to_border
+		FS  4: User Texture  7 (TVBORDER2) nearest clamp_to_border
+		FS  5: User Texture  8 (TVBORDER3) nearest clamp_to_border
+		FS  6: User Texture  9 (TVBORDER2BG) nearest clamp_to_border
+		FS  7: User Texture 10 (TVBORDER3BG) nearest clamp_to_border
+		FS  8: User Texture 11 (TVBORDER2LED) nearest clamp_to_border
+		FS  9: User Texture 12 (TVBORDER3LED) nearest clamp_to_border
+		FS 10: User Texture 15 (MONITORBORDER) nearest clamp_to_border
+		FS 11: User Texture 17 (SHAPE1) nearest clamp_to_border
+		FS 12: User Texture 18 (SHAPE2) nearest clamp_to_border
+		FS 13: Pass 15 Output linear clamp_to_border
+pass 20:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (80 bytes, VS):
+		Pass 20 Output Size
+		MVP
+	Push (8 bytes, FS):
+		User Parameter crtFrame
+		User Parameter crtReflection
+	Bound Textures:
+		FS 2: Pass 19 Output linear clamp_to_border
+		FS 4: User Texture 13 (TVLIGHTS1) nearest clamp_to_border
+		FS 5: User Texture 14 (TVLIGHTS3) nearest clamp_to_border
+		FS 6: User Texture 16 (MONITORLIGHTS) nearest clamp_to_border
+		FS 7: Pass 16 Output nearest clamp_to_border
+pass 21:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 20 Output nearest clamp_to_border
+19 textures
+tex 0:
+	name:   mask_grille_texture_small
+	path:   crt/shaders/crt-maximus-royale/TilePhosphorTextures/TilePhosphor128px.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+tex 1:
+	name:   mask_grille_texture_large
+	path:   crt/shaders/crt-maximus-royale/TilePhosphorTextures/TilePhosphor512px.png
+	linear: true
+	mipmap: true
+	wrap:   repeat
+tex 2:
+	name:   mask_slot_texture_small
+	path:   crt/shaders/crt-maximus-royale/TilePhosphorTextures/TilePhosphorMatrix128px.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+tex 3:
+	name:   mask_slot_texture_large
+	path:   crt/shaders/crt-maximus-royale/TilePhosphorTextures/TilePhosphorMatrix512px.png
+	linear: true
+	mipmap: true
+	wrap:   repeat
+tex 4:
+	name:   mask_shadow_texture_small
+	path:   crt/shaders/crt-maximus-royale/TilePhosphorTextures/TilePhosphorDots128px.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+tex 5:
+	name:   mask_shadow_texture_large
+	path:   crt/shaders/crt-maximus-royale/TilePhosphorTextures/TilePhosphorDots512px.png
+	linear: true
+	mipmap: true
+	wrap:   repeat
+tex 6:
+	name:   TVBORDER1
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_1.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 7:
+	name:   TVBORDER2
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_2.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 8:
+	name:   TVBORDER3
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_3.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 9:
+	name:   TVBORDER2BG
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_2_bg.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 10:
+	name:   TVBORDER3BG
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_3_bg.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 11:
+	name:   TVBORDER2LED
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_2_led.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 12:
+	name:   TVBORDER3LED
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_3_led.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 13:
+	name:   TVLIGHTS1
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_1_lights_alpha.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 14:
+	name:   TVLIGHTS3
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/TV_frame_3_lights_alpha.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 15:
+	name:   MONITORBORDER
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/MONITOR_frame.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 16:
+	name:   MONITORLIGHTS
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/MONITOR_frame_lights_alpha.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 17:
+	name:   SHAPE1
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/frame_1_shape.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 18:
+	name:   SHAPE2
+	path:   crt/shaders/crt-maximus-royale/FrameTextures/16_9/frame_2_shape.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+61 declared parameters
+param Hsharpness [Horizontal Sharpness] 10 1 20 0.5
+param crt_gamma [Simulated CRT Gamma] 2.5 1 5 0.025 = 1.7
+param lcd_gamma [Your Display Gamma] 2.2 1 5 0.025 = 1.2
+param levels_contrast [Contrast] 1 0 4 0.015625
+param halation_weight [Halation Weight] 0 0 1 0.005
+param diffusion_weight [Diffusion Weight] 0.075 0 1 0.005 = 0.3
+param bloom_underestimate_levels [Bloom - Underestimate Levels] 0.8 0 5 0.01
+param bloom_excess [Bloom - Excess] 0 0 1 0.005
+param beam_min_sigma [Beam - Min Sigma] 0.02 0.005 1 0.005 = 0.1
+param beam_max_sigma [Beam - Max Sigma] 0.3 0.005 1 0.005
+param beam_spot_power [Beam - Spot Power] 0.33 0.01 16 0.01 = 0.22
+param beam_min_shape [Beam - Min Shape] 2 2 32 0.1
+param beam_max_shape [Beam - Max Shape] 4 2 32 0.1 = 2
+param beam_shape_power [Beam - Shape Power] 0.25 0.01 16 0.01
+param beam_horiz_filter [Beam - Horiz Filter] 0 0 2 1
+param beam_horiz_sigma [Beam - Horiz Sigma] 0.35 0 0.67 0.005
+param beam_horiz_linear_rgb_weight [Beam - Horiz Linear RGB Weight] 1 0 1 0.01
+param convergence_offset_x_r [Convergence - Offset X Red] 0 -4 4 0.05
+param convergence_offset_x_g [Convergence - Offset X Green] 0 -4 4 0.05
+param convergence_offset_x_b [Convergence - Offset X Blue] 0 -4 4 0.05
+param convergence_offset_y_r [Convergence - Offset Y Red] 0 -2 2 0.05
+param convergence_offset_y_g [Convergence - Offset Y Green] 0 -2 2 0.05
+param convergence_offset_y_b [Convergence - Offset Y Blue] 0 -2 2 0.05
+param mask_type [Mask - Type] 1 0 2 1
+param mask_sample_mode_desired [Mask - Sample Mode] 0 0 2 1 = 0
+param mask_specify_num_triads [Mask - Specify Number of Triads] 0 0 1 1
+param mask_triad_size_desired [Mask - Triad Size Desired] 3 1 18 0.125
+param mask_num_triads_desired [Mask - Number of Triads Desired] 480 342 1920 1
+param aa_subpixel_r_offset_x_runtime [AA - Subpixel R Offset X] -0.333333 -0.333333 0.333333 0.333333
+param aa_subpixel_r_offset_y_runtime [AA - Subpixel R Offset Y] 0 -0.333333 0.333333 0.333333
+param aa_cubic_c [AA - Cubic Sharpness] 0.5 0 4 0.015625 = 0
+param aa_gauss_sigma [AA - Gaussian Sigma] 0.5 0.0625 1 0.015625
+param geom_mode_runtime [Geometry - Mode] 0 0 3 1 = 1
+param geom_radius [Geometry - Radius] 2 0.16 1024 0.1
+param geom_view_dist [Geometry - View Distance] 2 0.5 1024 0.25
+param geom_tilt_angle_x [Geometry - Tilt Angle X] 0 -3.14159 3.14159 0.0174533
+param geom_tilt_angle_y [Geometry - Tilt Angle Y] 0 -3.14159 3.14159 0.0174533
+param geom_aspect_ratio_x [Geometry - Aspect Ratio X] 432 1 512 1
+param geom_aspect_ratio_y [Geometry - Aspect Ratio Y] 329 1 512 1
+param geom_overscan_x [Geometry - Overscan X] 1 0.00390625 4 0.00390625
+param geom_overscan_y [Geometry - Overscan Y] 1 0.00390625 4 0.00390625
+param border_size [Border - Size] 0.015 1e-07 0.5 0.005 = 0
+param border_darkness [Border - Darkness] 2 0 16 0.0625 = 0
+param border_compress [Border - Compression] 2.5 1 64 0.0625
+param interlace_detect_toggle [Interlacing - Toggle] 1 0 1 1
+param interlace_bff [Interlacing - Bottom Field First] 0 0 1 1
+param interlace_1080i [Interlace - Detect 1080i] 0 0 1 1
+param Xscale [Horizontal Scale %] 100 75 150 0.1
+param Yscale [Vertical Scale %] 100 75 150 0.1
+param crtFrame [CRT Frame] 1 1 4 1
+param bgMode [BG Mode] 0 0 3 1
+param ledMode [Rear TV LED Mode] 0 0 3 1
+param bgR [BG Red] 0 0 100 1
+param bgG [BG Green] 25 0 100 1
+param bgB [BG Blue] 50 0 100 1
+param ledR [LED Red] 50 0 100 1
+param ledG [LED Green] 50 0 100 1
+param ledB [LED Blue] 50 0 100 1
+param ledSpeed [LED Speed] 1 1 20 1
+param ledBrightness [LED Brightness] 50 1 100 1
+param crtReflection [CRT Reflection] 1 0 1 1
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	18 RTs:
+		 0: 320 x 240 R8G8B8A8_SRGB (shared)
+		 1: 0.73125*viewport x 0.975*viewport R8G8B8A8_SRGB (shared)
+		 2: 1*input for pass 0
+		 3: 0.5*input R8G8B8A8_SRGB for pass 1
+		 4: 0.5*input R8G8B8A8_SRGB for pass 2
+		 5: 0.5*input x 1.5*input R8G8B8A8_SRGB for pass 3
+		 6: 0.5*input x 1.95*viewport R8G8B8A8_SRGB for pass 4
+		 7: 320 x 240 R8G8B8A8_SRGB for pass 6
+		 8: 320 x 240 R8G8B8A8_SRGB for pass 8
+		 9: 128 x 0.975*viewport for pass 9
+		10: 0.73125*viewport x 0.975*viewport R8G8B8A8_SRGB for pass 11
+		11: 0.73125*viewport x 0.975*viewport R8G8B8A8_SRGB for pass 13
+		12: 0.73125*viewport x 0.975*viewport R8G8B8A8_SRGB mipmapped for pass 14
+		13: 160 x 120 for pass 16
+		14: 1 x 100 for pass 17
+		15: 1 for pass 18
+		16: 1*viewport for pass 19
+		17: 1*viewport for pass 20
+	Pass  0:
+		RT: 2
+		No read transitions
+	Pass  1: RT: 3
+	Pass  2: RT: 4
+	Pass  3: RT: 5
+	Pass  4:
+		RT: 6
+		Write transition pass 4-5
+	Pass  5:
+		RT: 0
+		No read transitions
+		No write transitions
+	Pass  6:
+		RT: 7
+		Read transition pass 4-5
+	Pass  7: RT: 0
+	Pass  8:
+		RT: 8
+		Write transition pass 8-9
+	Pass  9:
+		RT: 9
+		No read transitions
+		No write transitions
+	Pass 10:
+		RT: 1
+		Read transition pass 8-9
+	Pass 11: RT: 10
+	Pass 12: RT: 1
+	Pass 13: RT: 11
+	Pass 14: RT: 12
+	Pass 15:
+		RT: 1
+		Write transition pass 15-17
+	Pass 16:
+		RT: 13
+		No read transitions
+		No write transitions
+	Pass 17:
+		RT: 14
+		No read transitions
+		No write transitions
+	Pass 18:
+		RT: 15
+		Read transition pass 15-17
+	Pass 19: RT: 16
+	Pass 20: RT: 17
+	Pass 21:
+		RT: Output Framebuffer
+		No write transitions

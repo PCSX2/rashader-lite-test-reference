@@ -1,0 +1,907 @@
+22 passes
+pass 0:
+	name:    Menu
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    FrameH
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 0 Output Size
+		Pass 1 Output Size
+		FrameCount
+		OriginalFPS
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter DOUBLE_REFRESH (unused)
+		User Parameter SCANLINE_BLANK_WEIGHT (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    DigitalComponent
+	wrap:    clamp_to_border
+	format:  A2B10G10R10_UNORM_PACK32
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (40 bytes, FS):
+		Pass 1 Output Size
+		Pass 2 Output Size
+		User Parameter WORKING_BITS
+		User Parameter YCBCR_MODEL
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	name:    DigitalYCCFilter
+	wrap:    clamp_to_border
+	format:  A2B10G10R10_UNORM_PACK32
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, VS FS):
+		Input Size
+		Pass 3 Output Size
+		Pass 1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter WORKING_BITS (FS)
+		User Parameter DIGITAL_Y_FILTER_DECIMATION
+		User Parameter DIGITAL_Cb_FILTER_DECIMATION
+		User Parameter DIGITAL_Cr_FILTER_DECIMATION
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    DAC
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 3 Output Size
+		Pass 4 Output Size
+		FrameCount
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter WORKING_BITS (FS)
+		User Parameter DAC_BITS (FS)
+		User Parameter DITHER (FS)
+		User Parameter ENCODER_SETUP (FS)
+		User Parameter VIDEO_MODE (FS)
+		User Parameter SYS_BIAS_Y (VS)
+		User Parameter SYS_BIAS_U (VS)
+		User Parameter SYS_BIAS_V (VS)
+		User Parameter SYS_GAIN_Y (VS)
+		User Parameter SYS_GAIN_U (VS)
+		User Parameter SYS_GAIN_V (VS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+pass 5:
+	name:    CompositeMod
+	wrap:    clamp_to_border
+	format:  R16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (104 bytes, VS FS):
+		Input Size
+		Pass 5 Output Size
+		Pass 1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter ENCODER_SETUP (FS)
+		User Parameter PAL (FS)
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+pass 6:
+	name:    CompositeIQ
+	wrap:    clamp_to_border
+	format:  R16G16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (32 bytes, FS):
+		Input Size
+		Pass 6 Output Size
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+pass 7:
+	name:    IQMod
+	wrap:    clamp_to_border
+	format:  R16G16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, VS FS):
+		Input Size
+		Pass 7 Output Size
+		Pass 1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter USB_BANDWIDTH (VS)
+		User Parameter LSB_BANDWIDTH (VS)
+		User Parameter USB_ROLL_OFF (VS)
+		User Parameter LSB_ROLL_OFF (VS)
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_border
+pass 8:
+	name:    IQNoise
+	wrap:    clamp_to_border
+	format:  R16G16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, FS):
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		CurrentSubFrame
+		TotalSubFrames
+		OriginalFPS
+		User Parameter NOISE_MODE
+		User Parameter NOISE_AWGN_DB
+		User Parameter NOISE_PHASE_JITTER_DEG
+		User Parameter NOISE_GHOST1_DB
+		User Parameter NOISE_GHOST1_PIX
+		User Parameter NOISE_IMPULSE_RATE
+		User Parameter NOISE_IMPULSE_DB
+	Bound Textures:
+		FS 2: Pass 7 Output nearest clamp_to_border
+pass 9:
+	name:    IQDemod
+	wrap:    clamp_to_border
+	format:  R16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (116 bytes, VS FS):
+		Input Size
+		Pass 9 Output Size
+		Pass 1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter IQ_DEMOD_Q_WEIGHT (FS)
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter USB_BANDWIDTH (VS)
+		User Parameter LSB_BANDWIDTH (VS)
+		User Parameter USB_ROLL_OFF (VS)
+		User Parameter LSB_ROLL_OFF (VS)
+	Bound Textures:
+		FS 2: Pass 8 Output nearest clamp_to_border
+pass 10:
+	name:    CompositePreFilter
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (68 bytes, VS):
+		MVP
+		User Parameter BANDPASS_ATTEN_DB
+	Push (124 bytes, VS FS):
+		Input Size
+		Pass 10 Output Size
+		Pass  1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter COLOR_FILTER_MODE (FS)
+		User Parameter NOTCH_WIDTH (VS)
+		User Parameter NOTCH_ATTEN_DB (VS)
+		User Parameter BANDPASS_WIDTH (VS)
+		User Parameter COMB_FILTER_LUMA_ADAPT (FS)
+		User Parameter BW_MODE (FS)
+	Bound Textures:
+		FS 2: Pass 9 Output nearest clamp_to_border
+pass 11:
+	name:    CompositeDemod
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (88 bytes, VS):
+		MVP
+		User Parameter USER_COLOR
+		User Parameter USER_TINT
+		User Parameter DISPLAY_BANDWIDTH_C
+		User Parameter DISPLAY_BANDWIDTH_Y
+		User Parameter DISPLAY_CUTOFF_ATTEN_C
+		User Parameter DISPLAY_CUTOFF_ATTEN_Y
+	Push (124 bytes, VS FS):
+		Input Size
+		Pass 11 Output Size
+		Pass  1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter COLOR_FILTER_MODE (FS)
+		User Parameter COMB_FILTER_2D (FS)
+		User Parameter BW_MODE (FS)
+		User Parameter DECODER_SETUP (FS)
+		User Parameter DECODER_TYPE (FS)
+		User Parameter PAL_DECODER_MODE (FS)
+		User Parameter USER_MONOCHROME (FS)
+	Bound Textures:
+		FS 2: Pass 10 Output nearest clamp_to_border
+pass 12:
+	name:    DisplayRGBBandlimit
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (88 bytes, VS):
+		MVP
+		User Parameter DISPLAY_GAIN_R
+		User Parameter DISPLAY_GAIN_G
+		User Parameter DISPLAY_GAIN_B
+		User Parameter DISPLAY_BIAS_R
+		User Parameter DISPLAY_BIAS_G
+		User Parameter DISPLAY_BIAS_B
+	Push (124 bytes, VS FS):
+		Input Size
+		Pass 12 Output Size
+		Pass  1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter DISPLAY_BANDLIMIT_R (VS)
+		User Parameter DISPLAY_BANDLIMIT_G (VS)
+		User Parameter DISPLAY_BANDLIMIT_B (VS)
+		User Parameter DISPLAY_CUTOFF_ATTEN_R (VS)
+		User Parameter DISPLAY_CUTOFF_ATTEN_G (VS)
+		User Parameter DISPLAY_CUTOFF_ATTEN_B (VS)
+		User Parameter USER_BLUE_ONLY (FS)
+	Bound Textures:
+		FS 2: Pass 11 Output nearest clamp_to_border
+pass 13:
+	name:    Limiter
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (104 bytes, VS):
+		MVP
+		User Parameter R_X
+		User Parameter R_Y
+		User Parameter G_X
+		User Parameter G_Y
+		User Parameter B_X
+		User Parameter B_Y
+		User Parameter W_X
+		User Parameter COLORIMETRY_PRESET
+		User Parameter H_BLANK_FUZZ
+		User Parameter H_FREQ
+	Push (120 bytes, VS FS):
+		Input Size
+		Pass 13 Output Size
+		Pass  1 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SHORTEN_ODD_FIELD_TIME (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter USER_GAMMA (FS)
+		User Parameter USER_SHARPNESS (FS)
+		User Parameter W_Y (VS)
+		User Parameter NTSC_CONVERSION
+		User Parameter NTSC_CONVERSION_WEIGHT (VS)
+		User Parameter LIMITER_COMPRESSION_POINT (FS)
+		User Parameter LIMITER_MAX_OUTPUT (FS)
+		User Parameter LIMITER_TYPE (FS)
+	Bound Textures:
+		FS 2: Pass 12 Output nearest clamp_to_border
+pass 14:
+	name:    CRTLinear
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, VS):
+		Input Size
+		Pass 14 Output Size
+		FrameCount
+		OriginalFPS
+		User Parameter USER_PICTURE
+		User Parameter USER_BRIGHTNESS
+		User Parameter R_X
+		User Parameter R_Y
+		User Parameter G_X
+		User Parameter G_Y
+		User Parameter B_X
+		User Parameter B_Y
+		User Parameter W_X
+		User Parameter W_Y
+		User Parameter COLORIMETRY_PRESET
+	Bound Textures:
+		FS 2: Pass 13 Output nearest clamp_to_border
+pass 15:
+	name:    FrameV
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: absolute 572
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 14 Output Size
+		Pass 15 Output Size
+		FrameCount
+		OriginalFPS
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter V_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter H_FREQ_MODE (VS)
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter DOUBLE_REFRESH (VS)
+		User Parameter SCANLINE_BLANK_WEIGHT (FS)
+	Bound Textures:
+		FS 2: Pass 14 Output nearest clamp_to_border
+pass 16:
+	name:    Phosphor3
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: absolute 1365
+	scale y: absolute 572
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (44 bytes, FS):
+		OriginalFPS
+		TotalSubFrames
+		User Parameter PHOSPHOR_MANTISSA_R
+		User Parameter PHOSPHOR_MANTISSA_G
+		User Parameter PHOSPHOR_MANTISSA_B
+		User Parameter PHOSPHOR_EXPONENT_R
+		User Parameter PHOSPHOR_EXPONENT_G
+		User Parameter PHOSPHOR_EXPONENT_B
+		User Parameter PHOSPHOR_HOLD_R
+		User Parameter PHOSPHOR_HOLD_G
+		User Parameter PHOSPHOR_HOLD_B
+	Bound Textures:
+		FS 1: Pass 15 Output nearest clamp_to_border
+		FS 2: Pass 16 Output History 1 nearest clamp_to_border
+pass 17:
+	name:    CRTBeam
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (120 bytes, VS FS):
+		MVP
+		User Parameter H_FREQ (VS)
+		User Parameter H_BLANK_FUZZ (VS)
+		User Parameter S_CORRECTION_H (FS)
+		User Parameter S_CORRECTION_V (FS)
+		User Parameter ASPECT (VS)
+		FrameCount
+		User Parameter H_FREQ_MODE (VS)
+		OriginalFPS
+		User Parameter PIXEL_CLOCK (VS)
+		User Parameter PIXEL_CLOCK_MODE (VS)
+		User Parameter SC_FREQ (VS)
+		User Parameter SC_FREQ_MODE (VS)
+		User Parameter V_FREQ (VS)
+		User Parameter V_FREQ_MODE (VS)
+	Push (128 bytes, VS FS):
+		Pass 16 Output Size
+		Input Size
+		Pass 17 Output Size
+		Pass  1 Output Size
+		Pass 15 Output Size
+		OriginalAspect
+		User Parameter BEAM_FOCUS (FS)
+		User Parameter CORNER_CORRECTION (FS)
+		User Parameter DEFLECTION_ANGLE (FS)
+		User Parameter MAGNETIC_CORRECTION (FS)
+		User Parameter TRAPEZOIDAL_CORRECTION (FS)
+		User Parameter UNDERSCAN (FS)
+		User Parameter USER_H_POS (FS)
+		User Parameter USER_H_SIZE (FS)
+		User Parameter USER_UNDERSCAN_TOGGLE (FS)
+		User Parameter USER_V_POS (FS)
+		User Parameter USER_V_SIZE (FS)
+	Bound Textures:
+		FS 1: Pass 16 Output nearest clamp_to_border
+pass 18:
+	name:    CRTMask
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (36 bytes, VS FS):
+		Pass 18 Output Size
+		FrameCount
+		User Parameter ASPECT (VS)
+		User Parameter MASK_TYPE
+		User Parameter MASK_INTENSITY (VS)
+		User Parameter TVL
+	Bound Textures:
+		FS 1: Pass 17 Output nearest clamp_to_border
+pass 19:
+	name:    Curve
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 18 Output Size
+		Pass 19 Output Size
+		FrameCount
+		User Parameter SCREEN_FOCUS
+		User Parameter ZOOM
+		User Parameter ASPECT
+		User Parameter SCREEN_ANGLE_H
+		User Parameter SCREEN_ANGLE_V
+	Bound Textures:
+		FS 1: Pass 18 Output nearest clamp_to_border
+pass 20:
+	name:    Color
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (96 bytes, VS FS):
+		Pass 19 Output Size
+		Pass 20 Output Size
+		FrameCount
+		User Parameter R_X (VS)
+		User Parameter R_Y (VS)
+		User Parameter G_X (VS)
+		User Parameter G_Y (VS)
+		User Parameter B_X (VS)
+		User Parameter B_Y (VS)
+		User Parameter W_X (VS)
+		User Parameter W_Y (VS)
+		User Parameter CHROMATIC_ADAPTATION
+		User Parameter ADAPTATION_LEVEL (VS)
+		User Parameter GAMUT_COMPRESSION
+		User Parameter COLORIMETRY_PRESET
+		User Parameter TONEMAP_TYPE (FS)
+		User Parameter USER_PICTURE (VS)
+		User Parameter USER_BRIGHTNESS (VS)
+	Bound Textures:
+		FS 1: Pass 19 Output nearest clamp_to_border
+pass 21:
+	name:    Bezel
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (76 bytes, VS):
+		MVP
+		User Parameter ASPECT
+		User Parameter BEZEL_ZOOM
+		User Parameter VIEWPORT_H_POS
+	Push (104 bytes, VS FS):
+		Pass 21 Output Size
+		User Texture 0 (BORDER) Size
+		FrameCount
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter VIEWPORT_V_POS (VS)
+		User Parameter BEZEL_GAIN (FS)
+		User Parameter BEZEL_BIAS (FS)
+		User Parameter USE_MIPMAPPING (FS)
+		User Parameter GLOW_WEIGHT (FS)
+		User Parameter GLOW_DIFFUSION (FS)
+		User Parameter GLOW_COMPRESSION (FS)
+		User Parameter GLOW_FALLOFF (FS)
+		User Parameter GLOW_DITHER (FS)
+		User Parameter GLOW_TEMPERATURE (FS)
+		User Parameter GLOW_RADIUS_PERCENT (FS)
+		User Parameter EDGE_GUARD_PERCENT (FS)
+	Bound Textures:
+		FS 1: Pass 20 Output linear clamp_to_border
+		FS 2: User Texture 0 (BORDER) linear clamp_to_edge
+1 textures
+tex 0:
+	name:   BORDER
+	path:   bezel/scanline-classic/share/bezel-tv.jpg
+	linear: true
+	mipmap: true
+	wrap:   clamp_to_edge
+223 parameters (222 declared)
+param USER_SETTINGS_HEADER [ —— User Settings —— ] 0 0 0 0 (unused)
+param USER_PICTURE [Picture (%)] 50 0 200 1
+param USER_BRIGHTNESS [Brightness (%)] 50 0 100 1
+param USER_SHARPNESS [Sharpness (%)] 0 0 100 1 = 50
+param USER_COLOR [Color (%)] 50 0 100 1
+param USER_TINT [Tint (°)] 0 -180 180 1
+param USER_MONOCHROME [Monochrome toggle (off, standard, sepia)] 0 0 2 1
+param USER_GAMMA [Gamma (0.1)] 0 -2 4 1
+param USER_H_SIZE [Horizontal size (%)] 58.4 0 100 0.1 = 56
+param USER_V_SIZE [Vertical size (%)] 58.4 0 100 0.1 = 56
+param USER_H_POS [Horizontal position (%)] 50 0 100 0.1
+param USER_V_POS [Vertical position (%)] 50 0 100 0.1
+param USER_BLUE_ONLY [Blue toggle (off, on)] 0 0 1 1
+param USER_UNDERSCAN_TOGGLE [Underscan toggle (off, on)] 0 0 1 1
+param CURVE_HEADER [ —— Output: Curvature —— ] 0 0 0 0 (unused)
+param ZOOM [Viewport zoom (%)] 100 50 200 0.1
+param SCREEN_FOCUS [Focus (%)] 50 0 100 1
+param TONE_MAPPING_HEADER [ —— Output: Tone Mapping —— ] 0 0 0 0 (unused)
+param TONEMAP_TYPE [Tone map output (off, Reinhard, Neutral, Hable, ACES)] 2 0 4 1
+param COLOR_CORRECTION_HEADER [ —— Output: Color Correction —— ] 0 0 0 0 (unused)
+param CHROMATIC_ADAPTATION [Chromatic adaptation (off,LBrad,Z-L,Brad)] 1 0 3 1
+param ADAPTATION_LEVEL [Adaptation Level (Z-L only)] 1 0 1 0.1
+param GAMUT_COMPRESSION [Gamut mapping (off, basic, Luv, IPT)] 2 0 3 1
+param BEZEL_HEADER [ —— Output: Bezel —— ] 0 0 0 0 (unused)
+param VIEWPORT_H_POS [Viewport horizontal position] 50 0 100 0.1
+param VIEWPORT_V_POS [Viewport vertical position] 50 0 100 0.1
+param BEZEL_ZOOM [Bezel zoom] 100 0 200 0.1
+param BEZEL_GAIN [Bezel gain (dB)] -3 -48 48 1
+param BEZEL_BIAS [Bezel bias (IRE)] 0 -100 100 0.5
+param GLOW_HEADER [ —— Output: Glow —— ] 0 0 0 0 (unused)
+param GLOW_WEIGHT [Glow weight] 1 0 1 0.01
+param USE_MIPMAPPING [Use mipmapping for glow (non-D3D only)] 1 0 1 1
+param GLOW_TEMPERATURE [Glow color temperature] 0.2 -0.5 0.5 0.01
+param GLOW_DIFFUSION [Glow diffusion (low, medium, high)] 1 0 2 1
+param GLOW_RADIUS_PERCENT [Glow radius] 6 0.5 20 0.5
+param GLOW_COMPRESSION [Glow saturation] 0.5 0 1 0.01
+param GLOW_DITHER [Glow dither (dB)] -18 -120 0 1
+param GLOW_FALLOFF [Glow falloff] 0.3 0 1 0.01
+param EDGE_GUARD_PERCENT [Glow edge margin] 6 0 20 0.1
+param SERVICE_GEOMETRY_HEADER [ —— Service: Geometry —— ] 0 0 0 0 (unused)
+param UNDERSCAN [Underscan (%)] 10 0 20 0.1
+param BEAM_FOCUS [Beam focus (%)] 50 0 100 1
+param S_CORRECTION_H [Horizontal S-correction (%)] 0 -100 100 1
+param S_CORRECTION_V [Vertical S-correction (%)] 0 -100 100 1
+param TRAPEZOIDAL_CORRECTION [Trapezoidal correction (%)] 0 -100 100 1
+param CORNER_CORRECTION [Corner correction (%)] 0 0 100 1
+param MAGNETIC_CORRECTION [Magnetic correction (%)] 42 0 100 0.1 = 40
+param SCANRASTER_HEADER [ —— Service: Scan Raster —— ] 0 0 0 0 (unused)
+param DOUBLE_REFRESH [Double refresh rate (eliminates flicker)] 0 0 1 1
+param SCANLINE_BLANK_WEIGHT [Blank scanline weight (%)] 100 0 100 1 = 75
+param COMPOSITE_HEADER [ —— Service: Composite Input —— ] 0 0 0 0 (unused)
+param DECODER_SETUP [Setup (off, on)] 1 0 1 1 = 1
+param DECODER_TYPE [Decoder type (NTSC, PAL)] 0 0 1 1
+param PAL_DECODER_MODE [PAL Decoder Mode (simple, delay-line, adaptive)] 0 0 2 1
+param BW_MODE [Monitor mode (off, BW, Y, C, Y+C)] 0 0 4 1
+param COLOR_FILTER_MODE [Filter mode (notch, simple comb, adaptive comb)] 2 0 2 1 = 0
+param NOTCH_WIDTH [Luma notch filter width (MHz)] 0.6 0.3 3 0.01
+param NOTCH_ATTEN_DB [Luma notch filter attenuation (dB)] 6 0 30 0.1
+param BANDPASS_WIDTH [Chroma bandpass width (MHz)] 1.3 0.3 3 0.01 = 0.6
+param BANDPASS_ATTEN_DB [Chroma bandpass attenuation (dB)] 2 0 20 0.1 = 6
+param COMB_FILTER_LUMA_ADAPT [Comb filter luma correlation factor] 0.7 0 1 0.01
+param COMB_FILTER_2D [Comb filter type (1D, 2D)] 1 0 1 1
+param DISPLAY_BANDWIDTH_Y [Display bandwidth Y (MHz)] 5.4 1.5 14 0.1
+param DISPLAY_BANDWIDTH_C [Display bandwidth C (MHz)] 2.7 0.3 3 0.01
+param DISPLAY_CUTOFF_ATTEN_Y [Display cutoff attenuation Y (dB)] 12.5 0 30 1
+param DISPLAY_CUTOFF_ATTEN_C [Display cutoff attenuation C (dB)] 12.5 0 30 1
+param DISPLAY_RGB_HEADER [ —— Service: RGB —— ] 0 0 0 0 (unused)
+param DISPLAY_BIAS_R [Bias R (IRE)] 0 -30 30 0.5
+param DISPLAY_BIAS_G [Bias G (IRE)] 0 -30 30 0.5
+param DISPLAY_BIAS_B [Bias B (IRE)] 0 -30 30 0.5
+param DISPLAY_GAIN_R [Drive R (dB)] 0 -30 30 0.1
+param DISPLAY_GAIN_G [Drive G (dB)] 0 -30 30 0.1
+param DISPLAY_GAIN_B [Drive B (dB)] 0 -30 30 0.1
+param DISPLAY_BANDLIMIT_R [Bandwidth R (MHz)] 5.4 1.5 150 0.01
+param DISPLAY_BANDLIMIT_G [Bandwidth G (MHz)] 5.4 1.5 150 0.01
+param DISPLAY_BANDLIMIT_B [Bandwidth B (MHz)] 5.4 1.5 150 0.01
+param DISPLAY_CUTOFF_ATTEN_R [Cutoff attenuation R (dB)] 12.5 0 30 1
+param DISPLAY_CUTOFF_ATTEN_G [Cutoff attenuation G (dB)] 12.5 0 30 1
+param DISPLAY_CUTOFF_ATTEN_B [Cutoff attenuation B (dB)] 12.5 0 30 1
+param GEOMETRY_HEADER [ —— Factory: Geometry —— ] 0 0 0 0 (unused)
+param ASPECT [Display aspect ratio (4:3, 16:9, 5:4, 16:10)] 0 0 3 1
+param DEFLECTION_ANGLE [Deflection angle (°)] 110 0 140 1 = 110
+param SCREEN_ANGLE_H [Screen angle H (°)] 30 0 90 1 = 30
+param SCREEN_ANGLE_V [Screen angle V (°)] 30 0 90 1 = 30
+param MASK_HEADER [ —— Factory: Shadow Mask —— ] 0 0 0 0 (unused)
+param TVL [TVL] 325 1 1920 1 = 450
+param MASK_TYPE [Mask type (aperture, slot, shadow)] 1 0 2 1 = 1
+param MASK_INTENSITY [Mask intensity (%)] 100 0 100 1
+param COLOR_HEADER [ —— Factory: Colorimetry —— ] 0 0 0 0 (unused)
+param COLORIMETRY_PRESET [Colorimetry preset (off, SMPTE, Japan, EBU, 709)] 1 0 4 1 = 1
+param R_X [Phosphor red x] 0.63 0 1 0.001
+param R_Y [Phosphor red y] 0.34 0 1 0.001
+param G_X [Phosphor green x] 0.31 0 1 0.001
+param G_Y [Phosphor green y] 0.595 0 1 0.001
+param B_X [Phosphor blue x] 0.155 0 1 0.001
+param B_Y [Phosphor blue y] 0.07 0 1 0.001
+param W_X [White point x] 0.3127 0 1 0.0001
+param W_Y [White point y] 0.329 0 1 0.0001
+param PHOSPHOR_HEADER [ —— Factory: Phosphors —— ] 0 0 0 0 (unused)
+param PHOSPHOR_MANTISSA_R [Phosphor decay mantissa R (s)] 1 0 999 1
+param PHOSPHOR_MANTISSA_G [Phosphor decay mantissa G (s)] 100 0 999 1
+param PHOSPHOR_MANTISSA_B [Phosphor decay mantissa B (s)] 100 0 999 1
+param PHOSPHOR_EXPONENT_R [Phosphor decay exponent R (base-10)] -3 -9 0 1
+param PHOSPHOR_EXPONENT_G [Phosphor decay exponent G (base-10)] -6 -9 0 1
+param PHOSPHOR_EXPONENT_B [Phosphor decay exponent B (base-10)] -6 -9 0 1
+param PHOSPHOR_HOLD_R [Phosphor tail hold R (order)] 0.9 0.5 2 0.1
+param PHOSPHOR_HOLD_G [Phosphor tail hold G (order)] 1.2 0.5 2 0.1
+param PHOSPHOR_HOLD_B [Phosphor tail hold B (order)] 1.2 0.5 2 0.1
+param LIMITER_HEADER [ —— Factory: Limiter —— ] 0 0 0 0 (unused)
+param NTSC_CONVERSION [NTSC conversion matrix (off, on)] 0 0 1 1 = 1
+param NTSC_CONVERSION_WEIGHT [NTSC conversion weight] 0.8 0 1 0.01
+param LIMITER_TYPE [Limiter type (soft, hard)] 0 0 1 1
+param LIMITER_COMPRESSION_POINT [Compression point (IRE)] 100 0 140 1 = 85
+param LIMITER_MAX_OUTPUT [Maximum output (IRE)] 110 0 140 1
+param RF_INPUT_HEADER [ —— Factory: RF Input —— ] 0 0 0 0 (unused)
+param IQ_DEMOD_Q_WEIGHT [Vestigial weight] -0.27 -2 2 0.01
+param RF_MODULATOR_HEADER [ —— System: RF Modulator —— ] 0 0 0 0 (unused)
+param USB_BANDWIDTH [Video channel bandwidth (MHz)] 4.2 1.5 12 0.1
+param LSB_BANDWIDTH [Vestigial bandwidth (MHz)] 0.75 0.25 3 0.01
+param USB_ROLL_OFF [Video channel roll-off (MHz)] 0.55 0.05 3 0.05
+param LSB_ROLL_OFF [Vestigial roll-off (MHz)] 0.5 0.05 3 0.05
+param NOISE_MODE [Noise mode (fast, advanced)] 1 0 1 1
+param NOISE_AWGN_DB [AWGN level (dB)] -35 -96 48 1
+param NOISE_PHASE_JITTER_DEG [Phase jitter (° RMS)] 0.1 0 5 0.01
+param NOISE_GHOST1_DB [Ghost level (dB)] -40 -80 0 1
+param NOISE_GHOST1_PIX [Ghost delay (px)] 12 0 120 1
+param NOISE_IMPULSE_RATE [Impulse rate (ppm)] 5 0 200 1
+param NOISE_IMPULSE_DB [Impulse level (dB)] -10 -40 0 1
+param TIMING_HEADER [ —— System: Timing —— ] 0 0 0 0 (unused)
+param SC_FREQ_MODE [Subcarrier frequency mode (auto, NTSC, PAL, PAL-M, custom)] 0 0 4 1
+param SC_FREQ [Custom subcarrier frequency (MHz)] 3.57955 0 10 0.01
+param PIXEL_CLOCK_MODE [Pixel clock mode (fixed, multiple of subcarrier)] 0 0 1 1 = 1
+param PIXEL_CLOCK [Pixel clock frequency (MHz) / multiplier] 13.5 0 500 0.01 = 6
+param H_FREQ_MODE [Horizontal frequency mode (standard, PC divisor, custom)] 0 0 2 1 = 1
+param H_FREQ [Custom horizontal frequency (kHz) / divisor] 15.734 0 4000 0.01 = 1365
+param V_FREQ_MODE [Vertical sync mode (auto, NTSC, PAL, H freq divisor, custom)] 0 0 4 1
+param V_FREQ [Custom vertical sync rate (Hz) / divisor] 59.94 0 600 0.01
+param H_BLANK_FUZZ [Horizontal blanking fuzz factor (%)] 82.8 0 100 0.1
+param FIELD_ORDER [Field order (even first, odd first)] 0 0 2 1 (unused)
+param SHORTEN_ODD_FIELD_TIME [NES/SNES field time adjust (off, on)] 0 0 1 1
+param SYS_ENCODE_HEADER [ —— System: Encoder —— ] 0 0 0 0 (unused)
+param ENCODER_SETUP [Setup (off, on)] 1 0 1 1 = 0
+param PAL [Phase alternating line (off, on)] 0 0 1 1
+param DIGITAL_COMPONENT_HEADER [ —— System: Digital Video —— ] 0 0 0 0 (unused)
+param WORKING_BITS [Working bit depth] 10 1 10 1 = 10
+param YCBCR_MODEL [System color space (601, 709)] 0 0 2 1
+param DIGITAL_Y_FILTER_DECIMATION [Y bandwidth decimation] 1 1 16 1 = 2
+param DIGITAL_Cb_FILTER_DECIMATION [Cb bandwidth decimation] 5 1 16 1 = 2
+param DIGITAL_Cr_FILTER_DECIMATION [Cr bandwidth decimation] 5 1 16 1 = 2
+param DAC_HEADER [ —— System: Digital to Analog Converter —— ] 0 0 0 0 (unused)
+param DAC_BITS [Output bit depth] 8 1 10 1 = 8
+param DITHER [Dithering (off, on)] 1 0 1 1
+param VIDEO_MODE [Output mode (Composite, S-Video, Component)] 0 0 2 1 = 2
+param SYS_BIAS_Y [Offset Y (IRE)] 0 -30 30 0.1
+param SYS_BIAS_U [Offset C/Pb (IRE)] 0 -30 30 0.1
+param SYS_BIAS_V [Offset Pr (IRE)] 0 -30 30 0.1
+param SYS_GAIN_Y [Gain Y (dB)] 0 -30 30 0.1
+param SYS_GAIN_U [Gain C/Pb (dB)] 0 -30 30 0.1
+param SYS_GAIN_V [Gain Pr (dB)] 0 -30 30 0.1
+param DEBUG_HEADER [ —— Debug (requires OPTION_DEBUG in options.cfg) —— ] 0 0 0 0 (unused)
+param DEBUG_FRAME_HEADER [ —— Debug Frame —— ] 0 0 0 0 (unused)
+param FRAME_VIZ_ACTIVE [Show active content] 1 0 1 1 (unused)
+param FRAME_VIZ_BLANKING [Show frame blanking (yellow)] 0 0 1 1 (unused)
+param FRAME_VIZ_PADDING [Show padding (magenta)] 0 0 1 1 (unused)
+param DEBUG_DIGITAL_COMPONENT_HEADER [ —— Debug Digital Component —— ] 0 0 0 0 (unused)
+param DIGITAL_COMPONENT_BYPASS [Bypass system component stage] 0 0 1 1 (unused)
+param DEBUG_DIGITAL_YCC_FILTER_HEADER [ —— Debug Digital YCC Filter —— ] 0 0 0 0 (unused)
+param DIGITAL_YC_FILTER_BYPASS [Bypass digital YC filter] 0 0 1 1 (unused)
+param DEBUG_DAC_HEADER [ —— Debug DAC —— ] 0 0 0 0 (unused)
+param DAC_BYPASS [Bypass DAC stage] 0 0 1 1 (unused)
+param DEBUG_COMPOSITE_MOD_HEADER [ —— Debug Composite Mod —— ] 0 0 0 0 (unused)
+param COMPOSITE_MOD_BYPASS [Composite Modulation Bypass] 0 0 1 1 (unused)
+param DEBUG_COMPOSITE_IQ_HEADER [ —— Debug Composite IQ —— ] 0 0 0 0 (unused)
+param HILBERT_BYPASS [Bypass Hilbert transform (I only)] 0 0 1 1 (unused)
+param DEBUG_IQ_FILTER_HEADER [ —— Debug IQ Filter —— ] 0 0 0 0 (unused)
+param BYPASS_IQ_MOD [Bypass I/Q filtering (off,on)] 0 0 1 1 (unused)
+param BYPASS_I_FILTER [Bypass I lowpass (off,on)] 0 0 1 1 (unused)
+param BYPASS_Q_FILTER [Bypass Q lowpass (off,on)] 0 0 1 1 (unused)
+param DEBUG_IQ_NOISE_HEADER [ —— Debug IQ Noise —— ] 0 0 0 0 (unused)
+param BYPASS_NOISE [Bypass noise (off,on)] 0 0 1 1 (unused)
+param DEBUG_IQ_DEMOD_HEADER [ —— Debug IQ Demod —— ] 0 0 0 0 (unused)
+param BYPASS_IQ_DEMOD [Bypass IQ demod (off, on)] 0 0 1 1 (unused)
+param DEBUG_COMPOSITE_PREFILTER_HEADER [ —— Debug Composite Prefilter —— ] 0 0 0 0 (unused)
+param BYPASS_PREFILTER [Bypass prefilter (off, on)] 0 0 1 1 (unused)
+param DEBUG_COMPOSITE_DEMOD_HEADER [ —— Debug Composite Demod —— ] 0 0 0 0 (unused)
+param BYPASS_COMPOSITE_DEMOD [Bypass composite demodulation (off, on)] 0 0 1 1 (unused)
+param COMPOSITE_DEMOD_FILTER_BYPASS [Bypass composite demodulation filter (off, on)] 0 0 1 1 (unused)
+param CORRELATION [Correlation] 0.5 0 1 0.01 (unused)
+param COMB_ADJUST_X [Comb filter phase adjustment X (texels)] 0 -10 10 0.01 (unused)
+param COMB_ADJUST_Y [Comb filter phase adjustment Y (texels)] 0 -10 10 0.01 (unused)
+param DEBUG_DISPLAY_RGB_BANDLIMIT_HEADER [ —— Debug Display RGB Bandlimit —— ] 0 0 0 0 (unused)
+param DISPLAY_RGB_AMP_BYPASS [Bypass display RGB amplifier] 0 0 1 1 (unused)
+param DISPLAY_RGB_FILTER_BYPASS [Bypass display RGB filter] 0 0 1 1 (unused)
+param SHARPNENER_BYPASS [Bypass sharpener] 0 0 1 1 (unused)
+param LIMITER_BYPASS [Bypass voltage limiter] 0 0 1 1 (unused)
+param LIMITER_DEBUG_OUT_OF_RANGE [Limiter: show out-of-range colors] 0 0 1 1 (unused)
+param DEBUG_PHOSPHOR_TRICHROME_HEADER [ —— Debug Phosphor Trichrome —— ] 0 0 0 0 (unused)
+param PHOSPHOR_BYPASS [Phosphor trichrome bypass] 0 0 1 1 (unused)
+param DEBUG_BEAM_HEADER [ —— Debug Beam —— ] 0 0 0 0 (unused)
+param GEOMETRY_BYPASS [Bypass beam geometry] 0 0 1 1 (unused)
+param FILTER_BYPASS [Bypass beam filter] 0 0 1 1 (unused)
+param DAR_SCALE [Display Aspect Ratio Scale] 1 0.1 5 0.01 (unused)
+param DEBUG_MASK_HEADER [ —— Debug Mask —— ] 0 0 0 0 (unused)
+param MASK_BYPASS [Bypass CRT mask] 0 0 1 1 (unused)
+param MASK_DEBUG_OUT_OF_RANGE [Beam-mask: Show out-of-range colors] 0 0 1 1 (unused)
+param SLOT_VERTICAL_BIAS [Slot mask vertical bias] 0 0 1 0.01 (unused)
+param DEBUG_CURVE_HEADER [ —— Debug Curve —— ] 0 0 0 0 (unused)
+param CURVE_BYPASS [Bypass Curvature] 0 0 1 1 (unused)
+param CURVE_FILTER [Curvature filter (0=off, 1=on)] 1 0 1 1 (unused)
+param DEBUG_BARREL_SURROUND [Debug: Show surround outside barrel] 0 0 1 1 (unused)
+param CURVE_DEBUG_OUT_OF_RANGE [Curve: Show out-of-range colors] 0 0 1 1 (unused)
+param DEBUG_COLOR_HEADER [ —— Debug Color —— ] 0 0 0 0 (unused)
+param COLOR_CONVERSION_BYPASS [Bypass color correction] 0 0 1 1 (unused)
+param DEBUG_COLOR_DELTA [Show color correction deltas] 0 0 1 1 (unused)
+param MAKEUP_GAIN [Makeup gain (off, on)] 1 0 1 1 (unused)
+param COLOR_DEBUG_OUT_OF_RANGE [Debug out-of-range colors] 0 0 1 1 (unused)
+param DEBUG_CARD [Show debug card] 0 0 1 1 (unused)
+param DEBUG_BEZEL_HEADER [ —— Debug Bezel —— ] 0 0 0 0 (unused)
+param BEZEL_BYPASS [Bypass bezel] 0 0 1 1 (unused)
+param GLOW_BYPASS [Bypass glow] 0 0 1 1 (unused)
+param KEY_THRESH [Bezel chroma key threshold] 0.5 0 1 0.01 (unused)
+param DEBUG_GLOW [Debug glow] 0 0 1 1 (unused)
+param YC_MODEL [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	5 shared RTs
+	1 RTs transitioned after final pass
+	15 RTs:
+		 0: 1365 x 1*input R16G16B16A16_SFLOAT (shared)
+		 1: 1365 x 1*input R16_SFLOAT (shared)
+		 2: 1365 x 1*input R16G16_SFLOAT (shared)
+		 3: 1365 x 1*input R16G16B16A16_SFLOAT (shared)
+		 4: 1*viewport R16G16B16A16_SFLOAT (shared)
+		 5: 1*input for pass 0
+		 6: 1365 x 1*input for pass 1
+		 7: 1365 x 1*input A2B10G10R10_UNORM_PACK32 for pass 2
+		 8: 1365 x 1*input A2B10G10R10_UNORM_PACK32 for pass 3
+		 9: 1365 x 1*input R16G16_SFLOAT for pass 7
+		10: 1365 x 572 R16G16B16A16_SFLOAT for pass 15
+		11: 1*viewport R16G16B16A16_SFLOAT for pass 18
+		12: 1*viewport R16G16B16A16_SFLOAT mipmapped for pass 20
+		13: 1365 x 572 R16G16B16A16_SFLOAT for pass 16
+		14: 1365 x 572 R16G16B16A16_SFLOAT for pass 16
+	Pass  0:
+		RT: 5
+		No read transitions
+	Pass  1: RT: 6
+	Pass  2: RT: 7
+	Pass  3: RT: 8
+	Pass  4: RT: 0
+	Pass  5: RT: 1
+	Pass  6: RT: 2
+	Pass  7: RT: 9
+	Pass  8: RT: 2
+	Pass  9: RT: 1
+	Pass 10: RT: 0
+	Pass 11: RT: 3
+	Pass 12: RT: 0
+	Pass 13: RT: 3
+	Pass 14: RT: 0
+	Pass 15: RT: 10
+	Pass 16: RT: 13-14
+	Pass 17: RT: 4
+	Pass 18: RT: 11
+	Pass 19: RT: 4
+	Pass 20: RT: 12
+	Pass 21:
+		RT: Output Framebuffer
+		No write transitions

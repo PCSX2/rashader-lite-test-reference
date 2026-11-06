@@ -1,0 +1,34 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+		User Parameter percent
+		User Parameter enable_480i
+		User Parameter top_field_first
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+3 declared parameters
+param percent [Interlacing Scanline Bright %] 0 0 1 0.05
+param enable_480i [Enable 480i Mode] 1 0 1 1
+param top_field_first [Top Field First Enable] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

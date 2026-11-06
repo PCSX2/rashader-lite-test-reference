@@ -1,0 +1,150 @@
+4 passes
+pass 0:
+	name:    PrePass0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    NPass1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 4
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter quality (unused)
+		User Parameter ntsc_sat (VS)
+		User Parameter cust_fringing (VS)
+		User Parameter cust_artifacting (VS)
+		User Parameter ntsc_bright (VS)
+		User Parameter ntsc_scale
+		User Parameter ntsc_fields (VS)
+		User Parameter ntsc_phase
+		User Parameter ntsc_gamma (FS)
+		User Parameter ntsc_rainbow1 (FS)
+		User Parameter ntsc_taps (FS)
+		User Parameter auto_res
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (unused)
+		User Parameter speedup (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		User Parameter ntsc_scale (FS)
+		User Parameter ntsc_phase (FS)
+		User Parameter ntsc_ring (FS)
+		User Parameter ntsc_cscale (FS)
+		User Parameter ntsc_cscale1 (FS)
+		User Parameter ntsc_taps (FS)
+		User Parameter auto_res
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (unused)
+		User Parameter speedup
+		User Parameter nscale (FS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (104 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter ntsc_phase (FS)
+		User Parameter auto_res
+		User Parameter ntsc_sharp (FS)
+		User Parameter ntsc_fonts (FS)
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (FS)
+		User Parameter ntsc_shape (FS)
+		User Parameter ntsc_gamma (FS)
+		User Parameter ntsc_rainbow1 (FS)
+		User Parameter speedup
+		User Parameter RFNOISE
+		User Parameter RFNOISE1 (FS)
+		User Parameter RFNOISE2 (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+		FS 4: Pass 0 Output nearest clamp_to_border
+0 textures
+33 declared parameters
+param ntsc-row0 [------------------------------------------------] 0 0 0 1 (unused)
+param auto_res [          SNES/Amiga Hi-Res Auto Mode] 0 0 1 1
+param filter_res [          Horizontal Filtering Resolution] 1 0.5 8 0.1 (unused)
+param speedup [          Speedup w. higher Internal Res.] 1 1 4 1
+param ntsc-row1 [------------------------------------------------] 0 0 0 1 (unused)
+param quality [INFO --> A&F Values: Svideo = 0.0 | Composite = 1.0 | RF = 2.0] 0 0 0 1
+param cust_artifacting [NTSC Artifacting Value] 1 0 5 0.1
+param cust_fringing [NTSC Fringing Value] 1 0 5 0.1
+param ntsc-row2 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_fields [NTSC Merge Fields: Auto | NO | YES] -1 -1 1 1
+param ntsc_phase [NTSC Phase: Auto | 2 phase | 3 phase | Mixed | PCE] 1 1 5 1
+param ntsc_scale [NTSC Resolution Scaling] 1 0.2 2.5 0.025
+param nscale [NTSC Filter Scaling] 1 0.2 2.5 0.025
+param ntsc_sat [NTSC Color Saturation] 1 0 2 0.01
+param ntsc_bright [NTSC Brightness] 1 0 1.5 0.01
+param ntsc_gamma [NTSC Filtering Gamma Correction] 1 0.25 2.5 0.025
+param ntsc_rainbow1 [NTSC Coloring/Rainbow Effect (2-phase)] 0 0 3 1
+param ntsc-row3 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_taps [NTSC # of Taps (Filter Width)] 32 6 48 1
+param ntsc_charp [NTSC Preserve 'Edge' Colors 2-phase] 0 0 10 0.5
+param ntsc_charp3 [NTSC Preserve 'Edge' Colors 3-phase] 0 0 10 0.5
+param ntsc_cscale [NTSC Chroma Scaling / Bleeding (2-phase)] 1 0.5 4 0.05
+param ntsc_cscale1 [NTSC Chroma Scaling / Bleeding (3-phase)] 1 0.2 2.25 0.05
+param ntsc-row4 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_ring [NTSC Anti-Ringing] 0.5 0 1 0.1
+param ntsc_sharp [NTSC Sharpness (Adaptive)] 0 -10 10 0.5
+param ntsc_fonts [NTSC Sharpness - Preserve Fonts (0.35 is a Good Spot)] 0.25 0.25 1 0.01
+param ntsc_shape [NTSC Sharpness Shape] 0.8 0.5 1 0.025
+param ntsc-row5 [------------------------------------------------] 0 0 0 1 (unused)
+param RFNOISE [NTSC RF Noise Frequency  ] 0.3 0 1 0.01
+param RFNOISE1 [NTSC RF Noise Luma+      ] 0 0 0.7 0.01
+param RFNOISE2 [NTSC RF Noise Chroma+    ] 0 0 0.7 0.01
+param ntsc-row6 [------------------------------------------------] 0 0 0 1 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*input for pass 0
+		1: 4*input x 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 2*input x 1*input R16G16B16A16_SFLOAT for pass 2
+		3: 2*input x 1*input for pass 3
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3

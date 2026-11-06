@@ -1,0 +1,436 @@
+13 passes
+pass 0:
+	name:    LutPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (136 bytes, VS FS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FinalViewportSize
+		FrameCount
+		User Parameter GLOBAL_MASTER (FS)
+	Push (4 bytes, FS):
+		User Parameter COLOR_PROFILE
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: User Texture 0 (SamplerLutNtsc) linear clamp_to_border
+		FS 4: User Texture 1 (SamplerLutTrinitron) linear clamp_to_border
+pass 1:
+	name:    NtscHPass1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 4
+	scale y: input 1
+	UBO @ 0 (176 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 0 Output Size
+		Pass 1 Output Size
+		FinalViewportSize
+		FrameCount
+		FrameTimeDelta
+		OriginalFPS
+		User Parameter GLOBAL_MASTER (unused)
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (FS)
+		User Parameter SCREEN_SCALE (VS)
+		User Parameter SCREEN_FREQUENCY (VS)
+	Push (24 bytes, VS FS):
+		User Parameter NTSC_PROFILE
+		User Parameter NTSC_SAMPLES (VS)
+		User Parameter NTSC_PHASE (VS)
+		User Parameter NTSC_SCALE (VS)
+		User Parameter NTSC_SHIFT (VS)
+		User Parameter NTSC_JITTER (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    NtscHPass2
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (144 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 1 Output Size
+		Pass 2 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER (unused)
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (FS)
+		User Parameter SCREEN_SCALE (VS)
+	Push (16 bytes, VS FS):
+		User Parameter NTSC_PROFILE (FS)
+		User Parameter NTSC_SAMPLES (VS)
+		User Parameter NTSC_PHASE (VS)
+		User Parameter NTSC_SCALE (VS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+		FS 3: Input History 1 linear clamp_to_border
+pass 3:
+	name:    NtscVPass1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 4
+	UBO @ 0 (176 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 2 Output Size
+		Pass 3 Output Size
+		FinalViewportSize
+		FrameCount
+		FrameTimeDelta
+		OriginalFPS
+		User Parameter GLOBAL_MASTER (unused)
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (FS)
+		User Parameter SCREEN_SCALE (VS)
+		User Parameter SCREEN_FREQUENCY (VS)
+	Push (24 bytes, VS FS):
+		User Parameter NTSC_PROFILE
+		User Parameter NTSC_SAMPLES (VS)
+		User Parameter NTSC_PHASE (VS)
+		User Parameter NTSC_SCALE (VS)
+		User Parameter NTSC_SHIFT (VS)
+		User Parameter NTSC_JITTER (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    NtscVPass2
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (144 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 3 Output Size
+		Pass 4 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER (unused)
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (FS)
+		User Parameter SCREEN_SCALE (VS)
+	Push (16 bytes, VS FS):
+		User Parameter NTSC_PROFILE (FS)
+		User Parameter NTSC_SAMPLES (VS)
+		User Parameter NTSC_PHASE (VS)
+		User Parameter NTSC_SCALE (VS)
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+		FS 3: Input History 1 linear clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (160 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 4 Output Size
+		Pass 5 Output Size
+		FinalViewportSize
+		FrameCount
+		FrameTimeDelta
+		OriginalFPS
+		User Parameter GLOBAL_MASTER (FS)
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (VS)
+		User Parameter SCREEN_SCALE (VS)
+		User Parameter SCREEN_FREQUENCY (VS)
+	Push (32 bytes, FS):
+		User Parameter COLOR_TEMPERATUE
+		User Parameter COLOR_CONTRAST
+		User Parameter COLOR_SATURATION
+		User Parameter COLOR_OVERFLOW
+		User Parameter COLOR_BRIGHTNESS
+		User Parameter COLOR_BRIGHTNESS_FLICKER
+		User Parameter SCANLINES_STRENGTH
+		User Parameter SCANLINES_OFFSET
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (144 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 5 Output Size
+		Pass 6 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (VS)
+		User Parameter SCREEN_SCALE (VS)
+	Push (8 bytes, VS FS):
+		User Parameter DECONVERGE_LINEAR
+		User Parameter DECONVERGE_RADIAL
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+pass 7:
+	name:    PhosphorPass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (144 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 6 Output Size
+		Pass 7 Output Size
+		FinalViewportSize
+		FrameCount
+		FrameTimeDelta
+		OriginalFPS
+		User Parameter GLOBAL_MASTER (FS)
+	Push (8 bytes, FS):
+		User Parameter PHOSPHOR_AMOUNT
+		User Parameter PHOSPHOR_DECAY
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+		FS 3: Pass 7 Output History 1 linear clamp_to_border
+pass 8:
+	name:    SharpBlurHPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (136 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 7 Output Size
+		Pass 8 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER (FS)
+		User Parameter SHARP_AMOUNT (FS)
+	Bound Textures:
+		FS 2: Pass 7 Output linear clamp_to_border
+pass 9:
+	name:    SharpBlurVPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (136 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 8 Output Size
+		Pass 9 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER (FS)
+		User Parameter SHARP_AMOUNT (FS)
+	Bound Textures:
+		FS 2: Pass 8 Output linear clamp_to_border
+pass 10:
+	name:    HalationBlurHPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (140 bytes, VS FS):
+		MVP
+		Input Size
+		Pass  9 Output Size
+		Pass 10 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER (FS)
+		User Parameter HALATION_INTENSITY (FS)
+		User Parameter HALATION_DIFFUSION (VS)
+	Bound Textures:
+		FS 2: Pass 7 Output linear clamp_to_border
+pass 11:
+	name:    HalationBlurVPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (140 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 10 Output Size
+		Pass 11 Output Size
+		FinalViewportSize
+		User Parameter GLOBAL_MASTER (FS)
+		User Parameter HALATION_INTENSITY (FS)
+		User Parameter HALATION_DIFFUSION (VS)
+	Bound Textures:
+		FS 2: Pass 10 Output linear clamp_to_border
+pass 12:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (184 bytes, VS FS):
+		MVP
+		Input Size
+		Pass 11 Output Size
+		Pass 12 Output Size
+		FinalViewportSize
+		FrameCount
+		FrameTimeDelta
+		OriginalFPS
+		User Parameter GLOBAL_MASTER
+		User Parameter SCREEN_RESOLUTION_SCALE (VS)
+		User Parameter SCREEN_ORIENTATION (VS)
+		User Parameter SCREEN_SCALE (VS)
+		User Parameter SCREEN_FREQUENCY (VS)
+		User Parameter SCREEN_INTERLACED
+		User Parameter SHARP_AMOUNT (FS)
+		User Parameter HALATION_INTENSITY (FS)
+		User Parameter HALATION_DIFFUSION (unused)
+		User Parameter HALATION_WEIGHT (FS)
+		User Parameter HALATION_INFLUENCE (FS)
+	Push (120 bytes, VS FS):
+		User Parameter COLOR_BRIGHTNESS (FS)
+		User Parameter COLOR_BRIGHTNESS_FLICKER (unused)
+		User Parameter COLOR_COMPENSATION (FS)
+		User Parameter COLOR_SATURATION (FS)
+		User Parameter COLOR_OVERFLOW (FS)
+		User Parameter COLOR_CONTRAST (FS)
+		User Parameter COLOR_PROFILE (unused)
+		User Parameter COLOR_TEMPERATUE (FS)
+		User Parameter COLOR_BLACK_LIGHT (VS)
+		User Parameter SCANLINES_STRENGTH
+		User Parameter SCANLINES_OFFSET (unused)
+		User Parameter BEAM_WIDTH_MIN (VS)
+		User Parameter BEAM_WIDTH_MAX (VS)
+		User Parameter BEAM_SHAPE (VS)
+		User Parameter BEAM_FILTER (VS)
+		User Parameter ANTI_RINGING (VS)
+		User Parameter SCANLINES_COLOR_BURN (FS)
+		User Parameter MASK_INTENSITY
+		User Parameter MASK_BLEND
+		User Parameter MASK_SCALE (VS)
+		User Parameter MASK_TYPE
+		User Parameter MASK_SUBPIXEL (VS)
+		User Parameter MASK_SUBPIXEL_ORDER (VS)
+		User Parameter MASK_SUBPIXEL_SHAPE (VS)
+		User Parameter MASK_COLOR_BLEED
+		User Parameter CRT_CURVATURE_AMOUNT (FS)
+		User Parameter CRT_VIGNETTE_AMOUNT (FS)
+		User Parameter CRT_NOISE_AMOUNT (FS)
+		User Parameter CRT_CORNER_RAIDUS (FS)
+		User Parameter CRT_CORNER_SMOOTHNESS (FS)
+	Bound Textures:
+		FS 2: Pass  7 Output linear clamp_to_border
+		FS 3: Pass 11 Output linear clamp_to_border
+		FS 4: Pass  9 Output linear clamp_to_border
+2 textures
+tex 0:
+	name:   SamplerLutNtsc
+	path:   crt/shaders/crt-yah/lut/ntsc-lut.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   SamplerLutTrinitron
+	path:   crt/shaders/crt-yah/lut/trinitron-lut.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+56 declared parameters
+param GLOBAL_MASTER [· ¹Global > Master  (0-None .. 1-Full / 2-More)] 1 0 2 0.05 = 1
+param SCREEN_ORIENTATION [·  Screen > Orientation  (0-Auto, 1-Horizontal, 2-Vertical)] 0 0 2 1 = 0
+param SCREEN_RESOLUTION_SCALE [  ⁵Screen > Resolution  (1-Native, 2~240p/↑, 4~480p/↑)] 2 1 5 1
+param SCREEN_FREQUENCY [  ⁴Screen > Frequency  (30Hz .. 60Hz)] 60 30 60 10
+param SCREEN_INTERLACED [   Screen > Interlaced²⁴  (0-None .. 1-Full)] 0 0 1 0.05
+param COLOR_PROFILE [·  Color > Profile¹  (-NTSC .. +Trinitron)] 0 -1 1 0.1 = 0
+param COLOR_TEMPERATUE [   Color > Temperature¹  (-Colder .. +Warmer)] 0 -1 1 0.1 = 0
+param COLOR_SATURATION [   Color > Saturation¹  (0-Low .. 2-High)] 1.1 0 2 0.05 = 1.1
+param COLOR_CONTRAST [   Color > Contrast¹  (-Lower .. +Higher)] 0.1 -1 2 0.05 = 0.2
+param COLOR_BRIGHTNESS [   Color > Brightness¹  (-Darken .. +Lighten)] 0.15 -1 4 0.05 = 0.3
+param COLOR_OVERFLOW [·  Brightness > Glow¹  (0-None .. 1-Full / 2-More)] 1 0 2 0.25 = 1.5
+param CRT_NOISE_AMOUNT [   Brightness > Noise¹³  (0-None .. 1-Full)] 0.25 0 1 0.05 = 0.25
+param COLOR_BRIGHTNESS_FLICKER [   Brightness > Flicker⁴  (0-None .. 1-Full)] 0.25 0 1 0.05 = 0.25
+param COLOR_BLACK_LIGHT [  ³Brightness > Black Lighten  (0-None .. 1-Full / 2-More)] 0.5 0 2 0.1 = 0.5
+param COLOR_COMPENSATION [  ²Brightness > Compensation  (0-Off, 1-On)] 1 0 1 1 = 1
+param SCANLINES_STRENGTH [·  Scanlines > Strength¹²³  (0-None .. 1-Full)] 0.5 0 1 0.05 = 0.75
+param SCANLINES_COLOR_BURN [   Scanlines > Burn¹  (0-None .. 1-Full)] 1 0 1 0.25 = 1
+param SCANLINES_OFFSET [   Scanlines > Offset⁴  (-Static / 0-None / +Jitter)] 0.25 -1 1 0.05 = 0.25
+param SCREEN_SCALE [   Scanlines > Scale⁵  (-Down / 0-Auto / +Up)] 0 -4 2 0.05 = 0
+param BEAM_WIDTH_MIN [·  Beam > Min. Width  (less-Shrink .. 1-Full)] 0.25 -1 1 0.05 = 0.25
+param BEAM_WIDTH_MAX [   Beam > Max. Width  (1-Full .. more-Grow)] 1.25 1 2 0.05 = 1.25
+param BEAM_SHAPE [   Beam > Shape²  (0-Sharp .. 1-Smooth)] 0.75 0 1 0.25 = 0.75
+param BEAM_FILTER [   Beam > Filter  (-Blocky .. +Blurry)] -0.25 -1 1 0.05 = -0.25
+param ANTI_RINGING [   Beam > Anti-Ringing  (0-None .. 1-Full)] 1 0 1 0.1 = 1
+param MASK_INTENSITY [·  Mask > Intensity¹²³  (0-None .. 1-Full)] 0.5 0 1 0.05 = 0.75
+param MASK_BLEND [   Mask > Blend²  (0-Multiplicative .. 1-Additive)] 0.25 0 1 0.05 = 0.25
+param MASK_TYPE [   Mask > Type²  (1-Aperture, 2-Slot, 3-Shadow)] 1 1 3 1 = 1
+param MASK_SCALE [   Mask > Scale⁵  (-1 Down / 0-Auto / +½ Up)] 0 -2 4 0.5 = 0
+param MASK_SUBPIXEL [·  Sub-Pixel > Pattern²  (1-Mono, 2-MG/x, 4-RGB/x)] 4 1 5 1 = 5
+param MASK_SUBPIXEL_ORDER [   Sub-Pixel > Colors  (1-RGB/←, 3-RBG/←, 5-BRG/←)] 1 1 6 1
+param MASK_COLOR_BLEED [   Sub-Pixel > Bleed¹²  (0-None .. 1-Full)] 0.5 0 1 0.25 = 0.5
+param MASK_SUBPIXEL_SHAPE [   Sub-Pixel > Shape²  (0-Sharp .. 1-Smooth)  [4K]] 1 0 1 0.25 = 1
+param DECONVERGE_LINEAR [·  Deconverge > Linear Amount¹  (0-None .. -/+ 1-Full)] 0.25 -2 2 0.05 = 0.25
+param DECONVERGE_RADIAL [   Deconverge > Radial Amount¹  (0-None .. -/+ 1-Full)] 0 -2 2 0.05 = 0
+param PHOSPHOR_AMOUNT [·  Phosphor > Amount¹  (0-None .. 1-Full)] 0.25 0 1 0.05 = 0.25
+param PHOSPHOR_DECAY [   Phosphor > Decay  (0-Slow .. 1-Fast)] 0.5 0 1 0.05 = 0.5
+param HALATION_INTENSITY [·  Halation > Intensity¹  (0-None .. 1-Full / 2-More)] 0.25 0 2 0.05 = 0.25
+param HALATION_DIFFUSION [   Halation > Diffusion  (0-Low .. 1-Medium .. 2-High)] 0.5 0 2 0.05 = 0.5
+param HALATION_WEIGHT [   Halation > Weight  (0-None .. 1-Luma)] 0.75 0 1 0.05 = 0.75
+param HALATION_INFLUENCE [   Halation > Influence  (-Mask / 0-Both / +Scanlines)] 0.5 -1 1 0.05 = 0.5
+param NTSC_PROFILE [·  NTSC > Profile  (0-Off, 1-Separate Y/C, 2-Composite, 3-RF)] 0 0 3 0.1 = 0
+param NTSC_PHASE [   NTSC > Chroma Phase  (0-Auto, 1-Two, 2-Three)] 1 0 2 1 = 1
+param NTSC_SAMPLES [   NTSC > Chroma Samples  (¼-Min .. 1-Max)] 1 0.25 1 0.25 = 1
+param NTSC_SHIFT [   NTSC > Chroma Shift  (-left .. +right)] 0 -1 1 0.1 = 0
+param NTSC_JITTER [   NTSC > Offset⁴  (-Merge / 0-Static / +Jitter)] 1 -1 1 0.1 = 1
+param NTSC_SCALE [   NTSC > Scale⁵  (-Down / 0-Auto / +Up)] 0 -0.5 0.5 0.05 = 0
+param CRT_CURVATURE_AMOUNT [·  CRT > Curvature¹  (0-None .. 1-Full)] 0 0 1 0.05 = 0
+param CRT_VIGNETTE_AMOUNT [   CRT > Vignette¹  (0-None .. 1-Full)] 0 0 1 0.05 = 0
+param CRT_CORNER_RAIDUS [   CRT > Corner Roundness¹  (0-None .. 25%)] 0 0 0.25 0.01 = 0
+param CRT_CORNER_SMOOTHNESS [   CRT > Edge Smoothness  (0-None .. 1-Full)] 0 0 1 0.05 = 0
+param SHARP_AMOUNT [·  Sharpen > Amount¹  (0-None .. 1-Full)] 0 0 2 0.25 = 0
+param INFO1 [ ¹ Reduces marked effects] 0 0 0 0 (unused)
+param INFO2 [ ² Compensates brightness changes of marked effects] 0 0 0 0 (unused)
+param INFO3 [ ³ Increases black level of marked effects] 0 0 0 0 (unused)
+param INFO4 [ ⁴ Affects frequency of marked effects] 0 0 0 0 (unused)
+param INFO5 [ ⁵ Affects scaling of marked effects] 0 0 0 0 (unused)
+
+Execution plan:
+	1 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	7 RTs:
+		0: 1*input (shared)
+		1: 1*input (shared)
+		2: 4*input x 1*input R16G16B16A16_SFLOAT for pass 1
+		3: 1*input x 4*input R16G16B16A16_SFLOAT for pass 3
+		4: 1*input for pass 11
+		5: 1*input R16G16B16A16_SFLOAT for pass 7
+		6: 1*input R16G16B16A16_SFLOAT for pass 7
+	Pass  0:
+		RT: 0
+		No read transitions
+	Pass  1: RT: 2
+	Pass  2: RT: 0
+	Pass  3: RT: 3
+	Pass  4: RT: 0
+	Pass  5: RT: 1
+	Pass  6: RT: 0
+	Pass  7: RT: 5-6
+	Pass  8: RT: 1
+	Pass  9: RT: 0
+	Pass 10: RT: 1
+	Pass 11: RT: 4
+	Pass 12: RT: 1

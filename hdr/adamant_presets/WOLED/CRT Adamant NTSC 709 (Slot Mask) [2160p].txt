@@ -1,0 +1,643 @@
+13 passes
+pass 0:
+	name:    StockPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (72 bytes, VS):
+		MVP
+		User Parameter ia_FLIP_HORZ
+		User Parameter ia_FLIP_VERT
+	Push (108 bytes, VS FS):
+		Input Size
+		FrameCount
+		User Parameter ia_target_gamma (FS)
+		User Parameter ia_monitor_gamma (FS)
+		User Parameter ia_overscan_percent_x (VS)
+		User Parameter ia_overscan_percent_y (VS)
+		User Parameter ia_saturation (FS)
+		User Parameter ia_contrast (FS)
+		User Parameter ia_luminance (FS)
+		User Parameter ia_black_level (FS)
+		User Parameter ia_bright_boost (FS)
+		User Parameter ia_invert (FS)
+		User Parameter ia_R (FS)
+		User Parameter ia_G (FS)
+		User Parameter ia_B (FS)
+		User Parameter ia_ZOOM (VS)
+		User Parameter ia_XPOS (VS)
+		User Parameter ia_YPOS (VS)
+		User Parameter ia_TOPMASK (FS)
+		User Parameter ia_BOTMASK (FS)
+		User Parameter ia_LMASK (FS)
+		User Parameter ia_RMASK (FS)
+		User Parameter ia_GRAIN_STR (FS)
+		User Parameter ia_SHARPEN (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    AfterglowPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter PR
+		User Parameter PG
+		User Parameter PB
+		User Parameter esrc
+		User Parameter bth
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+		FS 3: Input nearest clamp_to_border
+		FS 4: Pass 1 Output History 1 linear clamp_to_border
+pass 2:
+	name:    PrePass0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (128 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter TNTC
+		User Parameter LS
+		User Parameter CP
+		User Parameter CS
+		User Parameter WP
+		User Parameter wp_saturation
+		User Parameter AS
+		User Parameter agsat
+		User Parameter BP
+		User Parameter GPGXmscf
+		User Parameter sega_fix
+		User Parameter sms_blue
+		User Parameter MD_Pal
+		User Parameter IREc
+		User Parameter pre_bb
+		User Parameter contr
+		User Parameter pre_gc
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+		FS 4: User Texture 0 (SamplerLUT1) nearest clamp_to_border
+		FS 5: User Texture 1 (SamplerLUT2) nearest clamp_to_border
+		FS 6: User Texture 2 (SamplerLUT3) nearest clamp_to_border
+		FS 7: User Texture 3 (SamplerLUT4) nearest clamp_to_border
+pass 3:
+	name:    InterlacePass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (80 bytes, VS):
+		Pass 2 Output Size
+		MVP
+	Push (60 bytes, FS):
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter inter
+		User Parameter interm
+		User Parameter iscan
+		User Parameter intres
+		User Parameter iscans
+		User Parameter hiscan
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	name:    NPass1
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 4
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (116 bytes, VS FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter quality (unused)
+		User Parameter ntsc_sat (VS)
+		User Parameter cust_fringing (VS)
+		User Parameter cust_artifacting (VS)
+		User Parameter ntsc_bright (VS)
+		User Parameter ntsc_scale
+		User Parameter ntsc_fields (VS)
+		User Parameter ntsc_phase
+		User Parameter ntsc_gamma (FS)
+		User Parameter ntsc_rainbow1 (FS)
+		User Parameter ntsc_taps (FS)
+		User Parameter ntsc_pseudo
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (unused)
+		User Parameter speedup (VS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (96 bytes, VS FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 4 Output Size
+		User Parameter ntsc_scale (FS)
+		User Parameter ntsc_phase (FS)
+		User Parameter ntsc_ring (FS)
+		User Parameter ntsc_cscale (FS)
+		User Parameter ntsc_cscale1 (FS)
+		User Parameter ntsc_taps (FS)
+		User Parameter ntsc_pseudo
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (unused)
+		User Parameter speedup
+		User Parameter nscale (FS)
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+		FS 3: Pass 2 Output linear clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (108 bytes, VS FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter ntsc_phase (FS)
+		User Parameter ntsc_pseudo
+		User Parameter ntsc_sharp (FS)
+		User Parameter ntsc_fonts (FS)
+		User Parameter ntsc_charp (FS)
+		User Parameter ntsc_charp3 (FS)
+		User Parameter ntsc_shape (FS)
+		User Parameter ntsc_gamma (FS)
+		User Parameter ntsc_rainbow1 (FS)
+		User Parameter speedup
+		User Parameter RFNOISE
+		User Parameter RFNOISE1 (FS)
+		User Parameter RFNOISE2 (FS)
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+		FS 3: Pass 4 Output linear clamp_to_border
+		FS 4: Pass 2 Output linear clamp_to_border
+pass 7:
+	name:    NtscPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (80 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter CSHARPEN
+		User Parameter CCONTR
+		User Parameter CDETAILS
+		User Parameter NDEBLUR
+		User Parameter DEDGE
+		User Parameter DESHARP
+		User Parameter DSMART
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+		FS 3: Pass 2 Output linear clamp_to_border
+pass 8:
+	name:    LinearizePass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (80 bytes, VS FS):
+		Pass 7 Output Size
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter GAMMA_INPUT (unused)
+		User Parameter downsample_levelx
+		User Parameter downsample_levely
+		User Parameter gamma_out (unused)
+	Bound Textures:
+		FS 2: Pass 7 Output linear clamp_to_border
+		FS 3: Pass 3 Output nearest clamp_to_border
+pass 9:
+	name:    Pass1
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (92 bytes, VS FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter SIGMA_HOR (FS)
+		User Parameter HSHARPNESS (FS)
+		User Parameter S_SHARP (FS)
+		User Parameter HARNG (FS)
+		User Parameter HSHARP (FS)
+		User Parameter spike (FS)
+		User Parameter filter_res (FS)
+		User Parameter MAXS (FS)
+		User Parameter ntsc_pseudo
+	Bound Textures:
+		FS 2: Pass 8 Output linear clamp_to_border
+pass 10:
+	name:    SourceSDR
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (120 bytes, VS):
+		MVP
+		Pass  9 Output Size
+		Input Size
+		Pass 10 Output Size
+		FrameCount
+	Push (68 bytes, FS):
+		User Parameter hcrt_hdr (unused)
+		User Parameter hcrt_colour_space (unused)
+		User Parameter hcrt_max_nits (unused)
+		User Parameter hcrt_paper_white_nits (unused)
+		User Parameter hcrt_lcd_resolution (unused)
+		User Parameter hcrt_lcd_subpixel (unused)
+		User Parameter hcrt_colour_system
+		User Parameter hcrt_phosphor_set
+		User Parameter hcrt_content_gamut (unused)
+		User Parameter hcrt_white_temperature_D65
+		User Parameter hcrt_white_temperature_D93
+		User Parameter hcrt_brightness
+		User Parameter hcrt_contrast
+		User Parameter hcrt_saturation
+		User Parameter hcrt_gamma_in
+		User Parameter hcrt_gamma_cutoff (unused)
+	Bound Textures:
+		FS 2: Pass 9 Output nearest clamp_to_border
+pass 11:
+	name:    SourceHDR
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (128 bytes, VS):
+		MVP
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		FrameCount
+	Push (20 bytes, FS):
+		User Parameter hcrt_hdr
+		User Parameter hcrt_max_nits
+		User Parameter hcrt_paper_white_nits
+		User Parameter hcrt_content_gamut (unused)
+	Bound Textures:
+		FS 2: Pass 10 Output nearest clamp_to_border
+pass 12:
+	wrap:    clamp_to_border
+	format:  A2B10G10R10_UNORM_PACK32
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (168 bytes, VS FS):
+		MVP
+		Pass 11 Output Size
+		Input Size
+		Pass 12 Output Size
+		FrameCount
+		User Parameter ntsc_pseudo (FS)
+		User Parameter hcrt_r709_gamma_out (FS)
+		User Parameter hcrt_srgb_gamma_out (FS)
+		User Parameter hcrt_p3_gamma_out (FS)
+		User Parameter hcrt_r709_gamma_cutoff (FS)
+		User Parameter hcrt_srgb_gamma_cutoff (FS)
+		User Parameter hcrt_scanline_multi (FS)
+		User Parameter hcrt_h_size (FS)
+		User Parameter hcrt_v_size (FS)
+		User Parameter hcrt_h_cent (FS)
+		User Parameter hcrt_v_cent (FS)
+	Push (128 bytes, FS):
+		User Parameter hcrt_hdr
+		User Parameter hcrt_colour_space
+		User Parameter hcrt_max_nits (unused)
+		User Parameter hcrt_paper_white_nits
+		User Parameter hcrt_content_gamut
+		User Parameter hcrt_lcd_resolution
+		User Parameter hcrt_lcd_subpixel
+		User Parameter hcrt_red_vertical_convergence
+		User Parameter hcrt_green_vertical_convergence
+		User Parameter hcrt_blue_vertical_convergence
+		User Parameter hcrt_red_horizontal_convergence
+		User Parameter hcrt_green_horizontal_convergence
+		User Parameter hcrt_blue_horizontal_convergence
+		User Parameter hcrt_bloom_strength
+		User Parameter hcrt_crt_screen_type
+		User Parameter hcrt_crt_resolution
+		User Parameter hcrt_red_scanline_min
+		User Parameter hcrt_red_scanline_max
+		User Parameter hcrt_red_scanline_attack
+		User Parameter hcrt_green_scanline_min
+		User Parameter hcrt_green_scanline_max
+		User Parameter hcrt_green_scanline_attack
+		User Parameter hcrt_blue_scanline_min
+		User Parameter hcrt_blue_scanline_max
+		User Parameter hcrt_blue_scanline_attack
+		User Parameter hcrt_red_beam_sharpness
+		User Parameter hcrt_red_beam_attack
+		User Parameter hcrt_green_beam_sharpness
+		User Parameter hcrt_green_beam_attack
+		User Parameter hcrt_blue_beam_sharpness
+		User Parameter hcrt_blue_beam_attack
+	Bound Textures:
+		FS 3: Pass 11 Output nearest clamp_to_border
+4 textures
+tex 0:
+	name:   SamplerLUT1
+	path:   ntsc/shaders/decoupled-guest/advanced/lut/trinitron-lut.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   SamplerLUT2
+	path:   ntsc/shaders/decoupled-guest/advanced/lut/inv-trinitron-lut.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2:
+	name:   SamplerLUT3
+	path:   ntsc/shaders/decoupled-guest/advanced/lut/nec-lut.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 3:
+	name:   SamplerLUT4
+	path:   ntsc/shaders/decoupled-guest/advanced/lut/ntsc-lut.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+195 parameters (191 declared)
+param ia_target_gamma [Target Gamma] 2.2 0.1 5 0.1
+param ia_monitor_gamma [Monitor Gamma] 2.2 0.1 5 0.1
+param ia_overscan_percent_x [Horizontal Overscan %] 0 -25 25 1
+param ia_overscan_percent_y [Vertical Overscan %] 0 -25 25 1
+param ia_saturation [Saturation] 1 0 5 0.1
+param ia_contrast [Contrast] 1 0 10 0.05
+param ia_luminance [Luminance] 1 0 2 0.1
+param ia_black_level [Black Level] 0 -0.3 0.3 0.01
+param ia_bright_boost [Brightness Boost] 0 -1 1 0.05
+param ia_invert [Invert Colors] 0 0 1 1
+param ia_R [Red Channel] 1 0 2 0.05
+param ia_G [Green Channel] 1 0 2 0.05
+param ia_B [Blue Channel] 1 0 2 0.05
+param ia_ZOOM [Zoom Factor] 1 0 4 0.01
+param ia_XPOS [X Modifier] 0 -2 2 0.005
+param ia_YPOS [Y Modifier] 0 -2 2 0.005
+param ia_TOPMASK [Overscan Mask Top] 0 0 1 0.0025
+param ia_BOTMASK [Overscan Mask Bottom] 0 0 1 0.0025
+param ia_LMASK [Overscan Mask Left] 0 0 1 0.0025
+param ia_RMASK [Overscan Mask Right] 0 0 1 0.0025
+param ia_GRAIN_STR [Film Grain] 0 0 72 6
+param ia_SHARPEN [Sharpen] 0 0 1 0.05
+param ia_FLIP_HORZ [Flip Horiz Axis] 0 0 1 1
+param ia_FLIP_VERT [Flip Vert Axis] 0 0 1 1
+param bogus_afterglow [[ AFTERGLOW SETTINGS ]:] 0 0 1 1 (unused)
+param esrc [          Afterglow Effect Source: OriginalHistory | Source] 1 1 2 1
+param bth [          Afterglow Effect Threshold] 4 1 125 1
+param PR [          Persistence Red] 0.32 0 0.5 0.01 = 0
+param PG [          Persistence Green] 0.32 0 0.5 0.01 = 0
+param PB [          Persistence Blue] 0.32 0 0.5 0.01 = 0
+param AS [          Afterglow Strength] 0.2 0 0.6 0.01 = 0
+param agsat [          Afterglow saturation] 0.5 0 1 0.01
+param bogus_color [[ COLOR TWEAKS ]:] 0 0 1 1 (unused)
+param CS [          Display Gamut: sRGB, Modern, DCI, Adobe, Rec.2020, P3] 0 0 5 1
+param CP [          CRT Profile: EBU | P22 | SMPTE-C | Philips | Trin.] 0 -1 5 1 = -1
+param TNTC [          LUT Colors: NTSC-J | Trinit. | Nec Mult. | NTSC 1953] 0 0 4 1
+param LS [          LUT Size] 32 16 64 16
+param WP [          Color Temperature %] 0 -100 100 5
+param wp_saturation [          Saturation Adjustment] 1 0 2 0.05
+param pre_bb [          Brightness Adjustment] 1 0 2 0.01
+param contr [          Contrast Adjustment] 0 -2 2 0.05
+param pre_gc [          Gamma Correct Adjustment] 1 0.5 1.75 0.025
+param GPGXmscf [          Sega MS GPGX color fix (off/on/sat239/210/165)] 0 0 4 1
+param sms_blue [          Sega MS Nonlinear Blue Fix] 0 0 1 1
+param sega_fix [          Sega Brightness Fix (GPGX MD&G&CD)] 0 0 3 1
+param MD_Pal [          Sega MD RGB Palette] 0 0 1 1
+param IREc [          0 IRE Device on 7.5 IRE Display (2=5 IRE Display) ] 0 0 2 1
+param BP [          Raise Black Level] 0 -100 25 0.1
+param bogus_interlacing [[ INTERLACING OPTIONS ]: ] 0 0 0 1 (unused)
+param inter [          Interlace Trigger Resolution :] 375 0 800 25
+param interm [          Interlace Mode: OFF, Normal 1-3,6; Interpolation 4-5] 2 0 6 1 = 0
+param iscan [          Interlacing Scanline Effect ('Laced brightness)] 0.2 0 1 0.05 = 0
+param info02 [INFO --> Internal Resolution Y: 1.0 - Smart Scanline Mode] 0 0 1 1 (unused)
+param intres [          Internal Resolution Y: 0.5...y-dowsample divider] 0 0 10 0.5
+param downsample_levelx [          Downsampling-X (High-res content, pre-scalers)] 0 0 3 0.05
+param downsample_levely [          Downsampling-Y (High-res content, pre-scalers)] 0 0 3 0.05
+param iscans [          Interlacing (Scanline) Saturation] 0.25 0 1 0.05 = 0
+param hiscan [          High Resolution Scanlines (prepend a scaler...)] 0 0 1 1
+param ntsc-row0 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_pseudo [          Downsample Pseudo Hi-Res] 1 1 3 1 = 2
+param filter_res [          Horizontal Filtering Resolution] 1 0.5 16 0.1
+param speedup [          Speedup w. higher Internal Res.] 1 1 4 1
+param ntsc-row1 [------------------------------------------------] 0 0 0 1 (unused)
+param quality [INFO --> A&F Values: Svideo = 0.0 | Composite = 1.0 | RF = 2.0] 0 0 0 1
+param cust_artifacting [NTSC Artifacting Value] 1 0 5 0.1 = 0
+param cust_fringing [NTSC Fringing Value] 1 0 5 0.1 = 0
+param ntsc-row2 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_fields [NTSC Merge Fields: Auto | NO | YES] -1 -1 1 1
+param ntsc_phase [NTSC Phase: Auto | 2 phase | 3 phase | Mixed | PCE] 1 1 5 1
+param ntsc_scale [NTSC Resolution Scaling] 1 0.2 2.5 0.025
+param nscale [NTSC Filter Scaling] 1 0.2 2.5 0.025
+param ntsc_sat [NTSC Color Saturation] 1 0 2 0.01
+param ntsc_bright [NTSC Brightness] 1 0 1.5 0.01
+param ntsc_gamma [NTSC Filtering Gamma Correction] 1 0.25 2.5 0.025
+param ntsc_rainbow1 [NTSC Coloring/Rainbow Effect (2-phase)] 0 0 3 1
+param ntsc-row3 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_taps [NTSC # of Taps (Filter Width)] 32 6 48 1
+param ntsc_charp [NTSC Preserve 'Edge' Colors 2-phase] 0 0 10 0.5
+param ntsc_charp3 [NTSC Preserve 'Edge' Colors 3-phase] 0 0 10 0.5
+param ntsc_cscale [NTSC Chroma Scaling / Bleeding (2-phase)] 1 0.5 4 0.05 = 3.2
+param ntsc_cscale1 [NTSC Chroma Scaling / Bleeding (3-phase)] 1 0.2 2.25 0.05
+param ntsc-row4 [------------------------------------------------] 0 0 0 1 (unused)
+param ntsc_ring [NTSC Anti-Ringing] 0.5 0 1 0.1 = 0
+param ntsc_sharp [NTSC Sharpness (Adaptive)] 0 -10 10 0.5
+param ntsc_fonts [NTSC Sharpness - Preserve Fonts (0.35 is a Good Spot)] 0.25 0.25 1 0.01
+param ntsc_shape [NTSC Sharpness Shape] 0.8 0.5 1 0.025
+param ntsc-row5 [------------------------------------------------] 0 0 0 1 (unused)
+param RFNOISE [NTSC RF Noise Frequency  ] 0.3 0 1 0.01 = 0
+param RFNOISE1 [NTSC RF Noise Luma+      ] 0 0 0.7 0.01
+param RFNOISE2 [NTSC RF Noise Chroma+    ] 0 0 0.7 0.01
+param ntsc-row6 [------------------------------------------------] 0 0 0 1 (unused)
+param CSHARPEN [FSharpen - Sharpen strength] 0 0 5 0.1
+param CCONTR [FSharpen - Sharpen(+Deb) Contrast] 0.05 0 0.25 0.01 = 0
+param CDETAILS [FSharpen - Details sharpened] 1 0 1 0.05 = 0
+param NDEBLUR [FSharpen - Deblur Strength] 1 1 8 0.25
+param DSMART [FSharpen - Smart 'Dithering' Deblur] 0 0 1 1
+param DEDGE [FSharpen - Deblur Edge Falloff] 0.9 0.7 1 0.01
+param DESHARP [FSharpen - Deblur Extra Sharpen] 0 0 4 0.2
+param bogus_filtering [[ FILTERING OPTIONS ]: ] 0 0 1 1 (unused)
+param HSHARPNESS [          Horizontal Filter Range] 1.6 1 8 0.05
+param SIGMA_HOR [          Horizontal Blur Sigma] 0.8 0.1 7 0.025
+param S_SHARP [          Substractive Sharpness] 1.1 0 3 0.05 = 0
+param HSHARP [          Sharpness Definition] 1.2 0 2 0.1 = 0
+param MAXS [          Maximum Sharpness] 0.18 0 0.3 0.01 = 0
+param HARNG [          Substractive Sharpness Ringing] 0.3 0 4 0.05 = 0
+param spike [          Scanline Spike Removal] 1 0 2 0.1
+param hcrt_title [CRT ADAMANT] 0 0 0.0001 0.0001 (unused)
+param hcrt_space1 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_user_settings [YOUR DISPLAY'S SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_hdr [    SDR | HDR] 1 0 1 1
+param hcrt_lcd_resolution [    Display Resolution: 1080p | 4K | 8K] 1 0 2 1
+param hcrt_lcd_subpixel [    Native Subpixel Layout: RGB | RWBG | BGR | BWRG] 0 0 3 1 = 1
+param hcrt_space2 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_hdr_settings [HDR SETTINGS] 0 0 0.0001 0.0001 (unused)
+param hcrt_max_nits [    HDR: Peak Luminance] 1000 0 10000 10 = 614
+param hcrt_paper_white_nits [    HDR: Paper White Luminance] 200 0 10000 10 = 614
+param hcrt_content_gamut [    HDR: Content Color Gamut] 17 0 27 1 = 17
+param gamutsupport1 [       0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964] 0 0 0.0001 0.0001 (unused)
+param gamutsupport2 [       5:PAL | 6:Rec601 | 7:P22-J | 8:1970sRP] 0 0 0.0001 0.0001 (unused)
+param gamutsupport3 [       9:1980sRP | 10:AppleRGB | 11:PhilipsPC | 12:P22-80] 0 0 0.0001 0.0001 (unused)
+param gamutsupport4 [       13:P22-90 | 14:RPTV | 15:GBA | 16:PSP | 17:Rec709] 0 0 0.0001 0.0001 (unused)
+param gamutsupport5 [       18:AdobeRGB | 19:DSLite | 20:OGiPhone(PH) | 21:PSP3K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport6 [       22:DisplayP3 | 23:AMOLED(PH) | 24:PSV(PH) | 25:PSV2K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport7 [       26:Ex709 | 27:Rec2020] 0 0 0.0001 0.0001 (unused)
+param gamutsupport8 [    ] 0 0 0.0001 0.0001 (unused)
+param gamutsupport9 [       This setting should be used in place of the] 0 0 0.0001 0.0001 (unused)
+param gamutsupport10 [       Colour System and Phosphors options when in HDR.] 0 0 0.0001 0.0001 (unused)
+param gamutsupport11 [       Leave Colour System at r709 and Phosphors at NONE] 0 0 0.0001 0.0001 (unused)
+param hcrt_space3 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_developer_settings [CRT SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_crt_screen_type [    Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK] 0 0 2 1 = 2
+param hcrt_crt_resolution [    Resolution: 300TVL | 600TVL | 800TVL | 1000TVL] 1 0 3 1
+param hcrt_scanline_multi [    Scanline Multiplier/Divisor] 1 -16 3 1
+param scanline_multi1 [       1: 1x | 2: 2x | 3: Auto 2x | 4: 1/2 | 5: 1/3 | 6: 1/4] 0 0 0.0001 0.0001 (unused)
+param scanline_multi2 [       7: 1/5 | 8: 1/6 | 9: 1/7 | 10: 1/8 | 11: 1/9 | 12: 1/10] 0 0 0.0001 0.0001 (unused)
+param scanline_multi3 [       13: 1/11 | 14: 1/12 | 15: 1/13 | 16: 1/14 | 17: 1/15] 0 0 0.0001 0.0001 (unused)
+param scanline_multi4 [       18: 1/16] 0 0 0.0001 0.0001 (unused)
+param hcrt_white_temperature_D65 [    D65 White Temperature (Kelvin)] 6504 0 18500 100
+param hcrt_white_temperature_D93 [    D93 White Temperature (Kelvin)] 9305 0 18500 100 = 6504
+param hcrt_brightness [    Brightness] 0 -1 1 0.01
+param hcrt_contrast [    Contrast] 0 -1 1 0.01
+param hcrt_saturation [    Saturation] 0 -1 1 0.01
+param hcrt_gamma_in [    Gamma] 2.22 1 5 0.01 = 2.4
+param hcrt_gamma_cutoff [    Inverse Gamma Cutoff (x1000)] 1 0 100 1 = 81
+param hcrt_space4 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_developer_settings0 [    VERTICAL SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_v_size [        Vertical Size] 1 0.8 1.2 0.01
+param hcrt_v_cent [        Vertical Center] 0 -200 200 1
+param hcrt_red_vertical_convergence [        Red Vertical Deconvergence] 0 -10 10 0.01
+param hcrt_green_vertical_convergence [        Green Vertical Deconvergence] 0 -10 10 0.01
+param hcrt_blue_vertical_convergence [        Blue Vertical Deconvergence] 0 -10 10 0.01
+param hcrt_red_scanline_min [        Red Scanline Min] 0.5 0 2 0.01 = 0.98
+param hcrt_red_scanline_max [        Red Scanline Max] 1 0 2 0.01 = 1.33
+param hcrt_red_scanline_attack [        Red Scanline Attack] 0.2 0 1 0.01
+param hcrt_green_scanline_min [        Green Scanline Min] 0.5 0 2 0.01 = 0.98
+param hcrt_green_scanline_max [        Green Scanline Max] 1 0 2 0.01 = 1.33
+param hcrt_green_scanline_attack [        Green Scanline Attack] 0.2 0 1 0.01
+param hcrt_blue_scanline_min [        Blue Scanline Min] 0.5 0 2 0.01 = 0.98
+param hcrt_blue_scanline_max [        Blue Scanline Max] 1 0 2 0.01 = 1.33
+param hcrt_blue_scanline_attack [        Blue Scanline Attack] 0.2 0 1 0.01
+param hcrt_space5 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_developer_settings1 [    HORIZONTAL SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_h_size [        Horizontal Size] 1 0.8 1.2 0.01
+param hcrt_h_cent [        Horizontal Center] 0 -200 200 1
+param hcrt_red_horizontal_convergence [        Red Horizontal Deconvergence] 0 -10 10 0.01
+param hcrt_green_horizontal_convergence [        Green Horizontal Deconvergence] 0 -10 10 0.01
+param hcrt_blue_horizontal_convergence [        Blue Horizontal Deconvergence] 0 -10 10 0.01
+param hcrt_red_beam_sharpness [        Red Beam Sharpness] 1.75 0 5 0.05
+param hcrt_red_beam_attack [        Red Beam Attack] 0.5 0 2 0.01
+param hcrt_green_beam_sharpness [        Green Beam Sharpness] 1.75 0 5 0.05
+param hcrt_green_beam_attack [        Green Beam Attack] 0.5 0 2 0.01
+param hcrt_blue_beam_sharpness [        Blue Beam Sharpness] 1.75 0 5 0.05
+param hcrt_blue_beam_attack [        Blue Beam Attack] 0.5 0 2 0.01
+param hcrt_space6 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_legacy_settings [LEGACY/SUPPORT SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_support1 [    Default white points for the different colour systems:] 0 0 0.0001 0.0001 (unused)
+param hcrt_support2 [    709: D65, PAL: D65, NTSC-U: D65, NTSC-J: D93] 0 0 0.0001 0.0001 (unused)
+param hcrt_space7 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_colour_system [    Colour System: r709 | PAL | NTSC-U | NTSC-J] 2 0 3 1 = 0
+param hcrt_phosphor_set [    Phosphors: NONE | P22-J | P22-80 | P22-90 | RPTV | 1953] 0 0 5 1
+param hcrt_bloom_strength [    Bloom Strength] 0 0 1 0.01
+param hcrt_space8 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_sdr_mode_settings [SDR MODE SETTINGS] 0 0 0.0001 0.0001 (unused)
+param hcrt_support3 [    These settings only apply when HDR is turned off] 0 0 0.0001 0.0001 (unused)
+param hcrt_space9 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_colour_space [    Display's Colour Space: r709 | sRGB | DCI-P3] 1 0 2 1 = 0
+param hcrt_r709_gamma_out [    r709 Gamma] 2.22 1 5 0.01
+param hcrt_srgb_gamma_out [    sRGB Gamma] 2.4 1 5 0.01
+param hcrt_p3_gamma_out [    DCI-P3 Gamma] 2.6 1 5 0.01
+param hcrt_r709_gamma_cutoff [    r709 Gamma Cutoff (x1000)] 1 0 100 1 = 18
+param hcrt_srgb_gamma_cutoff [    sRGB Gamma Cutoff (x1000)] 1 0 100 1 = 31
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+param sat [] 0 0 0 0 = 0 (unused)
+param GAMMA_INPUT [] 0 0 0 0 = 1
+param gamma_out [] 0 0 0 0 = 1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	13 RTs:
+		 0: 2*input x 1*input R16G16B16A16_SFLOAT (shared)
+		 1: 1*input for pass 0
+		 2: 1*input for pass 2
+		 3: 1*input R16G16B16A16_SFLOAT for pass 3
+		 4: 4*input x 1*input R16G16B16A16_SFLOAT for pass 4
+		 5: 2*input x 1*input for pass 6
+		 6: 2*input x 1*input for pass 7
+		 7: 1*viewport x 1*input for pass 9
+		 8: 1*viewport x 1*input R16G16B16A16_SFLOAT for pass 10
+		 9: 1*viewport x 1*input R16G16B16A16_SFLOAT for pass 11
+		10: 1*viewport x 1*input A2B10G10R10_UNORM_PACK32 for pass 12
+		11: 1*input for pass 1
+		12: 1*input for pass 1
+	Pass  0:
+		RT: 1
+		No read transitions
+	Pass  1: RT: 11-12
+	Pass  2: RT: 2
+	Pass  3: RT: 3
+	Pass  4: RT: 4
+	Pass  5: RT: 0
+	Pass  6: RT: 5
+	Pass  7: RT: 6
+	Pass  8: RT: 0
+	Pass  9: RT: 7
+	Pass 10: RT: 8
+	Pass 11: RT: 9
+	Pass 12: RT: 10

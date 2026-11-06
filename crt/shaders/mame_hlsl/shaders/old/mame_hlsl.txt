@@ -1,0 +1,1489 @@
+ERROR: crt/shaders/mame_hlsl/shaders/old/shaders/mame_hlsl/shaders/mame_parameters.inc:140: Too many arguments
+12 passes
+pass 0:
+	name:    NTSCPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (FS)
+		User Parameter bvalue (FS)
+		User Parameter ccvalue (FS)
+		User Parameter ovalue (FS)
+		User Parameter pvalue (FS)
+		User Parameter scantime (FS)
+		User Parameter notchhalfwidth (FS)
+		User Parameter yfreqresponse (FS)
+		User Parameter ifreqresponse (FS)
+		User Parameter qfreqresponse (FS)
+		User Parameter signaloffset (FS)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	name:    ColorPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (FS)
+		User Parameter col_grn (FS)
+		User Parameter col_blu (FS)
+		User Parameter col_offset_x (FS)
+		User Parameter col_offset_y (FS)
+		User Parameter col_offset_z (FS)
+		User Parameter col_scale_x (FS)
+		User Parameter col_scale_y (FS)
+		User Parameter col_scale_z (FS)
+		User Parameter col_saturation (FS)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	name:    PrescalePass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		User Parameter SHARP_BILINEAR_PRE_SCALE
+		User Parameter AUTO_PRESCALE
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	name:    DeconvergePass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r
+		User Parameter converge_x_g
+		User Parameter converge_x_b
+		User Parameter converge_y_r
+		User Parameter converge_y_g
+		User Parameter converge_y_b
+		User Parameter radial_conv_x_r
+		User Parameter radial_conv_x_g
+		User Parameter radial_conv_x_b
+		User Parameter radial_conv_y_r
+		User Parameter radial_conv_y_g
+		User Parameter radial_conv_y_b
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	name:    ScanlinePass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha
+		User Parameter scanlinescale
+		User Parameter scanlineheight
+		User Parameter scanlinevariation
+		User Parameter scanlineoffset
+		User Parameter scanlinebrightscale
+		User Parameter scanlinebrightoffset
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Push (80 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		FinalViewportSize
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	name:    FocusPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (FS)
+		User Parameter defocus_y (FS)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+pass 6:
+	name:    PhosphorPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime
+		User Parameter phosphor_r
+		User Parameter phosphor_g
+		User Parameter phosphor_b
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+		FS 3: Pass 6 Output History 1 linear clamp_to_border
+pass 7:
+	name:    PostPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width
+		User Parameter mask_height
+		User Parameter mask_offset_x
+		User Parameter mask_offset_y
+		User Parameter preparebloom
+		User Parameter shadowtilemode
+		User Parameter power_r
+		User Parameter power_g
+		User Parameter power_b
+		User Parameter floor_r
+		User Parameter floor_g
+		User Parameter floor_b
+		User Parameter chromamode
+		User Parameter conversiongain_x
+		User Parameter conversiongain_y
+		User Parameter conversiongain_z
+		User Parameter humbaralpha
+		User Parameter backcolor_r
+		User Parameter backcolor_g
+		User Parameter backcolor_b
+		User Parameter shadowalpha
+		User Parameter shadowcount_x
+		User Parameter shadowcount_y
+		User Parameter shadowuv_x
+		User Parameter shadowuv_y
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Push (52 bytes, VS FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+		FS 3: User Texture 0 (MaskTexture) nearest clamp_to_border
+pass 8:
+	name:    ChromaPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (FS)
+		User Parameter ygain_g (FS)
+		User Parameter ygain_b (FS)
+		User Parameter chromaa_x (FS)
+		User Parameter chromaa_y (FS)
+		User Parameter chromab_x (FS)
+		User Parameter chromab_y (FS)
+		User Parameter chromac_x (FS)
+		User Parameter chromac_y (FS)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Bound Textures:
+		FS 2: Pass 7 Output linear clamp_to_border
+pass 9:
+	name:    DownsamplePass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 8 Output linear clamp_to_border
+pass 10:
+	name:    BloomPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode
+		User Parameter bloomscale
+		User Parameter bloomoverdrive_r
+		User Parameter bloomoverdrive_g
+		User Parameter bloomoverdrive_b
+		User Parameter level0weight
+		User Parameter level1weight
+		User Parameter level2weight
+		User Parameter level3weight
+		User Parameter level4weight
+		User Parameter level5weight
+		User Parameter level6weight
+		User Parameter level7weight
+		User Parameter level8weight
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (unused)
+		User Parameter cubic_distortion_amount (unused)
+		User Parameter distort_corner_amount (unused)
+		User Parameter round_corner_amount (unused)
+		User Parameter smooth_border_amount (unused)
+		User Parameter vignette_amount (unused)
+		User Parameter reflection_amount (unused)
+		User Parameter reflection_col_r (unused)
+		User Parameter reflection_col_g (unused)
+		User Parameter reflection_col_b (unused)
+	Bound Textures:
+		FS 2: Pass 9 Output linear clamp_to_border
+pass 11:
+	name:    DistortionPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (524 bytes, VS FS):
+		MVP
+		User Parameter bloomtoggle
+		User Parameter ntscsignal
+		User Parameter scanlinetoggle
+		User Parameter chromatoggle
+		User Parameter distortiontoggle
+		User Parameter screenscale_x
+		User Parameter screenscale_y
+		User Parameter screenoffset_x
+		User Parameter screenoffset_y
+		User Parameter swapxy
+		User Parameter bloomblendmode (unused)
+		User Parameter bloomscale (unused)
+		User Parameter bloomoverdrive_r (unused)
+		User Parameter bloomoverdrive_g (unused)
+		User Parameter bloomoverdrive_b (unused)
+		User Parameter level0weight (unused)
+		User Parameter level1weight (unused)
+		User Parameter level2weight (unused)
+		User Parameter level3weight (unused)
+		User Parameter level4weight (unused)
+		User Parameter level5weight (unused)
+		User Parameter level6weight (unused)
+		User Parameter level7weight (unused)
+		User Parameter level8weight (unused)
+		User Parameter mask_width (unused)
+		User Parameter mask_height (unused)
+		User Parameter mask_offset_x (unused)
+		User Parameter mask_offset_y (unused)
+		User Parameter preparebloom (unused)
+		User Parameter shadowtilemode (unused)
+		User Parameter power_r (unused)
+		User Parameter power_g (unused)
+		User Parameter power_b (unused)
+		User Parameter floor_r (unused)
+		User Parameter floor_g (unused)
+		User Parameter floor_b (unused)
+		User Parameter chromamode (unused)
+		User Parameter conversiongain_x (unused)
+		User Parameter conversiongain_y (unused)
+		User Parameter conversiongain_z (unused)
+		User Parameter humbaralpha (unused)
+		User Parameter backcolor_r (unused)
+		User Parameter backcolor_g (unused)
+		User Parameter backcolor_b (unused)
+		User Parameter shadowalpha (unused)
+		User Parameter shadowcount_x (unused)
+		User Parameter shadowcount_y (unused)
+		User Parameter shadowuv_x (unused)
+		User Parameter shadowuv_y (unused)
+		User Parameter avalue (unused)
+		User Parameter bvalue (unused)
+		User Parameter ccvalue (unused)
+		User Parameter ovalue (unused)
+		User Parameter pvalue (unused)
+		User Parameter scantime (unused)
+		User Parameter notchhalfwidth (unused)
+		User Parameter yfreqresponse (unused)
+		User Parameter ifreqresponse (unused)
+		User Parameter qfreqresponse (unused)
+		User Parameter signaloffset (unused)
+		User Parameter col_red (unused)
+		User Parameter col_grn (unused)
+		User Parameter col_blu (unused)
+		User Parameter col_offset_x (unused)
+		User Parameter col_offset_y (unused)
+		User Parameter col_offset_z (unused)
+		User Parameter col_scale_x (unused)
+		User Parameter col_scale_y (unused)
+		User Parameter col_scale_z (unused)
+		User Parameter col_saturation (unused)
+		User Parameter converge_x_r (unused)
+		User Parameter converge_x_g (unused)
+		User Parameter converge_x_b (unused)
+		User Parameter converge_y_r (unused)
+		User Parameter converge_y_g (unused)
+		User Parameter converge_y_b (unused)
+		User Parameter radial_conv_x_r (unused)
+		User Parameter radial_conv_x_g (unused)
+		User Parameter radial_conv_x_b (unused)
+		User Parameter radial_conv_y_r (unused)
+		User Parameter radial_conv_y_g (unused)
+		User Parameter radial_conv_y_b (unused)
+		User Parameter scanlinealpha (unused)
+		User Parameter scanlinescale (unused)
+		User Parameter scanlineheight (unused)
+		User Parameter scanlinevariation (unused)
+		User Parameter scanlineoffset (unused)
+		User Parameter scanlinebrightscale (unused)
+		User Parameter scanlinebrightoffset (unused)
+		User Parameter defocus_x (unused)
+		User Parameter defocus_y (unused)
+		User Parameter deltatime (unused)
+		User Parameter phosphor_r (unused)
+		User Parameter phosphor_g (unused)
+		User Parameter phosphor_b (unused)
+		User Parameter phosphortoggle
+		User Parameter ygain_r (unused)
+		User Parameter ygain_g (unused)
+		User Parameter ygain_b (unused)
+		User Parameter chromaa_x (unused)
+		User Parameter chromaa_y (unused)
+		User Parameter chromab_x (unused)
+		User Parameter chromab_y (unused)
+		User Parameter chromac_x (unused)
+		User Parameter chromac_y (unused)
+		User Parameter distortion_amount (FS)
+		User Parameter cubic_distortion_amount (FS)
+		User Parameter distort_corner_amount (FS)
+		User Parameter round_corner_amount (FS)
+		User Parameter smooth_border_amount (FS)
+		User Parameter vignette_amount (FS)
+		User Parameter reflection_amount (FS)
+		User Parameter reflection_col_r (FS)
+		User Parameter reflection_col_g (FS)
+		User Parameter reflection_col_b (FS)
+	Push (80 bytes, FS):
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		FrameCount
+		FinalViewportSize
+	Bound Textures:
+		FS 2: Pass 10 Output linear clamp_to_border
+1 textures
+tex 0:
+	name:   MaskTexture
+	path:   crt/shaders/mame_hlsl/resources/aperture-grille.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+117 declared parameters
+param ntscsignal [NTSC Signal Mode] 0 0 1 0
+param scanlinetoggle [Scanline Toggle] 1 0 1 1
+param bloomtoggle [Bloom Enable] 0 0 1 1
+param chromatoggle [Chromaticity Toggle] 0 0 1 1
+param distortiontoggle [Distortion Toggle] 0 0 1 1
+param phosphortoggle [Phosphor Toggle] 0 0 1 1
+param screenscale_x [Screen Scale X] 1 0.5 3 0.01
+param screenscale_y [Screen Scale Y] 1 0.5 3 0.01
+param screenoffset_x [Screen Offset X] 0 -1 1 0.005
+param screenoffset_y [Screen Offset Y] 0 -1 1 0.005
+param swapxy [Swap X and Y] 0 0 1 1
+param bloomblendmode [Bloom Blend Mode] 0 0 1 1
+param bloomscale [Bloom Scale] 0.33 0 1 0.01
+param bloomoverdrive_r [Bloom Overdrive R] 1 0 2 0.01
+param bloomoverdrive_g [Bloom Overdrive G] 1 0 2 0.01
+param bloomoverdrive_b [Bloom Overdrive B] 1 0 2 0.01
+param level0weight [Bloom Level 0 Weight] 0.64 0 1 0.01
+param level1weight [Bloom Level 1 Weight] 0.64 0 1 0.01
+param level2weight [Bloom Level 2 Weight] 0.32 0 1 0.01
+param level3weight [Bloom Level 3 Weight] 0.16 0 1 0.01
+param level4weight [Bloom Level 4 Weight] 0.08 0 1 0.01
+param level5weight [Bloom Level 5 Weight] 0.06 0 1 0.01
+param level6weight [Bloom Level 6 Weight] 0.04 0 1 0.01
+param level7weight [Bloom Level 7 Weight] 0.02 0 1 0.01
+param level8weight [Bloom Level 8 Weight] 0.01 0 1 0.01
+param humbaralpha [Hum Bar Alpha] 0 0 1 0.01
+param backcolor_r [Back Color R] 0 0 1 0.01
+param backcolor_g [Back Color G] 0 0 1 0.01
+param backcolor_b [Back Color B] 0 0 1 0.01
+param shadowtilemode [Mask Tiling Mode] 0 0 1 1
+param shadowalpha [Mask Alpha] 0.3 0 1 0.01
+param shadowcount_x [Mask Tile Size X] 6 1 32 1
+param shadowcount_y [Mask Tile Size Y] 6 1 32 1
+param shadowuv_x [Mask UV X] 0.25 0 1 0.01
+param shadowuv_y [Mask UV Y] 0.25 0 1 0.01
+param mask_width [Mask Texture Width] 32 0 256 16
+param mask_height [Mask Texture Height] 32 0 256 16
+param mask_offset_x [Mask Offset X] 0 -10 10 0.1
+param mask_offset_y [Mask Offset Y] 0 -10 10 0.1
+param chromamode [Chroma Mode] 3 1 3 1
+param conversiongain_x [Conversion Gain X] 0 -5 5 0.5
+param conversiongain_y [Conversion Gain Y] 0 -5 5 0.5
+param conversiongain_z [Conversion Gain Z] 0 -5 5 0.5
+param power_r [Color Power R] 1 1 10 1
+param power_g [Color Power G] 1 1 10 1
+param power_b [Color Power B] 1 1 10 1
+param floor_r [Color Floor R] 0 0 1 0.01
+param floor_g [Color Floor G] 0 0 1 0.01
+param floor_b [Color Floor B] 0 0 1 0.01
+param preparebloom [Prepare Bloom] 0 0 1 1
+param avalue [A Value] 0.5 -1 1 0.01
+param bvalue [B Value] 0.5 -1 1 0.01
+param ccvalue [CC Value] 3.57955 0 6 0.0005
+param ovalue [O Value] 0 -3 3 0.1
+param pvalue [P Value] 1 -3 3 0.1
+param scantime [Scan Time] 52.6 0 100 0.1
+param notchhalfwidth [Notch Half Width] 1 0 6 0.05
+param yfreqresponse [Y Freq Response] 6 0 6 0.05
+param ifreqresponse [I Freq Response] 1.2 0 6 0.05
+param qfreqresponse [Q Freq Response] 0.6 0 6 0.05
+param signaloffset [Signal Offset] 1 0 1 0.01
+param col_red [Red Shift] 1 0 2 0.01
+param col_grn [Green Shift] 1 0 2 0.01
+param col_blu [Blue Shift] 1 0 2 0.01
+param col_offset_x [Offset X] 0 -1 1 0.01
+param col_offset_y [Offset Y] 0 -1 1 0.01
+param col_offset_z [Offset Z] 0 -1 1 0.01
+param col_scale_x [Scale X] 1 0 2 0.01
+param col_scale_y [Scale Y] 1 0 2 0.01
+param col_scale_z [Scale Z] 1 0 2 0.01
+param col_saturation [Saturation] 1 0 5 0.01
+param converge_x_r [Convergence X Red] 0 -10 10 0.05
+param converge_x_g [Convergence X Green] 0 -10 10 0.05
+param converge_x_b [Convergence X Blue] 0 -10 10 0.05
+param converge_y_r [Convergence Y Red] 0 -10 10 0.05
+param converge_y_g [Convergence Y Green] 0 -10 10 0.05
+param converge_y_b [Convergence Y Blue] 0 -10 10 0.05
+param radial_conv_x_r [Radial Conv X Red] 0 -10 10 0.05
+param radial_conv_x_g [Radial Conv X Green] 0 -10 10 0.05
+param radial_conv_x_b [Radial Conv X Blue] 0 -10 10 0.05
+param radial_conv_y_r [Radial Conv Y Red] 0 -10 10 0.05
+param radial_conv_y_g [Radial Conv Y Green] 0 -10 10 0.05
+param radial_conv_y_b [Radial Conv Y Blue] 0 -10 10 0.05
+param scanlinealpha [Scanline Alpha] 0.5 0 1 0.01
+param scanlinescale [Scanline Scale] 5 1 5 1
+param scanlineheight [Scanline Height] 1 0 2 0.1
+param scanlinevariation [Scanline Variation] 1 0 5 0.5
+param scanlineoffset [Scanline Offset] 1 -1.5 3 0.1
+param scanlinebrightscale [Scanline Bright Scale] 1 0 2 0.1
+param scanlinebrightoffset [Scanline Bright Offset] 1 -1.5 3 0.1
+param defocus_x [Defocus X Axis] 0 0 10 0.1
+param defocus_y [Defocus Y Axis] 0 0 10 0.1
+param deltatime [Delta Time] 1 0 2 0.1
+param phosphor_r [Phosphor Red] 0.8 0 0.99 0.1
+param phosphor_g [Phosphor Green] 0 0 0.99 0.1
+param phosphor_b [Phosphor Blue] 0 0 0.99 0.1
+param ygain_r [Y Gain R Channel] 0.2126 0 1 0.01 = 0.1875
+param ygain_g [Y Gain G Channel] 0.7152 0 1 0.01 = 0.694
+param ygain_b [Y Gain B Channel] 0.0722 0 1 0.01 = 0.1185
+param chromaa_x [Chroma A X] 0.63 0 1 0.01 = 0.63
+param chromaa_y [Chroma A Y] 0.34 0 1 0.01 = 0.34
+param chromab_x [Chroma B X] 0.31 0 1 0.01 = 0.31
+param chromab_y [Chroma B Y] 0.595 0 1 0.01 = 0.595
+param chromac_x [Chroma C X] 0.155 0 1 0.01 = 0.155
+param chromac_y [Chroma C Y] 0.07 0 1 0.01 = 0.07
+param distortion_amount [Distortion Amount] 0 0 1 0.01
+param cubic_distortion_amount [Cubic Dist. Amt] 0 0 1 0.01
+param distort_corner_amount [Corner Dist. Amt] 0 0 1 0.01
+param round_corner_amount [Corner Rounding] 0 0 1 0.01
+param smooth_border_amount [Border Smoothing] 0 0 1 0.01
+param vignette_amount [Vignetting Amount] 0 0 1 0.01
+param reflection_amount [Reflection Amount] 0 0 1 0.01
+param reflection_col_r [Reflection Color R] 1 0 1 0.01
+param reflection_col_g [Reflection Color G] 0.9 0 1 0.01
+param reflection_col_b [Reflection Color B] 0.8 0 1 0.01
+param SHARP_BILINEAR_PRE_SCALE [Sharp Bilinear Prescale] 4 1 10 1
+param AUTO_PRESCALE [Automatic Prescale] 1 0 1 1 = 0
+
+10 explicit parameters:
+AUTO_PRESCALE
+chromaa_x
+chromaa_y
+chromab_x
+chromab_y
+chromac_x
+chromac_y
+ygain_r
+ygain_g
+ygain_b
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	10 RTs:
+		0: 4*input (shared)
+		1: 1*viewport (shared)
+		2: 1*input for pass 0
+		3: 1*input for pass 1
+		4: 2*input for pass 3
+		5: 4*input for pass 5
+		6: 1*viewport for pass 8
+		7: 1*viewport mipmapped for pass 9
+		8: 4*input for pass 6
+		9: 4*input for pass 6
+	Pass  0:
+		RT: 2
+		No read transitions
+	Pass  1: RT: 3
+	Pass  2: RT: 0
+	Pass  3: RT: 4
+	Pass  4: RT: 0
+	Pass  5: RT: 5
+	Pass  6: RT: 8-9
+	Pass  7: RT: 1
+	Pass  8: RT: 6
+	Pass  9: RT: 7
+	Pass 10: RT: 1
+	Pass 11:
+		RT: Output Framebuffer
+		No write transitions

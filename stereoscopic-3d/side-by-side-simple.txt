@@ -1,0 +1,46 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter eye_sep (FS)
+		User Parameter y_loc (FS)
+		User Parameter BOTH (VS)
+		User Parameter ana_zoom (VS)
+		User Parameter WIDTH (VS)
+		User Parameter HEIGHT (VS)
+		User Parameter warpX (FS)
+		User Parameter warpY (FS)
+		User Parameter pulfrich (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+9 declared parameters
+param eye_sep [Eye Separation] 0.3 -1 5 0.05
+param y_loc [Vertical Placement] 0.25 -1 1 0.01
+param BOTH [Horizontal Placement] 0.51 -2 2 0.005
+param ana_zoom [Zoom] 0.75 -2 2 0.05
+param WIDTH [Side-by-Side Image Width] 3.05 1 7 0.05
+param HEIGHT [Side-by-Side Image Height] 2 1 5 0.1
+param warpX [Lens Warp Correction X] 0.1 0 0.5 0.05
+param warpY [Lens Warp Correction Y] 0.1 0 0.5 0.05
+param pulfrich [Pulfrich Effect] 0 0 0.5 0.25
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

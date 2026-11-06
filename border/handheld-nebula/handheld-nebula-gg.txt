@@ -1,0 +1,66 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: absolute 248
+	scale y: absolute 224
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (100 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+		User Parameter box_scale (VS)
+		User Parameter location_x (VS)
+		User Parameter location_y (VS)
+		User Parameter in_res_x (VS)
+		User Parameter in_res_y (VS)
+		User Parameter border_on_top (FS)
+		User Parameter border_zoom_x (VS)
+		User Parameter border_zoom_y (VS)
+		User Parameter OS_MASK_TOP (FS)
+		User Parameter OS_MASK_BOTTOM (FS)
+		User Parameter OS_MASK_LEFT (FS)
+		User Parameter OS_MASK_RIGHT (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 4: User Texture 0 (BORDER) nearest clamp_to_border
+1 textures
+tex 0:
+	name:   BORDER
+	path:   border/handheld-nebula/handheld-nebula-gg.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+13 parameters (12 declared)
+param box_scale [Image Scale] 4 1 10 1 = 1
+param location_x [Viewport X Pos.] 0.5 0 1 0.05
+param location_y [Viewport Y Pos.] 0.5 0 1 0.05
+param in_res_x [Viewport Size X] 320 100 600 1 = 160
+param in_res_y [Viewport Size Y] 240 64 512 1 = 144
+param border_on_top [Show Viewport] 1 0 1 1
+param border_zoom_x [Border Zoom X] 1 0 4 0.01
+param border_zoom_y [Border Zoom Y] 1 0 4 0.01
+param OS_MASK_TOP [OS Mask Top] 0 0 1 0.01
+param OS_MASK_BOTTOM [OS Mask Bottom] 0 0 1 0.01
+param OS_MASK_LEFT [OS Mask Left] 0 0 1 0.01
+param OS_MASK_RIGHT [OS Mask Right] 0 0 1 0.01
+param location [] 0 0 0 0 = 0.5 (unused)
+
+4 explicit parameters:
+box_scale
+location
+in_res_x
+in_res_y
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 248 x 224 for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

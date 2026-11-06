@@ -1,0 +1,44 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter amp
+		User Parameter phase
+		User Parameter lines_black
+		User Parameter lines_white
+		User Parameter mask
+		User Parameter mask_weight
+		User Parameter fauxRes
+		User Parameter autoscale
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+8 declared parameters
+param amp [Amplitude] 1.25 0 2 0.05
+param phase [Phase] 0.5 0 2 0.05
+param lines_black [Lines Blacks] 0 0 1 0.05
+param lines_white [Lines Whites] 1 0 2 0.05
+param mask [Mask Layout] 0 0 19 1
+param mask_weight [Mask Weight] 0.5 0 1 0.01
+param fauxRes [Simulated Image Height] 224 144 288 1
+param autoscale [Automatic Scale] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

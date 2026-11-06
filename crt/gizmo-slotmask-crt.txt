@@ -1,0 +1,64 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (100 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter CURVATURE_X
+		User Parameter CURVATURE_Y
+		User Parameter BRIGHTNESS
+		User Parameter HORIZONTAL_BLUR
+		User Parameter VERTICAL_BLUR
+		User Parameter BLUR_OFFSET
+		User Parameter BGR_LCD_PATTERN
+		User Parameter SHRINK
+		User Parameter SNR
+		User Parameter COLOUR_BLEEDING
+		User Parameter GRID
+		User Parameter SLOTMASK
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+12 declared parameters
+param CURVATURE_X [Screen curvature - horizontal] 0.1 0 1 0.01 = 0.15
+param CURVATURE_Y [Screen curvature - vertical] 0.15 0 1 0.01 = 0.15
+param BRIGHTNESS [Scanline Intensity] 0.5 0.05 1 0.05 = 0.5
+param HORIZONTAL_BLUR [Horizontal Blur] 0 0 1 1 = 1
+param VERTICAL_BLUR [Vertical Blur] 0 0 1 1 = 0
+param BLUR_OFFSET [Blur Intensity] 0.5 0 1 0.05 = 0.65
+param BGR_LCD_PATTERN [BGR output pattern] 0 0 1 1 = 0
+param SHRINK [Horizontal scale] 0 0 1 0.01 = 0
+param SNR [Noise intensity] 1 0 2 0.1 = 2.6
+param COLOUR_BLEEDING [Colour bleeding intensity] 0 0 3 0.1 = 0.15
+param GRID [Grid intensity] 0 0 3 0.05 = 0.3
+param SLOTMASK [Use slot mask] 0 0 1 1 = 1
+
+10 explicit parameters:
+BRIGHTNESS
+HORIZONTAL_BLUR
+VERTICAL_BLUR
+BLUR_OFFSET
+BGR_LCD_PATTERN
+SHRINK
+SNR
+COLOUR_BLEEDING
+GRID
+SLOTMASK
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

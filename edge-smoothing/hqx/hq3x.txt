@@ -1,0 +1,111 @@
+5 passes
+pass 0:
+	name:    hqx_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (28 bytes, VS FS):
+		Pass 0 Output Size
+		User Parameter trY
+		User Parameter trU
+		User Parameter trV
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 3
+	scale y: input 3
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (48 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_edge
+		FS 3: User Texture 0 (LUT) nearest clamp_to_border
+		FS 4: Pass 0 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 3
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter BS_InputGamma (FS)
+		User Parameter BS_LINEAR_GAMMA (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_edge
+pass 4:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter BS_OutputGamma (FS)
+		User Parameter BS_LINEAR_GAMMA (FS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_edge
+1 textures
+tex 0:
+	name:   LUT
+	path:   edge-smoothing/hqx/resources/hq3x.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+7 declared parameters
+param trY [Y Threshold] 48 0 255 1
+param trU [U Threshold] 7 0 255 1
+param trV [V Threshold] 6 0 255 1
+param CR_NONONO [B-SPLINE:] 0 0 1 1 (unused)
+param BS_LINEAR_GAMMA [    Use Linear Gamma [ YES | NO ]] 0 0 1 1
+param BS_InputGamma [    Input Gamma] 2.4 1 3 0.05
+param BS_OutputGamma [    Output Gamma] 2.2 1 3 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+		2: 3*input R8G8B8A8_SRGB for pass 2
+		3: 3*input x 1*viewport R8G8B8A8_SRGB for pass 3
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

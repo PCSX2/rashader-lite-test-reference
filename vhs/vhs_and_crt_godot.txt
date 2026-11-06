@@ -1,0 +1,87 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (144 bytes, VS FS):
+		MVP
+		User Parameter godot_scanlines_opacity
+		User Parameter godot_scanlines_width
+		User Parameter godot_grille_opacity
+		User Parameter godot_roll
+		User Parameter godot_roll_speed
+		User Parameter godot_roll_size
+		User Parameter godot_roll_variation
+		User Parameter godot_distort_intensity
+		User Parameter godot_noise_opacity
+		User Parameter godot_noise_speed
+		User Parameter godot_static_noise_intensity
+		User Parameter godot_aberration
+		User Parameter godot_brightness
+		User Parameter godot_discolor
+		User Parameter godot_warp_amount
+		User Parameter godot_clip_warp
+		User Parameter godot_vignette_intensity
+		User Parameter godot_vignette_opacity
+		User Parameter godot_moire
+	Push (56 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		FrameDirection
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		FrameDirection
+		User Parameter godot_warp_amount
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+0 textures
+19 declared parameters
+param godot_scanlines_opacity [Scanlines Opacity] 0.4 0 1 0.01
+param godot_scanlines_width [Scanlines Width] 0.25 0 0.5 0.05
+param godot_grille_opacity [Grille Opacity] 0.3 0 1 0.01
+param godot_roll [Roll Toggle] 1 0 1 1
+param godot_roll_speed [Roll Speed] 8 -20 20 0.1
+param godot_roll_size [Roll Size] 15 0 100 1
+param godot_roll_variation [Roll Variation] 1.8 0.1 5 0.1
+param godot_distort_intensity [Distortion Intensity] 0.05 0 0.2 0.01
+param godot_noise_opacity [Noise Opacity] 0.4 0 1 0.01
+param godot_noise_speed [Noise Speed] 5 0 20 0.5
+param godot_static_noise_intensity [Static Noise Intensity] 0.06 0 1 0.01
+param godot_aberration [Aberration] 0.03 -1 1 0.01
+param godot_brightness [Brightness] 1.4 0 2 0.01
+param godot_discolor [Discolor Toggle] 0 0 1 1
+param godot_warp_amount [Warp Amount] 1 0 5 0.1
+param godot_clip_warp [Clip Warp Toggle] 0 0 1 1
+param godot_vignette_intensity [Vignette Intensity] 0.4 0 1 0.01
+param godot_vignette_opacity [Vignette Opacity] 0.5 0 1 0.01
+param godot_moire [Warp Scanlines/Mask (Moire!)] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*viewport for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

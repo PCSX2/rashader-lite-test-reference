@@ -1,0 +1,59 @@
+2 passes
+pass 0:
+	name:    adaptive_strobe_pass0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    adaptive_strobe_pass1
+	wrap:    repeat
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (44 bytes, VS FS):
+		FrameCount
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter _ADPT_STROBE_STR (FS)
+		User Parameter _ADPT_STROBE_GAIN_ADJ (FS)
+		User Parameter _ADPT_STROBE_GAMMA_ADJ (FS)
+		User Parameter _ADPT_STROBE_ADAPTIVE (FS)
+		User Parameter _ADPT_LCD_RETENTION_FIX (VS)
+		User Parameter _ADPT_STROBE_GAIN_ADJ_NODARK (FS)
+		User Parameter _ADPT_DEBUG_ONOFF (FS)
+		User Parameter _ADPT_STROBE_CEIL (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest repeat
+		FS 3: Pass 0 Output History 1 nearest clamp_to_border
+0 textures
+8 declared parameters
+param _ADPT_STROBE_STR [[ Adaptive Strobe (≈BFI) Strength: ]] 0.8 0 1 0.05
+param _ADPT_STROBE_CEIL [   .   Hard limit strobe effect to: (less is more)] 0.5 0 0.5 0.05
+param _ADPT_STROBE_GAIN_ADJ [   .   Gain adjustment] 0.9 0 1 0.05
+param _ADPT_STROBE_GAIN_ADJ_NODARK [          Less gain on dark colors] 1 0 1 0.05
+param _ADPT_STROBE_GAMMA_ADJ [   .   Post Gamma adjustment] 0.9 0.5 4 0.05
+param _ADPT_LCD_RETENTION_FIX [   .   LCD Retention workaround cadence (frames)] 3600 0 300000 50
+param _ADPT_STROBE_ADAPTIVE [   .   Only apply to moving areas (120hz max)] 0 0 1 1
+param _ADPT_DEBUG_ONOFF [   .   Debug: Flip effect ON/OFF every (frames)] 0 0 100000 10
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input for pass 1
+		1: 1*input for pass 0
+		2: 1*input for pass 0
+	Pass 0:
+		RT: 1-2
+		No read transitions
+	Pass 1: RT: 0

@@ -1,0 +1,78 @@
+3 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		User Parameter compositeConnection
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+		User Parameter signalResolution
+		User Parameter signalResolutionI
+		User Parameter signalResolutionQ
+		User Parameter compositeConnection
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		User Parameter noScanlines
+		User Parameter tvVerticalResolution
+		User Parameter blackLevel
+		User Parameter contrast
+		User Parameter compositeConnection (unused)
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+0 textures
+8 declared parameters
+param compositeConnection [Composite Connection Enable] 0 0 1 1
+param signalResolution [Signal Resolution Y] 256 16 1024 16
+param signalResolutionI [Signal Resolution I] 83 1 350 2
+param signalResolutionQ [Signal Resolution Q] 25 1 350 2
+param noScanlines [No Scanlines] 0 0 1 1
+param tvVerticalResolution [TV Vertical Resolution] 250 20 1000 10
+param blackLevel [Black Level] 0.07 -0.3 0.3 0.01
+param contrast [Contrast] 1 0 2 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input R16G16B16A16_SFLOAT for pass 0
+		1: 1*viewport x 1*input R16G16B16A16_SFLOAT for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2:
+		RT: Output Framebuffer
+		No write transitions

@@ -1,0 +1,179 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter TVOUT_RESOLUTION
+		User Parameter TVOUT_COMPOSITE_CONNECTION
+		User Parameter TVOUT_TV_COLOR_LEVELS
+		User Parameter TVOUT_RESOLUTION_Y
+		User Parameter TVOUT_RESOLUTION_I
+		User Parameter TVOUT_RESOLUTION_Q
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (72 bytes, VS):
+		MVP
+		User Parameter ia_FLIP_HORZ
+		User Parameter ia_FLIP_VERT
+	Push (108 bytes, VS FS):
+		Pass 0 Output Size
+		FrameCount
+		User Parameter ia_target_gamma (FS)
+		User Parameter ia_monitor_gamma (FS)
+		User Parameter ia_overscan_percent_x (VS)
+		User Parameter ia_overscan_percent_y (VS)
+		User Parameter ia_saturation (FS)
+		User Parameter ia_contrast (FS)
+		User Parameter ia_luminance (FS)
+		User Parameter ia_black_level (FS)
+		User Parameter ia_bright_boost (FS)
+		User Parameter ia_invert (FS)
+		User Parameter ia_R (FS)
+		User Parameter ia_G (FS)
+		User Parameter ia_B (FS)
+		User Parameter ia_ZOOM (VS)
+		User Parameter ia_XPOS (VS)
+		User Parameter ia_YPOS (VS)
+		User Parameter ia_TOPMASK (FS)
+		User Parameter ia_BOTMASK (FS)
+		User Parameter ia_LMASK (FS)
+		User Parameter ia_RMASK (FS)
+		User Parameter ia_GRAIN_STR (FS)
+		User Parameter ia_SHARPEN (FS)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter percent
+		User Parameter enable_480i
+		User Parameter top_field_first
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+0 textures
+47 parameters (36 declared)
+param TVOUT_RESOLUTION [TVOut Signal Resolution] 256 0 1024 32 = 160
+param TVOUT_COMPOSITE_CONNECTION [TVOut Composite Enable] 0 0 1 1 = 0
+param TVOUT_TV_COLOR_LEVELS [TVOut TV Color Levels Enable] 0 0 1 1 = 0
+param TVOUT_RESOLUTION_Y [TVOut Luma (Y) Resolution] 256 0 1024 32
+param TVOUT_RESOLUTION_I [TVOut Chroma (I) Resolution] 83.2 0 256 8
+param TVOUT_RESOLUTION_Q [TVOut Chroma (Q) Resolution] 25.6 0 256 8
+param ia_target_gamma [Target Gamma] 2.2 0.1 5 0.1
+param ia_monitor_gamma [Monitor Gamma] 2.2 0.1 5 0.1
+param ia_overscan_percent_x [Horizontal Overscan %] 0 -25 25 1
+param ia_overscan_percent_y [Vertical Overscan %] 0 -25 25 1
+param ia_saturation [Saturation] 1 0 5 0.1
+param ia_contrast [Contrast] 1 0 10 0.05
+param ia_luminance [Luminance] 1 0 2 0.1
+param ia_black_level [Black Level] 0 -0.3 0.3 0.01
+param ia_bright_boost [Brightness Boost] 0 -1 1 0.05
+param ia_invert [Invert Colors] 0 0 1 1
+param ia_R [Red Channel] 1 0 2 0.05
+param ia_G [Green Channel] 1 0 2 0.05
+param ia_B [Blue Channel] 1 0 2 0.05
+param ia_ZOOM [Zoom Factor] 1 0 4 0.01
+param ia_XPOS [X Modifier] 0 -2 2 0.005
+param ia_YPOS [Y Modifier] 0 -2 2 0.005
+param ia_TOPMASK [Overscan Mask Top] 0 0 1 0.0025
+param ia_BOTMASK [Overscan Mask Bottom] 0 0 1 0.0025
+param ia_LMASK [Overscan Mask Left] 0 0 1 0.0025
+param ia_RMASK [Overscan Mask Right] 0 0 1 0.0025
+param ia_GRAIN_STR [Film Grain] 0 0 72 6
+param ia_SHARPEN [Sharpen] 0 0 1 0.05
+param ia_FLIP_HORZ [Flip Horiz Axis] 0 0 1 1
+param ia_FLIP_VERT [Flip Vert Axis] 0 0 1 1
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.44 0 1 0.01 = 0.01
+param JINC2_SINC [Sinc Param] 0.82 0 1 0.01 = 0.9
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0.5 0 1 0.1 = 0.9
+param percent [Interlacing Scanline Bright %] 0 0 1 0.05
+param enable_480i [Enable 480i Mode] 1 0 1 1
+param top_field_first [Top Field First Enable] 0 0 1 1
+param target_gamma [] 0 0 0 0 = 2.4 (unused)
+param monitor_gamma [] 0 0 0 0 = 2.2 (unused)
+param overscan_percent_x [] 0 0 0 0 = 0 (unused)
+param overscan_percent_y [] 0 0 0 0 = 0 (unused)
+param saturation [] 0 0 0 0 = 1 (unused)
+param contrast [] 0 0 0 0 = 1 (unused)
+param luminance [] 0 0 0 0 = 1 (unused)
+param bright_boost [] 0 0 0 0 = 0 (unused)
+param R [] 0 0 0 0 = 1 (unused)
+param G [] 0 0 0 0 = 1 (unused)
+param B [] 0 0 0 0 = 1 (unused)
+
+17 explicit parameters:
+TVOUT_RESOLUTION
+TVOUT_COMPOSITE_CONNECTION
+TVOUT_TV_COLOR_LEVELS
+target_gamma
+monitor_gamma
+overscan_percent_x
+overscan_percent_y
+saturation
+contrast
+luminance
+bright_boost
+R
+G
+B
+JINC2_WINDOW_SINC
+JINC2_SINC
+JINC2_AR_STRENGTH
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 2*input x 1*input for pass 0
+		1: 2*input x 1*input for pass 1
+		2: 1*viewport x 1*input for pass 2
+		3: 1*viewport x 1*input for pass 3
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3

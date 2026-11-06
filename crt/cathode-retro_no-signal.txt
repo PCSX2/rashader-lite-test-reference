@@ -1,0 +1,629 @@
+ERROR: crt/cathode-retro_no-signal.slangp:43: Invalid wrap mode: clamp
+11 passes
+pass 0:
+	name:    g_sourceTexture
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (212 bytes, VS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.5
+	scale y: input 1
+	UBO @ 0 (212 bytes, VS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (212 bytes, VS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.5
+	UBO @ 0 (212 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (FS)
+		User Parameter colorpower (FS)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	name:    g_sourceTex
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (212 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (FS)
+		User Parameter colorpower (FS)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (212 bytes, VS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+pass 7:
+	name:    g_diffusionTexture
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.25
+	mipmapped
+	UBO @ 0 (212 bytes, VS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 6 Output linear clamp_to_border
+pass 8:
+	name:    g_maskTexture
+	wrap:    repeat
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (212 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (FS)
+		User Parameter mask_scale (FS)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX (unused)
+		User Parameter warpY (unused)
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+pass 9:
+	name:    g_screenMaskTexture
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (212 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (unused)
+		User Parameter scan_intens (unused)
+		User Parameter diffusion (unused)
+		User Parameter mask_intens (unused)
+		User Parameter mask_depth (unused)
+		User Parameter cat_mask_picker (unused)
+		User Parameter mask_scale (FS)
+		User Parameter anim_noise (FS)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter corner
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 8 Output linear clamp_to_border
+pass 10:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (212 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter cb_first_start (unused)
+		User Parameter cb_last_start (unused)
+		User Parameter cb_phase_inc (unused)
+		User Parameter cb_samples (unused)
+		User Parameter horz_track_scale (unused)
+		User Parameter minlum (unused)
+		User Parameter colorpower (unused)
+		User Parameter composite (unused)
+		User Parameter sig_pad (unused)
+		User Parameter ghost_vis (unused)
+		User Parameter ghost_dist (unused)
+		User Parameter ghost_spread (unused)
+		User Parameter noise_strength (unused)
+		User Parameter tint (unused)
+		User Parameter cat_sat (unused)
+		User Parameter cat_bright (unused)
+		User Parameter cat_white_lvl (unused)
+		User Parameter cat_black_lvl (unused)
+		User Parameter temp_artifact_blend (unused)
+		User Parameter blurStrength (unused)
+		User Parameter stepSize (unused)
+		User Parameter persistence (FS)
+		User Parameter scan_intens (FS)
+		User Parameter diffusion (FS)
+		User Parameter mask_intens (FS)
+		User Parameter mask_depth (FS)
+		User Parameter cat_mask_picker (FS)
+		User Parameter mask_scale (unused)
+		User Parameter anim_noise (unused)
+		User Parameter div0 (unused)
+		User Parameter div1 (unused)
+		User Parameter div2 (unused)
+		User Parameter div3 (unused)
+	Push (96 bytes, FS):
+		Pass  9 Output Size
+		Input Size
+		Pass 10 Output Size
+		FrameCount
+		FinalViewportSize
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter corner (unused)
+		User Parameter noise_seed (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+		FS 3: Pass 0 Output History 1 linear clamp_to_border
+		FS 4: Pass 9 Output linear clamp_to_border
+		FS 5: Pass 7 Output nearest repeat
+0 textures
+37 declared parameters
+param div0 [--------Screen Settings--------] 0 0 0 0
+param scan_intens [Scanline Intensity] 0.4 0 1 0.01
+param cat_mask_picker [Mask (0=none, 1=aperture, 2=slot, 3=shadow)] 1 0 3 1
+param mask_intens [Mask Strength] 0.4 0 1 0.01
+param mask_scale [Mask Scale (2 or 3 for 4K)] 1 1 200 1
+param mask_depth [Mask Background Darkness] 0.3 0 1 0.01
+param warpX [Barrel Distortion X] 0.2 0 1 0.01
+param warpY [Barrel Distortion Y] 0.1 0 1 0.01
+param anim_noise [Animate Anti-Moire Noise] 0 0 1 1
+param corner [Rounded Corner Size] 0.03 0 1 0.01
+param persistence [Phosphor Persistence] 0.25 0 1 0.01
+param diffusion [Diffusion Strength] 0.5 0 1 0.01
+param div1 [---------TV Knob Settings---------] 0 0 0 0
+param cat_sat [Saturation] 1 0 2 0.01
+param cat_bright [Brightness] 1 0 2 0.01
+param cat_white_lvl [White Level] 1 0 2 0.01
+param cat_black_lvl [Black Level] 0 0 2 0.01
+param tint [Tint Knob Adjustment] 0 -1 1 0.01
+param blurStrength [Sharpness] -0.15 -1 1 0.01
+param div2 [---------Signal Parameters---------] 0 0 0 0
+param composite [Blend Chrome/Luma (aka Composite)] 1 0 1 1
+param sig_pad [Signal Padding at Edges] 0 0 10 1
+param minlum [Minimum Luminance] 1 0 1 0.01
+param colorpower [Color Power] 1 0 2 0.01
+param noise_seed [Noise Seed] 247 179 313 1
+param cb_samples [Samples Per Color Burst Cyle] 2 1 100 1
+param cb_first_start [Color Burst Phase First Scanline] 0 0 100 1
+param cb_last_start [CB Phase Prev Frame First Scanline] 1 0 100 1
+param cb_phase_inc [Color Burst Phase Increment] 1.66666 0 3 0.01
+param stepSize [Texels Between Each Sample] 1 1 100 1
+param div3 [-------Artifact Settings-------] 0 0 0 0
+param horz_track_scale [Horizontal Tracking Instability Scale] 1 0 3 0.05
+param ghost_vis [Ghost Visibility] 0.15 0 1 0.01
+param ghost_dist [Ghost Delay Cycles] 1 0 100 1
+param ghost_spread [Ghost Spread Cycles] 1 0 100 1
+param noise_strength [Artifact Noise Strength] 0.15 0 1 0.01
+param temp_artifact_blend [Temporal Artifact Blending (Toggle)] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	11 RTs:
+		 0: 0.5*input x 1*input for pass 1
+		 1: 0.5*input for pass 2
+		 2: 0.5*input for pass 3
+		 3: 0.25*input x 0.5*input for pass 4
+		 4: 0.25*input for pass 5
+		 5: 0.25*input for pass 6
+		 6: 0.25*input mipmapped for pass 7
+		 7: 1*viewport mipmapped for pass 8
+		 8: 1*viewport mipmapped for pass 9
+		 9: 1*input for pass 0
+		10: 1*input for pass 0
+	Pass  0:
+		RT: 9-10
+		No read transitions
+	Pass  1: RT: 0
+	Pass  2: RT: 1
+	Pass  3: RT: 2
+	Pass  4: RT: 3
+	Pass  5: RT: 4
+	Pass  6: RT: 5
+	Pass  7:
+		RT: 6
+		Write transition pass 7-8
+	Pass  8:
+		RT: 7
+		No read transitions
+		No write transitions
+	Pass  9:
+		RT: 8
+		Read transition pass 7-8
+	Pass 10:
+		RT: Output Framebuffer
+		No write transitions

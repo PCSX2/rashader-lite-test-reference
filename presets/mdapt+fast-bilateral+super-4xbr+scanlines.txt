@@ -1,0 +1,335 @@
+16 passes
+pass 0:
+	name:    mdapt_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter MDAPTMODE
+		User Parameter MDAPTPWR
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter VL_LO
+		User Parameter VL_HI
+		User Parameter CB_LO
+		User Parameter CB_HI
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter VL
+		User Parameter CB
+		User Parameter DEBUG
+		User Parameter linear_gamma
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter VL
+		User Parameter CB
+		User Parameter DEBUG
+		User Parameter linear_gamma
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 7:
+	name:    XbrSource
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter SIGMA_R
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_edge
+pass 8:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, VS FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter XBR_EDGE_STR_P0 (FS)
+		User Parameter XBR_WEIGHT (FS)
+		User Parameter MODE (FS)
+		User Parameter XBR_EDGE_SHP (FS)
+		User Parameter XBR_TEXTURE_SHP (FS)
+	Bound Textures:
+		FS 2: Pass 7 Output nearest clamp_to_edge
+pass 9:
+	name:    PassPrev2
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter MODE
+		User Parameter XBR_EDGE_SHP
+		User Parameter XBR_TEXTURE_SHP
+		User Parameter XBR_EDGE_STR_P1
+	Bound Textures:
+		FS 2: Pass 8 Output nearest clamp_to_edge
+		FS 3: Pass 7 Output nearest clamp_to_edge
+pass 10:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Pass  9 Output Size
+		Input Size
+		Pass 10 Output Size
+		FrameCount
+		User Parameter MODE (FS)
+		User Parameter XBR_EDGE_SHP (FS)
+		User Parameter XBR_TEXTURE_SHP (FS)
+		User Parameter XBR_EDGE_STR_P2 (FS)
+	Bound Textures:
+		FS 2: Pass 9 Output nearest clamp_to_edge
+pass 11:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (76 bytes, VS FS):
+		Pass 10 Output Size
+		Input Size
+		Pass 11 Output Size
+		FrameCount
+		User Parameter XBR_EDGE_STR_P0 (FS)
+		User Parameter XBR_WEIGHT (FS)
+		User Parameter MODE (FS)
+		User Parameter XBR_EDGE_SHP (FS)
+		User Parameter XBR_TEXTURE_SHP (FS)
+	Bound Textures:
+		FS 2: Pass 10 Output nearest clamp_to_edge
+pass 12:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 11 Output Size
+		Input Size
+		Pass 12 Output Size
+		FrameCount
+		User Parameter MODE
+		User Parameter XBR_EDGE_SHP
+		User Parameter XBR_TEXTURE_SHP
+	Bound Textures:
+		FS 2: Pass 11 Output nearest clamp_to_edge
+		FS 3: Pass  9 Output nearest clamp_to_edge
+pass 13:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Pass 12 Output Size
+		Input Size
+		Pass 13 Output Size
+		FrameCount
+		User Parameter MODE (FS)
+		User Parameter XBR_EDGE_SHP (FS)
+		User Parameter XBR_TEXTURE_SHP (FS)
+		User Parameter XBR_EDGE_STR_P2 (FS)
+	Bound Textures:
+		FS 2: Pass 12 Output nearest clamp_to_edge
+pass 14:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 13 Output nearest clamp_to_border
+pass 15:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, VS FS):
+		Pass 14 Output Size
+		Input Size
+		Pass 15 Output Size
+		FrameCount
+		User Parameter SCANLINE_SINE_COMP_A (FS)
+		User Parameter SCANLINE_SINE_COMP_B (FS)
+	Bound Textures:
+		FS 2: Pass 14 Output nearest clamp_to_border
+0 textures
+20 declared parameters
+param MDAPTMODE [MDAPT Monochrome Analysis] 0 0 1 1
+param MDAPTPWR [MDAPT Color Metric Exp] 2 0 10 0.1
+param VL_LO [MDAPT VL LO Thresh] 1.25 0 10 0.05
+param VL_HI [MDAPT VL HI Thresh] 1.75 0 10 0.05
+param CB_LO [MDAPT CB LO Thresh] 5.25 0 25 0.05
+param CB_HI [MDAPT CB HI Thresh] 5.75 0 25 0.05
+param VL [MDAPT Vertical Lines] 0 0 1 1
+param CB [MDAPT Checkerboard] 1 0 1 1
+param DEBUG [MDAPT Adjust View] 0 0 1 1
+param linear_gamma [MDAPT Linear Gamma Blend] 0 0 1 1
+param SIGMA_R [Bilateral Blur] 0.4 0 1 0.1
+param MODE [Mode - Normal, Details, Adaptive] 1 0 2 1
+param XBR_EDGE_STR_P0 [Xbr - Edge Strength p0] 5 0 5 0.5
+param XBR_WEIGHT [Xbr - Filter Weight] 0 0 1 0.1
+param XBR_EDGE_SHP [Adaptive Dynamic Edge Sharp] 0.4 0 3 0.1
+param XBR_TEXTURE_SHP [Adaptive Static Edge Sharp] 1 0 2 0.1
+param XBR_EDGE_STR_P1 [Xbr - Edge Strength p1] 5 0 5 0.5
+param XBR_EDGE_STR_P2 [Xbr - Edge Strength p2] 5 0 5 0.5
+param SCANLINE_SINE_COMP_A [Scanline Sine Comp A] 0 0 0.1 0.01
+param SCANLINE_SINE_COMP_B [Scanline Sine Comp B] 0.15 0 1 0.05
+
+Execution plan:
+	0 input history
+	5 shared RTs
+	1 RTs transitioned after final pass
+	8 RTs:
+		0: 1*input (shared)
+		1: 1*input (shared)
+		2: 1*input (shared)
+		3: 4*input (shared)
+		4: 4*input (shared)
+		5: 2*input for pass 9
+		6: 2*input for pass 10
+		7: 2*input for pass 11
+	Pass  0:
+		RT: 0
+		No read transitions
+	Pass  1: RT: 1
+	Pass  2: RT: 2
+	Pass  3: RT: 1
+	Pass  4: RT: 2
+	Pass  5: RT: 1
+	Pass  6: RT: 2
+	Pass  7: RT: 1
+	Pass  8: RT: 0
+	Pass  9: RT: 5
+	Pass 10: RT: 6
+	Pass 11: RT: 7
+	Pass 12: RT: 3
+	Pass 13: RT: 4
+	Pass 14: RT: 3
+	Pass 15: RT: 4

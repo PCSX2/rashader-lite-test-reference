@@ -1,0 +1,291 @@
+5 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	mipmapped
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	name:    avglum_pass
+	wrap:    mirrored_repeat
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+		FS 3: Pass 1 Output History 1 linear mirrored_repeat
+pass 2:
+	name:    ambi_temporal_pass
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (92 bytes, VS FS):
+		MVP
+		User Parameter AMBI_STRETCH
+		User Parameter AMBI_INT_OFFSET (VS)
+		User Parameter AMBI_FALLOFF (FS)
+		User Parameter AMBI_POWER (VS)
+		User Parameter AMBI_GAMMA (FS)
+		User Parameter AMBI_STEPS (FS)
+	Push (112 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		FrameCount
+		FinalViewportSize
+	Bound Textures:
+		FS 1: Pass 2 Output History 1 linear clamp_to_border
+		FS 2: Pass 1 Output linear clamp_to_border
+		FS 3: Pass 1 Output History 1 linear mirrored_repeat
+		FS 4: Pass 1 Output linear clamp_to_border
+pass 3:
+	name:    OriginalFake
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (360 bytes, VS FS):
+		MVP
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		Rotation
+		User Parameter all_zoom
+		User Parameter fr_zoom
+		User Parameter fr_aspect_x
+		User Parameter fr_aspect_y
+		User Parameter fr_center_x
+		User Parameter fr_center_y
+		User Parameter fr_i_scaling
+		User Parameter fr_i_scaling_fac
+		User Parameter h_shape
+		User Parameter h_radius
+		User Parameter h_cornersize
+		User Parameter h_cornersmooth
+		User Parameter h_overscan_x
+		User Parameter h_overscan_y
+		User Parameter h_x_tilt
+		User Parameter h_y_tilt
+		User Parameter h_angle_x
+		User Parameter h_angle_y
+		User Parameter h_curvature
+		User Parameter bz_shine_enable (FS)
+		User Parameter bz_shine (FS)
+		User Parameter bz_shine_size
+		User Parameter bz_ambient_enable (FS)
+		User Parameter bz_ambient (FS)
+		User Parameter bz_ambient_size
+		User Parameter bz_blur_iter (FS)
+		User Parameter bz_ref_str (FS)
+		User Parameter bz_lights (FS)
+		User Parameter bz_outer_transparent (FS)
+		User Parameter bz_transparent (FS)
+		User Parameter bz_inner_bezel_x
+		User Parameter bz_inner_bezel_y
+		User Parameter bz_middle_bezel_x
+		User Parameter bz_middle_bezel_y
+		User Parameter bz_outer_bezel_x
+		User Parameter bz_outer_bezel_y
+		User Parameter bz_outer_curve
+		User Parameter bz_curve_radius
+		User Parameter bz_inner_curve (FS)
+		User Parameter bz_in_curve_radius
+		User Parameter bz_ref_dist (FS)
+		User Parameter bz_radius (FS)
+		User Parameter bz_center_x
+		User Parameter bz_center_y
+		User Parameter bz_red
+		User Parameter bz_green
+		User Parameter bz_blue
+		User Parameter bz_ang (FS)
+		User Parameter bz_pos (FS)
+		User Parameter border_scale (VS)
+		User Parameter border_center_x
+		User Parameter border_center_y
+		User Parameter border_mirror_y (VS)
+		User Parameter border_allow_rot (VS)
+		User Parameter ub_border_top (FS)
+		User Parameter border_alpha (FS)
+		User Parameter black_baoc (FS)
+		User Parameter border_weight (FS)
+		User Parameter border_dimming (FS)
+		User Parameter layer2_dimming (FS)
+	Push (56 bytes, VS FS):
+		User Parameter CN_VSCANLINES
+		User Parameter CN_BEAM_MIN_WIDTH (FS)
+		User Parameter CN_BEAM_MAX_WIDTH (FS)
+		User Parameter CN_SCAN_SIZE
+		User Parameter CN_BRIGHTBOOST (FS)
+		User Parameter CN_VIG_TOGGLE (FS)
+		User Parameter CN_VIG_BASE (FS)
+		User Parameter CN_VIG_EXP (FS)
+		User Parameter CN_PHOSPHOR_LAYOUT (FS)
+		User Parameter CN_MASK_STRENGTH (FS)
+		User Parameter CN_MONITOR_SUBPIXELS (FS)
+		User Parameter CN_InputGamma (FS)
+		User Parameter CN_OutputGamma (FS)
+		User Parameter CN_MaskGamma (FS)
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+		FS 3: User Texture 0 (BORDER) linear clamp_to_border
+		FS 4: User Texture 1 (LAYER2) linear clamp_to_border
+		FS 5: Pass 2 Output nearest clamp_to_border
+2 textures
+tex 0:
+	name:   BORDER
+	path:   bezel/uborder/textures/borders/default.jpg
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   LAYER2
+	path:   bezel/uborder/textures/borders/default_layer2.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+93 parameters (92 declared)
+param LABEL3 [Koko-Ambi] 1 1 1 1 (unused)
+param AMBI_STEPS [        Slowness] 20 5 1000 5
+param AMBI_INT_OFFSET [        Led internalness] 0 -1 1 0.01
+param AMBI_POWER [        Led power] 0.4 0 100 0.05
+param AMBI_FALLOFF [        Light Falloff] 0.4 0.1 3 0.01
+param AMBI_STRETCH [        Widen lights] 0 0 1 0.01
+param AMBI_GAMMA [        Output Gamma] 1.3 0.1 8 0.1
+param ubo_nonono [[ UBORDER USER PARAMS ]] 1 0 1 1 (unused)
+param frame_nonono [FRAME:] 0 0 1 1 (unused)
+param fr_aspect_x [    Set Aspect Ratio Numerator] 8 1 32 0.02
+param fr_aspect_y [    Set Aspect Ratio Denominator] 6 1 32 0.02
+param fr_zoom [    Zoom %] 50 2 200 0.1 = 37.8
+param fr_i_scaling [    Use Integer Scaling for Y] 0 0 1 1
+param fr_i_scaling_fac [    Integer Scaling Factor [ - / + ]] 0 -20 1 1 = 0
+param fr_center_x [    Center X] 0 -200 200 0.1
+param fr_center_y [    Center Y] 0 -200 200 0.1
+param all_nonono [ALL:] 0 0 1 1 (unused)
+param all_zoom [    Zoom %] 100 20 200 1
+param bz_nonono [BEZEL:] 0 0 1 1 (unused)
+param bz_lights [    Lights  [ OUT | ON ]] 1 0 1 1
+param bz_shine_enable [    Shine   [ OFF | ON ]] 1 0 1 1
+param bz_ambient_enable [    Ambient [ OFF | ON ]] 1 0 1 1
+param bz_blur_iter [    Reflection Quality/Performance] 5 5 32 1
+param bz_ref_str [    Reflection Strength] 0.25 0 1 0.01 = 0.35
+param bz_inner_bezel_x [    Bezel Inner Width] 0.1 0 1 0.001 = 0
+param bz_inner_bezel_y [    Bezel Inner Height] 0.1 0 1 0.001 = 0
+param bz_middle_bezel_x [    Bezel Middle Width] 0.2 0 1 0.001 = 0.06
+param bz_middle_bezel_y [    Bezel Middle Height] 0.2 0 1 0.001 = 0.037
+param bz_outer_bezel_x [    Bezel Outer Width] 0.3 0 1 0.001 = 0
+param bz_outer_bezel_y [    Bezel Outer Height] 0.3 0 1 0.001 = 0
+param bz_transparent [    Bezel Transparent [ OFF | ON ]] 0 0 1 1
+param bz_outer_transparent [    Bezel Outer Transparent [ OFF | ON ]] 0 0 1 1
+param bz_outer_curve [    Bezel Outer Curvature [ OFF | ON ]] 0 0 1 1
+param bz_curve_radius [    Bezel Curvature Modifier] 0 -10 10 0.1
+param bz_radius [    Bezel Corner Radius] 0.05 0.005 1 0.01 = 0.015
+param bz_inner_curve [    Bezel Inner Curvature [ OFF | ON ]] 1 0 1 1
+param bz_in_curve_radius [    Bezel Inner Curvature Modifier] 0 -10 10 0.1
+param bz_center_x [    Bezel Center X] 0 -200 200 0.1
+param bz_center_y [    Bezel Center Y] 0 -200 200 0.1
+param bz_red [    Bezel Color - Red] 128 0 255 1 = 50
+param bz_green [    Bezel Color - Green] 128 0 255 1 = 50
+param bz_blue [    Bezel Color - Blue] 128 0 255 1 = 50
+param bz_ref_dist [    Reflection Distance] 0 -0.6 0.6 0.001
+param bz_shine [    Shine Intensity] 0.25 0 1 0.01 = 0.1
+param bz_shine_size [    Shine Size] 0.75 0 1 0.01 = 0.9
+param bz_ambient [    Ambient Intensity] 0.15 0 1 0.01 = 0.1
+param bz_ambient_size [    Ambient Size] 0.85 0 1 0.01 = 0.9
+param bz_ang [    Inflec. Point Angle] 1 0 20 0.01
+param bz_pos [    Inflec. Point Position] 0 -20 20 0.002
+param border_nonono [BORDER:] 0 0 1 1 (unused)
+param ub_border_top [    On top: [ Frame | Border ]] 0 0 1 1
+param border_scale [    Border Scale] 1 0.5 5 0.002
+param border_center_x [    Border Center X] 0 -0.5 0.5 0.001
+param border_center_y [    Border Center Y] 0 -0.5 0.5 0.001
+param border_mirror_y [    Border Mirrored] 0 0 1 1
+param border_allow_rot [    Border Rotation [ 0 <--> 270 ]] 0 0 3 1
+param border_alpha [    Border Alpha Over Content (BAOC)] 0 0 1 0.01
+param black_baoc [    (BAOC) Emphasis on Content] 0 0 1 1
+param border_weight [    Border to Ambient-Light Weight] 0.5 0 1 0.05
+param border_dimming [    Border Dimming (Lights OUT)] 0.5 0 1 0.05
+param layer2_dimming [    Layer2 Dimming (Lights OUT)] 0.5 0 1 0.05
+param h_nonono [CURVATURE:] 1 0 1 1 (unused)
+param h_curvature [    Curvature Toggle] 1 0 1 1
+param h_shape [    Shape [ Sphere | Cylinder ]] 0 0 1 1
+param h_radius [    Curvature Radius] 4 1.8 10 0.1
+param h_cornersize [    Corner Size] 0.05 0.01 1 0.01 = 0.02
+param h_cornersmooth [    Corner Smoothness] 0.5 0.1 1 0.1
+param h_x_tilt [    Horizontal Tilt] 0 -0.5 0.5 0.01
+param h_y_tilt [    Vertical Tilt] 0 -0.5 0.5 0.01
+param h_angle_x [    Position X] 0 -1 1 0.001
+param h_angle_y [    Position Y] 0 -1 1 0.001
+param h_overscan_x [    Overscan X%] 100 20 200 0.2
+param h_overscan_y [    Overscan Y%] 100 20 200 0.2
+param NO_NONONO [ ] 0 0 0 1 (unused)
+param CN_NONONO [** CRT-NOBODY **] 0 0 0 1 (unused)
+param col_nonono [COLOR SETTINGS:] 0 0 0 1 (unused)
+param CN_InputGamma [    Input Gamma] 2.4 0 4 0.1
+param CN_OutputGamma [    Output Gamma] 2.2 0 3 0.1
+param CN_BRIGHTBOOST [    Brightness Boost] 1 0.5 1.5 0.01
+param CN_VIG_TOGGLE [    Vignette Toggle] 0 0 1 1 = 1
+param CN_VIG_BASE [        Vignette Range] 32 2 100 2
+param CN_VIG_EXP [        Vignette Strength] 0.32 0 2 0.02 = 0.32
+param scan_nonono [SCANLINES SETTINGS:] 0 0 0 1 (unused)
+param CN_BEAM_MIN_WIDTH [    Min Beam Width] 0.8 0 1 0.01
+param CN_BEAM_MAX_WIDTH [    Max Beam Width] 1 0 1 0.01
+param CN_SCAN_SIZE [    Scanlines Thickness] 0.86 0 1 0.01 = 0.86
+param CN_VSCANLINES [    Orientation [ HORIZONTAL, VERTICAL ]] 0 0 1 1
+param msk_nonono [MASK SETTINGS:] 0 0 0 1 (unused)
+param CN_PHOSPHOR_LAYOUT [    Mask [1-6 APERT, 7-10 DOT, 11-14 SLOT, 15-17 LOTTES]] 1 0 17 1
+param CN_MASK_STRENGTH [    Mask Strength] 1 0 1 0.02 = 1
+param CN_MaskGamma [    Mask Gamma] 2.4 1 5 0.1
+param CN_MONITOR_SUBPIXELS [    Monitor Subpixels Layout [ RGB, BGR ]] 0 0 1 1
+param mixfactor [] 0 0 0 0 = 0.98 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	6 RTs:
+		0: 1*input mipmapped for pass 0
+		1: 1*input for pass 3
+		2: 1*input for pass 1
+		3: 1*input for pass 1
+		4: 1*input R16G16B16A16_SFLOAT for pass 2
+		5: 1*input R16G16B16A16_SFLOAT for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 2-3
+	Pass 2:
+		RT: 4-5
+		Write transition pass 2-3
+	Pass 3:
+		RT: 1
+		No read transitions
+		No write transitions
+	Pass 4:
+		RT: Output Framebuffer
+		Read transition pass 2-3
+		No write transitions

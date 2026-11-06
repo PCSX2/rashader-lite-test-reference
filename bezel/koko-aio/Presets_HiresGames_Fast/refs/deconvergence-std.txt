@@ -1,0 +1,16 @@
+ERROR: Chain not OK
+0 passes
+0 textures
+6 parameters
+param DECON_RX [] 0 0 0 0 = 0 (unused)
+param DECON_RY [] 0 0 0 0 = -0.8 (unused)
+param DECON_GX [] 0 0 0 0 = 0.5 (unused)
+param DECON_GY [] 0 0 0 0 = 0 (unused)
+param DECON_BX [] 0 0 0 0 = 0 (unused)
+param DECON_BY [] 0 0 0 0 = 0.8 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	0 RTs transitioned after final pass
+	0 RTs:

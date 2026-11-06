@@ -1,0 +1,215 @@
+3 passes
+pass 0:
+	name:    SourceSDR
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (120 bytes, VS):
+		MVP
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Push (68 bytes, FS):
+		User Parameter hcrt_hdr (unused)
+		User Parameter hcrt_colour_space (unused)
+		User Parameter hcrt_max_nits (unused)
+		User Parameter hcrt_paper_white_nits (unused)
+		User Parameter hcrt_lcd_resolution (unused)
+		User Parameter hcrt_lcd_subpixel (unused)
+		User Parameter hcrt_colour_system
+		User Parameter hcrt_phosphor_set
+		User Parameter hcrt_content_gamut (unused)
+		User Parameter hcrt_white_temperature_D65
+		User Parameter hcrt_white_temperature_D93
+		User Parameter hcrt_brightness
+		User Parameter hcrt_contrast
+		User Parameter hcrt_saturation
+		User Parameter hcrt_gamma_in
+		User Parameter hcrt_gamma_cutoff (unused)
+		User Parameter hcrt_colour_accurate (unused)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    SourceHDR
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (128 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Push (20 bytes, FS):
+		User Parameter hcrt_hdr
+		User Parameter hcrt_max_nits
+		User Parameter hcrt_paper_white_nits
+		User Parameter hcrt_content_gamut (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  A2B10G10R10_UNORM_PACK32
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (168 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter ntsc_pseudo (FS)
+		User Parameter hcrt_r709_gamma_out (FS)
+		User Parameter hcrt_srgb_gamma_out (FS)
+		User Parameter hcrt_p3_gamma_out (FS)
+		User Parameter hcrt_r709_gamma_cutoff (FS)
+		User Parameter hcrt_srgb_gamma_cutoff (FS)
+		User Parameter hcrt_scanline_multi (FS)
+		User Parameter hcrt_h_size (FS)
+		User Parameter hcrt_v_size (FS)
+		User Parameter hcrt_h_cent (FS)
+		User Parameter hcrt_v_cent (FS)
+	Push (128 bytes, FS):
+		User Parameter hcrt_hdr
+		User Parameter hcrt_colour_space
+		User Parameter hcrt_max_nits (unused)
+		User Parameter hcrt_paper_white_nits
+		User Parameter hcrt_content_gamut
+		User Parameter hcrt_lcd_resolution
+		User Parameter hcrt_lcd_subpixel
+		User Parameter hcrt_red_vertical_convergence
+		User Parameter hcrt_green_vertical_convergence
+		User Parameter hcrt_blue_vertical_convergence
+		User Parameter hcrt_red_horizontal_convergence
+		User Parameter hcrt_green_horizontal_convergence
+		User Parameter hcrt_blue_horizontal_convergence
+		User Parameter hcrt_bloom_strength
+		User Parameter hcrt_crt_screen_type
+		User Parameter hcrt_crt_resolution
+		User Parameter hcrt_red_scanline_min
+		User Parameter hcrt_red_scanline_max
+		User Parameter hcrt_red_scanline_attack
+		User Parameter hcrt_green_scanline_min
+		User Parameter hcrt_green_scanline_max
+		User Parameter hcrt_green_scanline_attack
+		User Parameter hcrt_blue_scanline_min
+		User Parameter hcrt_blue_scanline_max
+		User Parameter hcrt_blue_scanline_attack
+		User Parameter hcrt_red_beam_sharpness
+		User Parameter hcrt_red_beam_attack
+		User Parameter hcrt_green_beam_sharpness
+		User Parameter hcrt_green_beam_attack
+		User Parameter hcrt_blue_beam_sharpness
+		User Parameter hcrt_blue_beam_attack
+	Bound Textures:
+		FS 3: Pass 1 Output nearest clamp_to_border
+0 textures
+88 parameters (86 declared)
+param hcrt_title [CRT ADAMANT] 0 0 0.0001 0.0001 (unused)
+param hcrt_space1 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_user_settings [YOUR DISPLAY'S SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_hdr [    SDR | HDR] 1 0 1 1 = 1
+param hcrt_lcd_resolution [    Display Resolution: 1080p | 4K | 8K] 1 0 2 1 = 1
+param hcrt_lcd_subpixel [    Native Subpixel Layout: RGB | RWBG | BGR | BWRG] 0 0 3 1 = 1
+param hcrt_space2 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_hdr_settings [HDR SETTINGS] 0 0 0.0001 0.0001 (unused)
+param hcrt_max_nits [    HDR: Peak Luminance] 1000 0 10000 10 = 614
+param hcrt_paper_white_nits [    HDR: Paper White Luminance] 200 0 10000 10 = 614
+param hcrt_content_gamut [    HDR: Content Color Gamut] 17 0 27 1 = 17
+param gamutsupport1 [       0:CBS1951 | 1:1953 | 2:1953RP | 3:1961RP | 4:1964] 0 0 0.0001 0.0001 (unused)
+param gamutsupport2 [       5:PAL | 6:Rec601 | 7:P22-J | 8:1970sRP] 0 0 0.0001 0.0001 (unused)
+param gamutsupport3 [       9:1980sRP | 10:AppleRGB | 11:PhilipsPC | 12:P22-80] 0 0 0.0001 0.0001 (unused)
+param gamutsupport4 [       13:P22-90 | 14:RPTV | 15:GBA | 16:PSP | 17:Rec709] 0 0 0.0001 0.0001 (unused)
+param gamutsupport5 [       18:AdobeRGB | 19:DSLite | 20:OGiPhone(PH) | 21:PSP3K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport6 [       22:DisplayP3 | 23:AMOLED(PH) | 24:PSV(PH) | 25:PSV2K(PH)] 0 0 0.0001 0.0001 (unused)
+param gamutsupport7 [       26:Ex709 | 27:Rec2020] 0 0 0.0001 0.0001 (unused)
+param gamutsupport8 [    ] 0 0 0.0001 0.0001 (unused)
+param gamutsupport9 [       This setting should be used in place of the] 0 0 0.0001 0.0001 (unused)
+param gamutsupport10 [       Colour System and Phosphors options when in HDR.] 0 0 0.0001 0.0001 (unused)
+param gamutsupport11 [       Leave Colour System at r709 and Phosphors at NONE] 0 0 0.0001 0.0001 (unused)
+param hcrt_space3 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_developer_settings [CRT SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_crt_screen_type [    Screen Type: APERTURE GRILLE | SHADOW MASK | SLOT MASK] 0 0 2 1 = 2
+param hcrt_crt_resolution [    Resolution: 300TVL | 600TVL | 800TVL | 1000TVL] 1 0 3 1 = 1
+param hcrt_scanline_multi [    Scanline Multiplier/Divisor] 1 -16 3 1
+param scanline_multi1 [       1: 1x | 2: 2x | 3: Auto 2x | 4: 1/2 | 5: 1/3 | 6: 1/4] 0 0 0.0001 0.0001 (unused)
+param scanline_multi2 [       7: 1/5 | 8: 1/6 | 9: 1/7 | 10: 1/8 | 11: 1/9 | 12: 1/10] 0 0 0.0001 0.0001 (unused)
+param scanline_multi3 [       13: 1/11 | 14: 1/12 | 15: 1/13 | 16: 1/14 | 17: 1/15] 0 0 0.0001 0.0001 (unused)
+param scanline_multi4 [       18: 1/16] 0 0 0.0001 0.0001 (unused)
+param hcrt_white_temperature_D65 [    D65 White Temperature (Kelvin)] 6504 0 18500 100 = 6504
+param hcrt_white_temperature_D93 [    D93 White Temperature (Kelvin)] 9305 0 18500 100 = 6504
+param hcrt_brightness [    Brightness] 0 -1 1 0.01 = 0
+param hcrt_contrast [    Contrast] 0 -1 1 0.01 = 0
+param hcrt_saturation [    Saturation] 0 -1 1 0.01 = 0
+param hcrt_gamma_in [    Gamma] 2.22 1 5 0.01 = 2.4
+param hcrt_gamma_cutoff [    Inverse Gamma Cutoff (x1000)] 1 0 100 1 = 81
+param hcrt_space4 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_developer_settings0 [    VERTICAL SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_v_size [        Vertical Size] 1 0.8 1.2 0.01
+param hcrt_v_cent [        Vertical Center] 0 -200 200 1
+param hcrt_red_vertical_convergence [        Red Vertical Deconvergence] 0 -10 10 0.01
+param hcrt_green_vertical_convergence [        Green Vertical Deconvergence] 0 -10 10 0.01
+param hcrt_blue_vertical_convergence [        Blue Vertical Deconvergence] 0 -10 10 0.01
+param hcrt_red_scanline_min [        Red Scanline Min] 0.5 0 2 0.01 = 0.98
+param hcrt_red_scanline_max [        Red Scanline Max] 1 0 2 0.01 = 1.33
+param hcrt_red_scanline_attack [        Red Scanline Attack] 0.2 0 1 0.01 = 0.2
+param hcrt_green_scanline_min [        Green Scanline Min] 0.5 0 2 0.01 = 0.98
+param hcrt_green_scanline_max [        Green Scanline Max] 1 0 2 0.01 = 1.33
+param hcrt_green_scanline_attack [        Green Scanline Attack] 0.2 0 1 0.01 = 0.2
+param hcrt_blue_scanline_min [        Blue Scanline Min] 0.5 0 2 0.01 = 0.98
+param hcrt_blue_scanline_max [        Blue Scanline Max] 1 0 2 0.01 = 1.33
+param hcrt_blue_scanline_attack [        Blue Scanline Attack] 0.2 0 1 0.01 = 0.2
+param hcrt_space5 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_developer_settings1 [    HORIZONTAL SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_h_size [        Horizontal Size] 1 0.8 1.2 0.01
+param hcrt_h_cent [        Horizontal Center] 0 -200 200 1
+param hcrt_red_horizontal_convergence [        Red Horizontal Deconvergence] 0 -10 10 0.01
+param hcrt_green_horizontal_convergence [        Green Horizontal Deconvergence] 0 -10 10 0.01
+param hcrt_blue_horizontal_convergence [        Blue Horizontal Deconvergence] 0 -10 10 0.01
+param hcrt_red_beam_sharpness [        Red Beam Sharpness] 1.75 0 5 0.05 = 1.75
+param hcrt_red_beam_attack [        Red Beam Attack] 0.5 0 2 0.01 = 0.5
+param hcrt_green_beam_sharpness [        Green Beam Sharpness] 1.75 0 5 0.05 = 1.75
+param hcrt_green_beam_attack [        Green Beam Attack] 0.5 0 2 0.01 = 0.5
+param hcrt_blue_beam_sharpness [        Blue Beam Sharpness] 1.75 0 5 0.05 = 1.75
+param hcrt_blue_beam_attack [        Blue Beam Attack] 0.5 0 2 0.01 = 0.5
+param hcrt_space6 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_legacy_settings [LEGACY/SUPPORT SETTINGS:] 0 0 0.0001 0.0001 (unused)
+param hcrt_support1 [    Default white points for the different colour systems:] 0 0 0.0001 0.0001 (unused)
+param hcrt_support2 [    709: D65, PAL: D65, NTSC-U: D65, NTSC-J: D93] 0 0 0.0001 0.0001 (unused)
+param hcrt_space7 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_colour_system [    Colour System: r709 | PAL | NTSC-U | NTSC-J] 2 0 3 1 = 0
+param hcrt_phosphor_set [    Phosphors: NONE | P22-J | P22-80 | P22-90 | RPTV | 1953] 0 0 5 1 = 0
+param hcrt_bloom_strength [    Bloom Strength] 0 0 1 0.01
+param ntsc_pseudo [          Downsample Pseudo Hi-Res] 1 1 3 1 = 2
+param hcrt_space8 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_sdr_mode_settings [SDR MODE SETTINGS] 0 0 0.0001 0.0001 (unused)
+param hcrt_support3 [    These settings only apply when HDR is turned off] 0 0 0.0001 0.0001 (unused)
+param hcrt_space9 [ ] 0 0 0.0001 0.0001 (unused)
+param hcrt_colour_space [    Display's Colour Space: r709 | sRGB | DCI-P3] 1 0 2 1 = 0
+param hcrt_r709_gamma_out [    r709 Gamma] 2.22 1 5 0.01
+param hcrt_srgb_gamma_out [    sRGB Gamma] 2.4 1 5 0.01
+param hcrt_p3_gamma_out [    DCI-P3 Gamma] 2.6 1 5 0.01
+param hcrt_r709_gamma_cutoff [    r709 Gamma Cutoff (x1000)] 1 0 100 1 = 18
+param hcrt_srgb_gamma_cutoff [    sRGB Gamma Cutoff (x1000)] 1 0 100 1 = 31
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+param hcrt_colour_accurate [] 0 0 0 0 = 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input R16G16B16A16_SFLOAT for pass 0
+		1: 1*input R16G16B16A16_SFLOAT for pass 1
+		2: 1*input A2B10G10R10_UNORM_PACK32 for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2

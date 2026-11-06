@@ -1,0 +1,44 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (88 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		CurrentSubFrame
+		TotalSubFrames
+		User Parameter bfi_mode
+		User Parameter bfidummy0 (unused)
+		User Parameter bfidummy1 (unused)
+		User Parameter bfidummy2 (unused)
+		User Parameter bfidummy3 (unused)
+		User Parameter bfidummy4 (unused)
+		User Parameter bfidummy5 (unused)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+7 declared parameters
+param bfi_mode [Sub-Frame BFI Mode] 0 0 5 1
+param bfidummy0 [|| Mode 0 -> Disable BFI] 1e-05 1e-05 1e-05 1e-05
+param bfidummy1 [|| Mode 1 -> Cycle on each sub-frame] 1e-05 1e-05 1e-05 1e-05
+param bfidummy2 [|| Mode 2 -> Show only the first sub-frame] 1e-05 1e-05 1e-05 1e-05
+param bfidummy3 [|| Mode 3 -> Show all but the last sub-frame] 1e-05 1e-05 1e-05 1e-05
+param bfidummy4 [|| Mode 4 -> Fade out] 1e-05 1e-05 1e-05 1e-05
+param bfidummy5 [|| Mode 5 -> Half blank] 1e-05 1e-05 1e-05 1e-05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

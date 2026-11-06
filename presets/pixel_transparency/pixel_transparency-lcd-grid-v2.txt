@@ -1,0 +1,267 @@
+5 passes
+pass 0:
+	name:    PixelShadowCache
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  false
+	scale x: input 3.1
+	scale y: input 1.1
+	UBO @ 0 (156 bytes, VS FS):
+		MVP
+		Input Size
+		FinalViewportSize
+		Gyroscope
+		Accelerometer
+		AccelerometerRest
+		User Parameter PT_BRIGHTNESS_MODE (FS)
+		User Parameter PT_SHADOW_EDGE_ENABLE (FS)
+		User Parameter PT_SHADOW_FAST_BLUR (FS)
+		User Parameter PT_SHADOW_BLUR
+	Push (48 bytes, VS FS):
+		Pass 0 Output Size
+		User Parameter PT_ACCEL_ENABLE (VS)
+		User Parameter PT_ACCEL_SENSITIVITY (VS)
+		User Parameter PT_SHADOW_MOTION (VS)
+		User Parameter PT_SHADOW_MAX_OFFSET (VS)
+		User Parameter PT_SHADOW_MOTION_X (VS)
+		User Parameter PT_SHADOW_MOTION_Y (VS)
+		User Parameter PT_SHADOW_OFFSET_X (VS)
+		User Parameter PT_SHADOW_OFFSET_Y (VS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    PTIntegratedX
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  false
+	scale x: viewport 1
+	scale y: absolute 2
+	UBO @ 0 (160 bytes, VS FS):
+		MVP
+		Input Size
+		FinalViewportSize
+		User Parameter PT_GRID (unused)
+		User Parameter RSUBPIX_R (unused)
+		User Parameter RSUBPIX_G (unused)
+		User Parameter RSUBPIX_B (unused)
+		User Parameter GSUBPIX_R (unused)
+		User Parameter GSUBPIX_G (unused)
+		User Parameter GSUBPIX_B (unused)
+		User Parameter BSUBPIX_R (unused)
+		User Parameter BSUBPIX_G (unused)
+		User Parameter BSUBPIX_B (unused)
+		User Parameter gain (unused)
+		User Parameter gamma (unused)
+		User Parameter blacklevel (unused)
+		User Parameter ambient (unused)
+		User Parameter BGR (FS)
+		User Parameter PT_GRID_BRIGHTNESS (unused)
+pass 2:
+	name:    PTIntegratedY
+	wrap:    clamp_to_border
+	format:  R32G32B32A32_SFLOAT
+	linear:  false
+	scale x: absolute 1
+	scale y: viewport 1
+	UBO @ 0 (160 bytes, VS FS):
+		MVP
+		Input Size
+		FinalViewportSize
+		User Parameter PT_GRID (unused)
+		User Parameter RSUBPIX_R (unused)
+		User Parameter RSUBPIX_G (unused)
+		User Parameter RSUBPIX_B (unused)
+		User Parameter GSUBPIX_R (unused)
+		User Parameter GSUBPIX_G (unused)
+		User Parameter GSUBPIX_B (unused)
+		User Parameter BSUBPIX_R (unused)
+		User Parameter BSUBPIX_G (unused)
+		User Parameter BSUBPIX_B (unused)
+		User Parameter gain (unused)
+		User Parameter gamma (unused)
+		User Parameter blacklevel (unused)
+		User Parameter ambient (unused)
+		User Parameter BGR (unused)
+		User Parameter PT_GRID_BRIGHTNESS (unused)
+pass 3:
+	name:    LCDInput
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (144 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter PT_GRID (FS)
+		User Parameter RSUBPIX_R (VS)
+		User Parameter RSUBPIX_G (VS)
+		User Parameter RSUBPIX_B (VS)
+		User Parameter GSUBPIX_R (VS)
+		User Parameter GSUBPIX_G (VS)
+		User Parameter GSUBPIX_B (VS)
+		User Parameter BSUBPIX_R (VS)
+		User Parameter BSUBPIX_G (VS)
+		User Parameter BSUBPIX_B (VS)
+		User Parameter gain (FS)
+		User Parameter gamma (FS)
+		User Parameter blacklevel (FS)
+		User Parameter ambient (FS)
+		User Parameter BGR (unused)
+		User Parameter PT_GRID_BRIGHTNESS
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 6: Pass 1 Output nearest clamp_to_border
+		FS 7: Pass 2 Output nearest clamp_to_border
+pass 4:
+	name:    Pixel_Transparency
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (244 bytes, VS FS):
+		MVP
+		Input Size
+		User Parameter PT_GRID (FS)
+		User Parameter RSUBPIX_R (VS)
+		User Parameter RSUBPIX_G (VS)
+		User Parameter RSUBPIX_B (VS)
+		User Parameter GSUBPIX_R (VS)
+		User Parameter GSUBPIX_G (VS)
+		User Parameter GSUBPIX_B (VS)
+		User Parameter BSUBPIX_R (VS)
+		User Parameter BSUBPIX_G (VS)
+		User Parameter BSUBPIX_B (VS)
+		User Parameter gain (FS)
+		User Parameter gamma (FS)
+		User Parameter blacklevel (FS)
+		User Parameter ambient (FS)
+		User Parameter BGR (unused)
+		User Parameter PT_GRID_BRIGHTNESS
+		Gyroscope
+		Accelerometer
+		AccelerometerRest
+		User Parameter PT_HIDE_CONTENT (FS)
+		User Parameter PT_PALETTE
+		User Parameter PT_PALETTE_INTENSITY (FS)
+		User Parameter PT_BACKING_BRIGHTNESS (FS)
+		User Parameter PT_POLARIZER (FS)
+		User Parameter PT_POLARIZER_TINT
+		User Parameter PT_SATURATION (FS)
+		User Parameter PT_HIGHLIGHTS (FS)
+		User Parameter PT_WHITE_BOOST (FS)
+		User Parameter PT_WHITE_TRANSPARENCY (FS)
+		User Parameter PT_GRID_COLOR_MIX (FS)
+		User Parameter PT_GRID_WHITE_MIX (FS)
+		User Parameter PT_PAPER_NOISE_FAST (FS)
+		User Parameter PT_SHADOW_EDGE_ENABLE (unused)
+	Push (104 bytes, VS FS):
+		Pass 3 Output Size
+		Pass 4 Output Size
+		User Parameter PT_ACCEL_ENABLE (VS)
+		User Parameter PT_ACCEL_SENSITIVITY (VS)
+		User Parameter PT_SHADOW_MOTION (VS)
+		User Parameter PT_SHADOW_MAX_OFFSET (VS)
+		User Parameter PT_SHADOW_MOTION_X (VS)
+		User Parameter PT_SHADOW_MOTION_Y (VS)
+		User Parameter PT_SHADOW_OFFSET_X (VS)
+		User Parameter PT_SHADOW_OFFSET_Y (VS)
+		User Parameter PT_ENABLE (FS)
+		User Parameter PT_BRIGHTNESS_MODE (FS)
+		User Parameter PT_SHADOW_ENABLE (FS)
+		User Parameter PT_SHADOW_BLUR (VS)
+		User Parameter PT_SHADOW_OPACITY (FS)
+		User Parameter PT_THRESHOLD (FS)
+		User Parameter PT_SHADOW_FAST_BLUR (unused)
+		User Parameter PT_PIXEL_MODE (FS)
+		User Parameter PT_BASE_ALPHA (FS)
+		User Parameter PT_DEFER_DITHER (FS)
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+		FS 3: Input nearest clamp_to_border
+		FS 4: Pass 0 Output nearest clamp_to_border
+		FS 6: Pass 1 Output nearest clamp_to_border
+		FS 7: Pass 2 Output nearest clamp_to_border
+0 textures
+52 declared parameters
+param PT_ENABLE [=== Pixel Transparency v3.0 === (OFF/ON)] 1 0 1 1
+param PT_HIDE_CONTENT [ *  More grid styles in presets/pixel_transparency/] 0 0 2 1
+param PT_DEFER_DITHER [ *  Turn ON Core > Color Correction & Interframe Blending] 0 0 1 1
+param NOTE3 [ *  Motion enabled on latest RetroArch nightly build.] 0 0 1 1 (unused)
+param SECTION1 [== COLOR ==] 0 0 1 1 (unused)
+param PT_PALETTE [      ↳ Backing tint (0=OFF, 1/2=Warm, 3/4=Neutral)] 3 0 4 1 = 1
+param PT_PALETTE_INTENSITY [          ↳ Intensity] 1 0 2 0.05
+param PT_BACKING_BRIGHTNESS [          ↳ Brightness] 0.48 0.2 0.65 0.01
+param PT_POLARIZER [      ↳ Front polarizer tint (OFF/ON)] 1 0 1 1 = 0
+param PT_POLARIZER_TINT [          ↳ Intensity] 1 0 2 0.05
+param PT_SATURATION [      ↳ Color saturation] 1 0.5 1.5 0.05
+param PT_HIGHLIGHTS [      ↳ Pixel brightness (0=OFF, -Dim / +Bright)] 0.05 -1 1 0.01 = 0
+param SECTION2 [== TRANSPARENCY ==] 0 0 1 1 (unused)
+param PT_PIXEL_MODE [      ↳ Transparent pixels (0=White only, 1=Bright, 2=All)] 1 0 2 1
+param PT_BASE_ALPHA [          ↳ Transparency amount] 0.2 0 1 0.01
+param PT_THRESHOLD [      ↳ White pixel detection threshold] 0.9 0 1 0.01
+param PT_WHITE_BOOST [      ↳ Boost white pixel transparency (OFF/ON)] 0 0 1 1
+param PT_WHITE_TRANSPARENCY [          ↳ Boost amount] 0.5 0 1 0.01
+param PT_BRIGHTNESS_MODE [      ↳ Brightness mode (Simple / Natural)] 1 0 1 1
+param PT_SHADOW_ENABLE [== SHADOWS == (OFF/ON)] 1 0 1 1
+param PT_SHADOW_EDGE_ENABLE [      ↳ Screen edge shadow (OFF/ON)] 1 0 1 1
+param PT_SHADOW_MOTION [      ↳ Motion (OFF/ON) ] 1 0 1 1
+param PT_SHADOW_MAX_OFFSET [          ↳ Max offset] 2 0 30 0.5
+param PT_SHADOW_MOTION_X [          ↳ Neutral X] 2 -30 30 0.5
+param PT_SHADOW_MOTION_Y [          ↳ Neutral Y] 2 -30 30 0.5
+param PT_SHADOW_OFFSET_X [      ↳ X offset] 3 -30 30 0.5
+param PT_SHADOW_OFFSET_Y [      ↳ Y offset] 3 -30 30 0.5
+param PT_SHADOW_OPACITY [      ↳ Opacity] 0.5 0 1 0.01
+param PT_SHADOW_BLUR [      ↳ Blur] 2 0 5 0.1
+param PT_ACCEL_ENABLE [== MOTION == (OFF/ON)] 1 0 1 1
+param PT_ACCEL_SENSITIVITY [      ↳ Tilt sensitivity] 1 0.1 5 0.05
+param SECTION_PERF [== PERFORMANCE ==] 0 0 1 1 (unused)
+param PT_PAPER_NOISE_FAST [      ↳ Background texture (0=Fast, 1=Full)] 1 0 1 1
+param PT_SHADOW_FAST_BLUR [      ↳ Shadow blur (Fast / Smooth)] 1 0 1 1
+param PT_GRID [== GRID - LCD Grid v2 == (0=Soft, 1=Accurate)] 0 0 1 1
+param RSUBPIX_R [      ↳ Red subpixel color: R] 1 0 1 0.01 = 0.75
+param RSUBPIX_G [          ↳ G] 0 0 1 0.01
+param RSUBPIX_B [          ↳ B] 0 0 1 0.01
+param GSUBPIX_R [      ↳ Green subpixel color: R] 0 0 1 0.01
+param GSUBPIX_G [          ↳ G] 1 0 1 0.01 = 0.75
+param GSUBPIX_B [          ↳ B] 0 0 1 0.01
+param BSUBPIX_R [      ↳ Blue subpixel color: R] 0 0 1 0.01
+param BSUBPIX_G [          ↳ G] 0 0 1 0.01
+param BSUBPIX_B [          ↳ B] 1 0 1 0.01 = 0.75
+param gain [      ↳ Gain] 1 0.5 2 0.05 = 1.5
+param gamma [      ↳ LCD gamma] 3 0.5 5 0.1 = 2.2
+param blacklevel [      ↳ Black level] 0.05 0 0.5 0.01 = 0
+param ambient [      ↳ Ambient] 0 0 0.5 0.01
+param BGR [      ↳ BGR subpixel order (OFF/ON)] 0 0 1 1
+param PT_GRID_BRIGHTNESS [      ↳ Line brightness (0=Dark, 1=Light)] 0 0 1 0.05
+param PT_GRID_COLOR_MIX [      ↳ Line visibility on color pixels (Soft only)] 0 0 1 0.05
+param PT_GRID_WHITE_MIX [      ↳ Line visibility on white pixels (Soft only)] 0 0 1 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 3.1*input x 1.1*input R32G32B32A32_SFLOAT for pass 0
+		1: 1*viewport x 2 R32G32B32A32_SFLOAT for pass 1
+		2: 1 x 1*viewport R32G32B32A32_SFLOAT for pass 2
+		3: 1*viewport for pass 3
+	Pass 0:
+		RT: 0
+		No read transitions
+		Write transition pass 0-2
+	Pass 1:
+		RT: 1
+		No read transitions
+		No write transitions
+	Pass 2:
+		RT: 2
+		No read transitions
+		No write transitions
+	Pass 3:
+		RT: 3
+		Read transition pass 0-2
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

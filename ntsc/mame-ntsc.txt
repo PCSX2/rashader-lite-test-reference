@@ -1,0 +1,56 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter scanlines
+		User Parameter scandark
+		User Parameter deconverge
+		User Parameter pincushion
+		User Parameter hertzroll
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+0 textures
+5 declared parameters
+param scanlines [Scanline Toggle] 1 0 1 1
+param scandark [Scanline Intensity] 0.175 0 1 0.05
+param deconverge [Deconvergence/Convolution] 1 0 1 1
+param pincushion [Bezel Toggle] 0 0 1 1
+param hertzroll [Refresh Roll Toggle] 1 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

@@ -1,0 +1,280 @@
+12 passes
+pass 0:
+	name:    Input
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 0 Output Size
+		User Parameter SIGMA
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+pass 2:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (20 bytes, FS):
+		Pass 1 Output Size
+		User Parameter SIGMA
+	Bound Textures:
+		FS 2: Pass 1 Output linear mirrored_repeat
+pass 3:
+	name:    Tiled
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (104 bytes, VS FS):
+		Pass 0 Output Size
+		FinalViewportSize
+		Rotation
+		User Parameter EXTEND_H (FS)
+		User Parameter EXTEND_V (FS)
+		User Parameter MIRROR_BLUR (FS)
+		User Parameter SAMPLE_SIZE (FS)
+		User Parameter FORCE_ASPECT_RATIO (VS)
+		User Parameter ASPECT_H (VS)
+		User Parameter ASPECT_V (VS)
+		User Parameter FORCE_INTEGER_SCALING_H (VS)
+		User Parameter FORCE_INTEGER_SCALING_V (VS)
+		User Parameter OVERSCALE (VS)
+		User Parameter OS_CROP_TOP (VS)
+		User Parameter OS_CROP_BOTTOM (VS)
+		User Parameter OS_CROP_LEFT (VS)
+		User Parameter OS_CROP_RIGHT (VS)
+		User Parameter SHIFT_H (VS)
+		User Parameter SHIFT_V (VS)
+		User Parameter CENTER_AFTER_CROPPING (VS)
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 3 Output linear mirrored_repeat
+pass 5:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 4 Output linear mirrored_repeat
+pass 6:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 5 Output linear mirrored_repeat
+pass 7:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 0.5
+	scale y: input 0.5
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 6 Output linear mirrored_repeat
+pass 8:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 7 Output linear mirrored_repeat
+pass 9:
+	name:    Blurred
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter BLUR_RADIUS
+	Bound Textures:
+		FS 2: Pass 8 Output linear mirrored_repeat
+pass 10:
+	wrap:    mirrored_repeat
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (128 bytes, VS FS):
+		Pass  0 Output Size
+		Pass  3 Output Size
+		Pass 10 Output Size
+		Rotation
+		User Parameter FILL_GAMMA (FS)
+		User Parameter SAMPLE_SIZE (unused)
+		User Parameter FORCE_ASPECT_RATIO (VS)
+		User Parameter ASPECT_H (VS)
+		User Parameter ASPECT_V (VS)
+		User Parameter FORCE_INTEGER_SCALING_H
+		User Parameter FORCE_INTEGER_SCALING_V
+		User Parameter OVERSCALE (VS)
+		User Parameter OS_CROP_TOP (VS)
+		User Parameter OS_CROP_BOTTOM (VS)
+		User Parameter OS_CROP_LEFT (VS)
+		User Parameter OS_CROP_RIGHT (VS)
+		User Parameter SHIFT_H (VS)
+		User Parameter SHIFT_V (VS)
+		User Parameter CENTER_AFTER_CROPPING (VS)
+		User Parameter BLUR_RADIUS (FS)
+		User Parameter PIX_AA_SHARP (VS)
+		User Parameter PIX_AA_SUBPX (FS)
+		User Parameter PIX_AA_SUBPX_ORIENTATION (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output linear mirrored_repeat
+		FS 3: Pass 3 Output linear mirrored_repeat
+		FS 4: Pass 9 Output linear mirrored_repeat
+pass 11:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 10 Output linear clamp_to_border
+0 textures
+31 declared parameters
+param GAUSS_4TAP_SETTINGS [=== Gauss-4tap v1.0 settings ===] 0 0 1 1 (unused)
+param SIGMA [Gaussian filtering sigma] 1 0 2 0.05 = 1
+param BLUR_FILL_SETTINGS [=== Blur fill v1.10 settings ===] 0 0 1 1 (unused)
+param SCALING_SETTINGS [= Scaling parameters =] 0 0 1 1 (unused)
+param FORCE_ASPECT_RATIO [Force aspect ratio] 1 0 1 1
+param ASPECT_H [Horizontal aspect ratio before crop (0 = unchanged)] 0 0 256 1
+param ASPECT_V [Vertical aspect ratio before crop (0 = unchanged)] 0 0 256 1
+param FORCE_INTEGER_SCALING_H [Force integer scaling horizontally] 0 0 1 1
+param FORCE_INTEGER_SCALING_V [Force integer scaling vertically] 0 0 1 1
+param OVERSCALE [Overscale (0 = full image, 1 = full screen)] 0 -4 8 0.05
+param CROPPING_SETTINGS [= Cropping parameters =] 0 0 1 1 (unused)
+param OS_CROP_TOP [Overscan crop top] 0 0 1024 1
+param OS_CROP_BOTTOM [Overscan crop bottom] 0 0 1024 1
+param OS_CROP_LEFT [Overscan crop left] 0 0 1024 1
+param OS_CROP_RIGHT [Overscan crop right] 0 0 1024 1
+param MOVING_SETTINGS [= Moving parameters =] 0 0 1 1 (unused)
+param SHIFT_H [Horizontal shift] 0 -2048 2048 1
+param SHIFT_V [Vertical shift] 0 -2048 2048 1
+param CENTER_AFTER_CROPPING [Center cropped area] 1 0 1 1
+param OTHER_SETTINGS [= Other parameters =] 0 0 1 1 (unused)
+param EXTEND_H [Extend the fill horizontally] 0 0 1 1
+param EXTEND_V [Extend the fill vertically] 0 0 1 1
+param MIRROR_BLUR [Mirror the blur] 0 0 1 1
+param FILL_GAMMA [Background fill gamma adjustment] 1.4 0.5 2 0.1
+param SAMPLE_SIZE [No. of lines for rendering the blur] 16 1 1024 1
+param DUAL_FILTER_SETTINGS [=== Dual Filter Blur & Bloom v1.1 settings ===] 0 0 1 1 (unused)
+param BLUR_RADIUS [Blur radius] 1 0 7.5 0.1 = 1
+param PIX_AA_SETTINGS [=== Pixel AA v1.9 settings ===] 0 0 1 1 (unused)
+param PIX_AA_SHARP [Pixel AA sharpening amount] 1.5 0 2 0.05
+param PIX_AA_SUBPX [Enable subpixel AA] 0 0 1 1
+param PIX_AA_SUBPX_ORIENTATION [Subpixel layout (0=RGB, 1=RGB vert., 2=BGR, 3=BGR vert.)] 0 0 3 1
+
+2 explicit parameters:
+SIGMA
+BLUR_RADIUS
+
+Execution plan:
+	0 input history
+	3 shared RTs
+	1 RTs transitioned after final pass
+	8 RTs:
+		0: 1*input R16G16B16A16_SFLOAT (shared)
+		1: 1*input R16G16B16A16_SFLOAT (shared)
+		2: 0.5*input R16G16B16A16_SFLOAT (shared)
+		3: 1*input R16G16B16A16_SFLOAT for pass 0
+		4: 2*input R16G16B16A16_SFLOAT for pass 3
+		5: 0.25*input R16G16B16A16_SFLOAT for pass 6
+		6: 2*input R16G16B16A16_SFLOAT for pass 9
+		7: 1*viewport R16G16B16A16_SFLOAT for pass 10
+	Pass  0:
+		RT: 3
+		No read transitions
+	Pass  1: RT: 0
+	Pass  2: RT: 1
+	Pass  3: RT: 4
+	Pass  4: RT: 0
+	Pass  5: RT: 2
+	Pass  6: RT: 5
+	Pass  7: RT: 2
+	Pass  8: RT: 1
+	Pass  9: RT: 6
+	Pass 10: RT: 7
+	Pass 11:
+		RT: Output Framebuffer
+		No write transitions

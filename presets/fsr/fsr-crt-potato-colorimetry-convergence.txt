@@ -1,0 +1,230 @@
+9 passes
+pass 0:
+	name:    SMAA_Input
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	name:    SMAA_Pass0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter SMAA_EDT (FS)
+		User Parameter SMAA_THRESHOLD
+		User Parameter SMAA_MAX_SEARCH_STEPS
+		User Parameter SMAA_MAX_SEARCH_STEPS_DIAG
+		User Parameter SMAA_LOCAL_CONTRAST_ADAPTATION_FACTOR
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+pass 2:
+	name:    SMAA_Pass1
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter SMAA_THRESHOLD
+		User Parameter SMAA_MAX_SEARCH_STEPS
+		User Parameter SMAA_MAX_SEARCH_STEPS_DIAG
+		User Parameter SMAA_CORNER_ROUNDING
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+		FS 3: User Texture 0 (areaTex) nearest clamp_to_border
+		FS 4: User Texture 1 (searchTex) nearest clamp_to_border
+pass 3:
+	name:    SMAA_Pass2
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+		FS 3: Pass 0 Output linear clamp_to_border
+pass 4:
+	name:    FSR_EASU
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_edge
+pass 5:
+	name:    FSR_RCAS
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter FSR_SHARPENING
+		User Parameter FSR_FILMGRAIN
+		User Parameter FSR_GRAINCOLOR
+		User Parameter FSR_GRAINPDF
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_edge
+pass 6:
+	name:    PASS0
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, VS FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+		FS 3: User Texture 2 (MASK) nearest clamp_to_border
+pass 7:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (116 bytes, VS):
+		MVP
+		Pass 7 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Push (12 bytes, FS):
+		User Parameter color_mode
+		User Parameter white_point_d93
+		User Parameter clipping_method
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_border
+pass 8:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (80 bytes, VS):
+		MVP
+		FinalViewportSize
+	Push (76 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		User Parameter C_STR
+		User Parameter Rx
+		User Parameter Ry
+		User Parameter Gx
+		User Parameter Gy
+		User Parameter Bx
+		User Parameter By
+	Bound Textures:
+		FS 1: Pass 7 Output linear clamp_to_border
+3 textures
+tex 0:
+	name:   areaTex
+	path:   anti-aliasing/shaders/smaa/AreaTex.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   searchTex
+	path:   anti-aliasing/shaders/smaa/SearchTex.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2:
+	name:   MASK
+	path:   crt/shaders/crt-potato/resources/crt-potato-thick.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+21 parameters (20 declared)
+param SMAA_EDT [SMAA Edge Detection: Luma | Color] 1 0 1 1
+param SMAA_THRESHOLD [SMAA Threshold] 0.05 0.01 0.5 0.01
+param SMAA_MAX_SEARCH_STEPS [SMAA Max Search Steps] 32 4 112 1 = 40
+param SMAA_MAX_SEARCH_STEPS_DIAG [SMAA Max Search Steps Diagonal] 16 4 20 1 = 20
+param SMAA_LOCAL_CONTRAST_ADAPTATION_FACTOR [SMAA Local Contrast Adapt. Factor] 2 1 4 0.1 = 2.5
+param SMAA_CORNER_ROUNDING [SMAA Corner Rounding] 25 0 100 1 = 50
+param FSR_SHARPENING [FSR RCAS Sharpening Amount (Lower = Sharper)] 0.2 0 2 0.1 = 0.1
+param FSR_FILMGRAIN [FSR LFGA Film Grain Intensity] 0.3 0 2 0.02
+param FSR_GRAINCOLOR [FSR LFGA Film Grain Color: Gray | RGB] 1 0 1 1
+param FSR_GRAINPDF [FSR LFGA Grain PDF Curve (0.5 = Triangular, Lower = Gaussian)] 0.3 0.1 0.5 0.05
+param color_mode [Colorimetry mode] 0 0 2 1
+param white_point_d93 [Use D93 white point] 1 0 1 1
+param clipping_method [Color clipping method] 0 0 2 1
+param C_STR [Convergence Overall Strength] 0.5 0 0.5 0.05
+param Rx [Convergence Red Horiz.] 0.9 -5 5 0.05
+param Ry [Convergence Red Vert.] 0.05 -5 5 0.05
+param Gx [Convergence Green Horiz.] -0.95 -5 5 0.05
+param Gy [Convergence Green Vert.] -0.05 -5 5 0.05
+param Bx [Convergence Blue Horiz.] 0.9 -5 5 0.05
+param By [Convergence Blue Vert.] 0.05 -5 5 0.05
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	3 shared RTs
+	1 RTs transitioned after final pass
+	5 RTs:
+		0: 1*input (shared)
+		1: 1*viewport (shared)
+		2: 1*viewport (shared)
+		3: 1*input for pass 0
+		4: 1*input for pass 2
+	Pass 0:
+		RT: 3
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 4
+	Pass 3: RT: 0
+	Pass 4: RT: 1
+	Pass 5: RT: 2
+	Pass 6: RT: 1
+	Pass 7: RT: 2
+	Pass 8:
+		RT: Output Framebuffer
+		No write transitions

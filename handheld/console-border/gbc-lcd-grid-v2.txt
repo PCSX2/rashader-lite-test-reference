@@ -1,0 +1,155 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Push (4 bytes, FS):
+		User Parameter response_time
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: Input History 1 nearest clamp_to_border
+		FS 4: Input History 2 nearest clamp_to_border
+		FS 5: Input History 3 nearest clamp_to_border
+		FS 6: Input History 4 nearest clamp_to_border
+		FS 7: Input History 5 nearest clamp_to_border
+		FS 8: Input History 6 nearest clamp_to_border
+		FS 9: Input History 7 nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+	Push (64 bytes, VS FS):
+		User Parameter RSUBPIX_R (FS)
+		User Parameter RSUBPIX_G (FS)
+		User Parameter RSUBPIX_B (FS)
+		User Parameter GSUBPIX_R (FS)
+		User Parameter GSUBPIX_G (FS)
+		User Parameter GSUBPIX_B (FS)
+		User Parameter BSUBPIX_R (FS)
+		User Parameter BSUBPIX_G (FS)
+		User Parameter BSUBPIX_B (FS)
+		User Parameter gain (FS)
+		User Parameter gamma (FS)
+		User Parameter blacklevel (FS)
+		User Parameter ambient (FS)
+		User Parameter BGR (FS)
+		User Parameter video_scale
+		User Parameter PAR
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (116 bytes, VS FS):
+		MVP
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+		User Parameter mode
+	Push (4 bytes, FS):
+		User Parameter lighten_screen
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, VS FS):
+		Pass 3 Output Size
+		Pass 2 Output Size
+		Input Size
+		User Parameter video_scale
+		User Parameter border_texture_scale
+		User Parameter border_brightness (FS)
+		User Parameter gb_x_offset
+		User Parameter gb_y_offset
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+		FS 3: User Texture 0 (BORDER) linear clamp_to_border
+1 textures
+tex 0:
+	name:   BORDER
+	path:   handheld/console-border/resources/color-border-square-4x.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+23 declared parameters
+param response_time [LCD Response Time] 0.333 0 0.777 0.111
+param video_scale [Video Scale] 3 2 20 1 = 4
+param PAR [Pixel Aspect Ratio] 1 0 20 0.01
+param RSUBPIX_R [Colour of R subpixel: R] 1 0 1 0.01 = 1
+param RSUBPIX_G [Colour of R subpixel: G] 0 0 1 0.01 = 0
+param RSUBPIX_B [Colour of R subpixel: B] 0 0 1 0.01 = 0
+param GSUBPIX_R [Colour of G subpixel: R] 0 0 1 0.01 = 0
+param GSUBPIX_G [Colour of G subpixel: G] 1 0 1 0.01 = 1
+param GSUBPIX_B [Colour of G subpixel: B] 0 0 1 0.01 = 0
+param BSUBPIX_R [Colour of B subpixel: R] 0 0 1 0.01 = 0
+param BSUBPIX_G [Colour of B subpixel: G] 0 0 1 0.01 = 0
+param BSUBPIX_B [Colour of B subpixel: B] 1 0 1 0.01 = 1
+param gain [Gain] 1 0.5 2 0.05 = 1
+param gamma [LCD Gamma] 3 0.5 5 0.1 = 1.6
+param blacklevel [Black level] 0.05 0 0.5 0.01 = 0
+param ambient [Ambient] 0 0 0.5 0.01 = 0
+param BGR [BGR] 0 0 1 1 = 0
+param mode [Color Profile (1=sRGB, 2=DCI, 3=Rec2020)] 1 1 3 1
+param lighten_screen [External Lighten Screen] 0 0 1 0.05 = 0
+param border_texture_scale [Border Scale] 4 1 20 0.005
+param border_brightness [Border Brightness] 1 0 1 0.01
+param gb_x_offset [Viewpoint X Coord Offset] 0 -10000 10000 1
+param gb_y_offset [Viewpoint Y Coord Offset] 0 -10000 10000 1
+
+16 explicit parameters:
+video_scale
+RSUBPIX_R
+RSUBPIX_G
+RSUBPIX_B
+GSUBPIX_R
+GSUBPIX_G
+GSUBPIX_B
+BSUBPIX_R
+BSUBPIX_G
+BSUBPIX_B
+gain
+gamma
+blacklevel
+ambient
+BGR
+lighten_screen
+
+Execution plan:
+	7 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input for pass 0
+		1: 1*viewport for pass 1
+		2: 1*viewport for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3:
+		RT: Output Framebuffer
+		No write transitions

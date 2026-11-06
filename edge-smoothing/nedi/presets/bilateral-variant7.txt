@@ -1,0 +1,159 @@
+SPIRV ERROR: FS 5: Unrecognized texture name: play
+7 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter SIGMA_R
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter NEDI_E
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter NEDI_E
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter NEDI_E
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		User Parameter NEDI_JINC2_WINDOW_SINC
+		User Parameter NEDI_JINC2_SINC
+		User Parameter NEDI_JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		FrameDirection
+		User Parameter wiggle
+		User Parameter smear
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter CURVE_HEIGHT
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+0 textures
+11 parameters (8 declared)
+param SIGMA_R [Bilateral Blur] 0.4 0 1 0.1 = 0.4
+param NEDI_E [EDGE STRENGTH] 0.6 0 1 0.05
+param NEDI_JINC2_WINDOW_SINC [Window Sinc Param] 0.46 0 1 0.01
+param NEDI_JINC2_SINC [Sinc Param] 0.88 0 1 0.01
+param NEDI_JINC2_AR_STRENGTH [Anti-ringing Strength] 0 0 1 0.1
+param wiggle [Wiggle] 0 0 10 1 = 0
+param smear [Chroma Smear] 0.5 0 1 0.05 = 0.5
+param CURVE_HEIGHT [AS Sharpness] 0.8 0.1 2 0.1 = 0.8
+param JINC2_WINDOW_SINC [] 0 0 0 0 = 0.42 (unused)
+param JINC2_SINC [] 0 0 0 0 = 0.92 (unused)
+param JINC2_AR_STRENGTH [] 0 0 0 0 = 0.8 (unused)
+
+7 explicit parameters:
+SIGMA_R
+JINC2_WINDOW_SINC
+JINC2_SINC
+JINC2_AR_STRENGTH
+wiggle
+smear
+CURVE_HEIGHT
+
+Execution plan:
+	0 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 2*input (shared)
+		1: 2*input (shared)
+		2: 1*input for pass 0
+		3: 2*input x 1*input for pass 1
+	Pass 0:
+		RT: 2
+		No read transitions
+	Pass 1: RT: 3
+	Pass 2: RT: 0
+	Pass 3: RT: 1
+	Pass 4: RT: 0
+	Pass 5: RT: 1
+	Pass 6: RT: 0

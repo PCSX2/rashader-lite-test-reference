@@ -1,0 +1,173 @@
+8 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  false
+	scale x: input 4
+	scale y: input 1
+	frame count mod: 2
+	UBO @ 0 (116 bytes, VS FS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: input 2
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 2 Output Size
+		Input Size
+		Pass 1 Output Size
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	name:    CRTPass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 3 Output Size
+		Input Size
+		Pass 2 Output Size
+	Push (4 bytes, FS):
+		User Parameter BOOST
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	mipmapped
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 4 Output Size
+		Input Size
+		Pass 3 Output Size
+	Push (8 bytes, FS):
+		User Parameter GLOW_WHITEPOINT
+		User Parameter GLOW_ROLLOFF
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.25
+	scale y: viewport 0.25
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 5 Output Size
+		Input Size
+		Pass 4 Output Size
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_SRGB
+	linear:  true
+	scale x: viewport 0.25
+	scale y: viewport 0.25
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 6 Output Size
+		Input Size
+		Pass 5 Output Size
+	Bound Textures:
+		FS 2: Pass 5 Output linear clamp_to_border
+pass 7:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 0.25
+	scale y: viewport 0.25
+	UBO @ 0 (132 bytes, VS FS):
+		MVP
+		Pass 7 Output Size
+		Input Size
+		Pass 6 Output Size
+		Pass 3 Output Size
+		FrameCount
+	Push (44 bytes, VS FS):
+		User Parameter BLOOM_STRENGTH (FS)
+		User Parameter OUTPUT_GAMMA (FS)
+		User Parameter CURVATURE (FS)
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter shadowMask (FS)
+		User Parameter maskDark (FS)
+		User Parameter maskLight (FS)
+		User Parameter cornersize (FS)
+		User Parameter cornersmooth (FS)
+		User Parameter noise_amt (FS)
+	Bound Textures:
+		FS 1: Pass 6 Output linear clamp_to_border
+		FS 2: Pass 3 Output nearest clamp_to_border
+0 textures
+15 parameters (14 declared)
+param BOOST [Color Boost] 1 0.5 1.5 0.02
+param GLOW_WHITEPOINT [Glow Whitepoint] 1 0.5 1.1 0.02
+param GLOW_ROLLOFF [Glow Rolloff] 3 1.2 6 0.1
+param BLOOM_STRENGTH [Glow Strength] 0.45 0 0.8 0.05
+param OUTPUT_GAMMA [Monitor Gamma] 2.2 1.8 2.6 0.02
+param CURVATURE [Curvature] 0 0 1 1
+param warpX [Curvature X-Axis] 0.031 0 0.125 0.01
+param warpY [Curvature Y-Axis] 0.041 0 0.125 0.01
+param cornersize [Corner Size] 0.01 0.001 1 0.005
+param cornersmooth [Corner Smoothness] 1000 80 2000 100
+param noise_amt [Noise Amount] 1 0 5 0.25
+param shadowMask [Mask Effect] 0 0 4 1
+param maskDark [maskDark] 0.5 0 2 0.1
+param maskLight [maskLight] 1.5 0 2 0.1
+param quality [] 0 0 0 0 = 1 (unused)
+
+1 explicit parameters:
+quality
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	8 RTs:
+		0: 4*input x 1*input R16G16B16A16_SFLOAT for pass 0
+		1: 2*input x 1*input R8G8B8A8_SRGB for pass 1
+		2: 1*viewport x 1*input R8G8B8A8_SRGB for pass 2
+		3: 1*viewport R8G8B8A8_SRGB for pass 3
+		4: 1*viewport R8G8B8A8_SRGB mipmapped for pass 4
+		5: 0.25*viewport R8G8B8A8_SRGB for pass 5
+		6: 0.25*viewport R8G8B8A8_SRGB for pass 6
+		7: 0.25*viewport for pass 7
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4: RT: 4
+	Pass 5: RT: 5
+	Pass 6: RT: 6
+	Pass 7: RT: 7

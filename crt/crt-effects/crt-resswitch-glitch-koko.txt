@@ -1,0 +1,47 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (196 bytes, VS FS):
+		MVP
+		Input Size
+		Input History 1 Size
+		Input History 2 Size
+		Input History 3 Size
+		Input History 4 Size
+		Input History 5 Size
+		User Parameter RESSWITCH_ENABLE (VS)
+		User Parameter RESSWITCH_GLITCH_TRESHOLD (VS)
+		User Parameter RESSWITCH_GLITCH_BAR_STR (VS)
+		User Parameter RESSWITCH_GLITCH_BAR_SIZE (VS)
+		User Parameter RESSWITCH_GLITCH_BAR_SMOOTH (FS)
+		User Parameter RESSWITCH_GLITCH_SHAKE_MAX (VS)
+		User Parameter RESSWITCH_GLITCH_ROT_MAX (VS)
+		User Parameter RESSWITCH_GLITCH_WOB_MAX (VS)
+		FrameCount
+	Bound Textures:
+		FS 1: Input nearest clamp_to_border
+0 textures
+9 parameters (8 declared)
+param RESSWITCH_ENABLE [★ Resolution switch glitch enable? (no d3d11) ==>] 1 0 1 1
+param RESSWITCH_GLITCH_TRESHOLD [    Glitch if vertical resolution changes at least by] 0.1 0.01 1 0.01
+param RESSWITCH_GLITCH_SHAKE_MAX [    Shake amplitude] 0.25 0 1 0.01
+param RESSWITCH_GLITCH_ROT_MAX [    Tilt amplitude] 0.2 0 1 0.01
+param RESSWITCH_GLITCH_WOB_MAX [    Wobblying amplitude] 0.1 0 1 0.01
+param RESSWITCH_GLITCH_BAR_SIZE [    Bars size] 0.5 0 1 0.01
+param RESSWITCH_GLITCH_BAR_SMOOTH [    Bars smoothness] 1 0.01 1 0.01
+param RESSWITCH_GLITCH_BAR_STR [    Bars strength] 0.6 0 1 0.01
+param scale_0 [] 0 0 0 0 = 1 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

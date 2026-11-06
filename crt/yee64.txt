@@ -1,0 +1,39 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (80 bytes, VS FS):
+		MVP
+		FinalViewportSize
+	Push (84 bytes, VS FS):
+		User Parameter viewSizeHD
+		User Parameter brightness (FS)
+		User Parameter intensityR (FS)
+		User Parameter intensityG (FS)
+		User Parameter intensityB (FS)
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+5 declared parameters
+param viewSizeHD [Min Dimming Res] 720 0 2190 1
+param brightness [CRT Brightness] 1.5 0 5 0.1
+param intensityR [Red Dimming Intensity] 1.2 0 2 0.1
+param intensityG [Green Dimming Intensity] 0.9 0 2 0.1
+param intensityB [Blue Dimming Intensity] 0.9 0 2 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

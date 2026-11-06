@@ -1,0 +1,44 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter BLURSCALEX (FS)
+		User Parameter LOWLUMSCAN (FS)
+		User Parameter HILUMSCAN (FS)
+		User Parameter BRIGHTBOOST (FS)
+		User Parameter MASK_DARK (FS)
+		User Parameter MASK_FADE (VS)
+		User Parameter CURVE (FS)
+		User Parameter CORNER (VS)
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+8 declared parameters
+param BLURSCALEX [Blur Amount X-Axis] 0.3 0 1 0.05
+param LOWLUMSCAN [Scanline Darkness - Low] 6 0 10 0.5
+param HILUMSCAN [Scanline Darkness - High] 8 0 50 1
+param BRIGHTBOOST [Dark Pixel Brightness Boost] 1.25 0.5 1.5 0.05
+param MASK_DARK [Mask Effect Amount] 0.25 0 1 0.05
+param MASK_FADE [Mask/Scanline Fade] 0.8 0 1 0.05
+param CURVE [Curvature] 0.03 0 0.3 0.002
+param CORNER [Corner] 0.3 0 20 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

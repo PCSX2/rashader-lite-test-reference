@@ -1,0 +1,534 @@
+6 passes
+pass 0:
+	name:    third
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (304 bytes, VS FS):
+		MVP
+		User Parameter screenLinesNum (unused)
+		User Parameter VHS_Bleed_toggle
+		User Parameter VHS_BleedMode_select
+		User Parameter bleedAmount (unused)
+		User Parameter VHS_FishEye_toggle
+		User Parameter VHS_FishEye_Hyperspace_toggle
+		User Parameter fisheyeBend (unused)
+		User Parameter cutoffX (unused)
+		User Parameter cutoffY (unused)
+		User Parameter cutoffFadeX (unused)
+		User Parameter cutoffFadeY (unused)
+		User Parameter VHS_Vignette_toggle
+		User Parameter vignetteAmount (unused)
+		User Parameter vignetteSpeed (unused)
+		User Parameter noiseQuantizeX (unused)
+		User Parameter VHS_FilmGrain_toggle
+		User Parameter filmGrainAmount
+		User Parameter VHS_YIQNoise_toggle
+		User Parameter signalNoiseType_select
+		User Parameter signalNoiseAmount (unused)
+		User Parameter signalNoisePower (unused)
+		User Parameter VHS_LineNoise_toggle
+		User Parameter lineNoiseAmount (unused)
+		User Parameter lineNoiseSpeed (unused)
+		User Parameter VHS_TapeNoise_toggle
+		User Parameter tapeNoiseTH (unused)
+		User Parameter tapeNoiseAmount (unused)
+		User Parameter tapeNoiseSpeed (unused)
+		User Parameter VHS_ScanLines_toggle
+		User Parameter scanLineWidth (unused)
+		User Parameter VHS_LinesFloat_toggle
+		User Parameter linesFloatSpeed (unused)
+		User Parameter VHS_Stretch_toggle
+		User Parameter VHS_Jitter_H_toggle
+		User Parameter jitterHAmount (unused)
+		User Parameter VHSJitter_V_toggle
+		User Parameter jitterVAmount (unused)
+		User Parameter jitterVSpeed (unused)
+		User Parameter VHS_Twitch_H_toggle
+		User Parameter twitchHFreq (unused)
+		User Parameter VHS_Twitch_V_toggle
+		User Parameter twitchVFreq (unused)
+		User Parameter VHS_SignalTweak_toggle
+		User Parameter signalAdjustY (unused)
+		User Parameter signalAdjustI (unused)
+		User Parameter signalAdjustQ (unused)
+		User Parameter signalShiftY (unused)
+		User Parameter signalShiftI (unused)
+		User Parameter signalShiftQ (unused)
+		User Parameter gammaCorection (unused)
+		User Parameter VHS_Feedback_toggle
+		User Parameter feedbackAmount (FS)
+		User Parameter feedbackFade (FS)
+		User Parameter feedbackThresh (FS)
+		User Parameter feedbackColor_R
+		User Parameter feedbackColor_G
+		User Parameter feedbackColor_B
+		User Parameter feedbackDebug_toggle
+		User Parameter noiseLinesNum (unused)
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: Input History 1 linear clamp_to_border
+		FS 4: Pass 0 Output History 1 linear clamp_to_border
+pass 1:
+	name:    tape
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (304 bytes, VS FS):
+		MVP
+		User Parameter screenLinesNum (unused)
+		User Parameter VHS_Bleed_toggle
+		User Parameter VHS_BleedMode_select
+		User Parameter bleedAmount (unused)
+		User Parameter VHS_FishEye_toggle
+		User Parameter VHS_FishEye_Hyperspace_toggle
+		User Parameter fisheyeBend (unused)
+		User Parameter cutoffX (unused)
+		User Parameter cutoffY (unused)
+		User Parameter cutoffFadeX (unused)
+		User Parameter cutoffFadeY (unused)
+		User Parameter VHS_Vignette_toggle
+		User Parameter vignetteAmount (unused)
+		User Parameter vignetteSpeed (unused)
+		User Parameter noiseQuantizeX (unused)
+		User Parameter VHS_FilmGrain_toggle
+		User Parameter filmGrainAmount
+		User Parameter VHS_YIQNoise_toggle
+		User Parameter signalNoiseType_select
+		User Parameter signalNoiseAmount (unused)
+		User Parameter signalNoisePower (unused)
+		User Parameter VHS_LineNoise_toggle
+		User Parameter lineNoiseAmount (FS)
+		User Parameter lineNoiseSpeed (FS)
+		User Parameter VHS_TapeNoise_toggle
+		User Parameter tapeNoiseTH (FS)
+		User Parameter tapeNoiseAmount (unused)
+		User Parameter tapeNoiseSpeed (FS)
+		User Parameter VHS_ScanLines_toggle
+		User Parameter scanLineWidth (unused)
+		User Parameter VHS_LinesFloat_toggle
+		User Parameter linesFloatSpeed (unused)
+		User Parameter VHS_Stretch_toggle
+		User Parameter VHS_Jitter_H_toggle
+		User Parameter jitterHAmount (unused)
+		User Parameter VHSJitter_V_toggle
+		User Parameter jitterVAmount (unused)
+		User Parameter jitterVSpeed (unused)
+		User Parameter VHS_Twitch_H_toggle
+		User Parameter twitchHFreq (unused)
+		User Parameter VHS_Twitch_V_toggle
+		User Parameter twitchVFreq (unused)
+		User Parameter VHS_SignalTweak_toggle
+		User Parameter signalAdjustY (unused)
+		User Parameter signalAdjustI (unused)
+		User Parameter signalAdjustQ (unused)
+		User Parameter signalShiftY (unused)
+		User Parameter signalShiftI (unused)
+		User Parameter signalShiftQ (unused)
+		User Parameter gammaCorection (unused)
+		User Parameter VHS_Feedback_toggle
+		User Parameter feedbackAmount (unused)
+		User Parameter feedbackFade (unused)
+		User Parameter feedbackThresh (unused)
+		User Parameter feedbackColor_R
+		User Parameter feedbackColor_G
+		User Parameter feedbackColor_B
+		User Parameter feedbackDebug_toggle
+		User Parameter noiseLinesNum (unused)
+	Push (52 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+pass 2:
+	name:    first
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (304 bytes, VS FS):
+		MVP
+		User Parameter screenLinesNum (FS)
+		User Parameter VHS_Bleed_toggle
+		User Parameter VHS_BleedMode_select
+		User Parameter bleedAmount (unused)
+		User Parameter VHS_FishEye_toggle
+		User Parameter VHS_FishEye_Hyperspace_toggle
+		User Parameter fisheyeBend (unused)
+		User Parameter cutoffX (FS)
+		User Parameter cutoffY (FS)
+		User Parameter cutoffFadeX (FS)
+		User Parameter cutoffFadeY (FS)
+		User Parameter VHS_Vignette_toggle
+		User Parameter vignetteAmount (unused)
+		User Parameter vignetteSpeed (unused)
+		User Parameter noiseQuantizeX (FS)
+		User Parameter VHS_FilmGrain_toggle
+		User Parameter filmGrainAmount
+		User Parameter VHS_YIQNoise_toggle
+		User Parameter signalNoiseType_select
+		User Parameter signalNoiseAmount (FS)
+		User Parameter signalNoisePower (FS)
+		User Parameter VHS_LineNoise_toggle
+		User Parameter lineNoiseAmount (unused)
+		User Parameter lineNoiseSpeed (unused)
+		User Parameter VHS_TapeNoise_toggle
+		User Parameter tapeNoiseTH (unused)
+		User Parameter tapeNoiseAmount (FS)
+		User Parameter tapeNoiseSpeed (unused)
+		User Parameter VHS_ScanLines_toggle
+		User Parameter scanLineWidth (FS)
+		User Parameter VHS_LinesFloat_toggle
+		User Parameter linesFloatSpeed (FS)
+		User Parameter VHS_Stretch_toggle
+		User Parameter VHS_Jitter_H_toggle
+		User Parameter jitterHAmount (FS)
+		User Parameter VHSJitter_V_toggle
+		User Parameter jitterVAmount (FS)
+		User Parameter jitterVSpeed (FS)
+		User Parameter VHS_Twitch_H_toggle
+		User Parameter twitchHFreq (FS)
+		User Parameter VHS_Twitch_V_toggle
+		User Parameter twitchVFreq (FS)
+		User Parameter VHS_SignalTweak_toggle
+		User Parameter signalAdjustY (unused)
+		User Parameter signalAdjustI (unused)
+		User Parameter signalAdjustQ (unused)
+		User Parameter signalShiftY (unused)
+		User Parameter signalShiftI (unused)
+		User Parameter signalShiftQ (unused)
+		User Parameter gammaCorection (unused)
+		User Parameter VHS_Feedback_toggle
+		User Parameter feedbackAmount (unused)
+		User Parameter feedbackFade (unused)
+		User Parameter feedbackThresh (unused)
+		User Parameter feedbackColor_R
+		User Parameter feedbackColor_G
+		User Parameter feedbackColor_B
+		User Parameter feedbackDebug_toggle
+		User Parameter noiseLinesNum (FS)
+	Push (56 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		FrameDirection
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: Pass 1 Output linear clamp_to_border
+pass 3:
+	name:    second
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (304 bytes, VS FS):
+		MVP
+		User Parameter screenLinesNum (FS)
+		User Parameter VHS_Bleed_toggle
+		User Parameter VHS_BleedMode_select
+		User Parameter bleedAmount (FS)
+		User Parameter VHS_FishEye_toggle
+		User Parameter VHS_FishEye_Hyperspace_toggle
+		User Parameter fisheyeBend (FS)
+		User Parameter cutoffX (unused)
+		User Parameter cutoffY (unused)
+		User Parameter cutoffFadeX (unused)
+		User Parameter cutoffFadeY (unused)
+		User Parameter VHS_Vignette_toggle
+		User Parameter vignetteAmount (FS)
+		User Parameter vignetteSpeed (FS)
+		User Parameter noiseQuantizeX (unused)
+		User Parameter VHS_FilmGrain_toggle
+		User Parameter filmGrainAmount
+		User Parameter VHS_YIQNoise_toggle
+		User Parameter signalNoiseType_select
+		User Parameter signalNoiseAmount (unused)
+		User Parameter signalNoisePower (unused)
+		User Parameter VHS_LineNoise_toggle
+		User Parameter lineNoiseAmount (unused)
+		User Parameter lineNoiseSpeed (unused)
+		User Parameter VHS_TapeNoise_toggle
+		User Parameter tapeNoiseTH (unused)
+		User Parameter tapeNoiseAmount (unused)
+		User Parameter tapeNoiseSpeed (unused)
+		User Parameter VHS_ScanLines_toggle
+		User Parameter scanLineWidth (unused)
+		User Parameter VHS_LinesFloat_toggle
+		User Parameter linesFloatSpeed (unused)
+		User Parameter VHS_Stretch_toggle
+		User Parameter VHS_Jitter_H_toggle
+		User Parameter jitterHAmount (unused)
+		User Parameter VHSJitter_V_toggle
+		User Parameter jitterVAmount (unused)
+		User Parameter jitterVSpeed (unused)
+		User Parameter VHS_Twitch_H_toggle
+		User Parameter twitchHFreq (unused)
+		User Parameter VHS_Twitch_V_toggle
+		User Parameter twitchVFreq (unused)
+		User Parameter VHS_SignalTweak_toggle
+		User Parameter signalAdjustY (FS)
+		User Parameter signalAdjustI (FS)
+		User Parameter signalAdjustQ (FS)
+		User Parameter signalShiftY (FS)
+		User Parameter signalShiftI (FS)
+		User Parameter signalShiftQ (FS)
+		User Parameter gammaCorection (FS)
+		User Parameter VHS_Feedback_toggle
+		User Parameter feedbackAmount (unused)
+		User Parameter feedbackFade (unused)
+		User Parameter feedbackThresh (unused)
+		User Parameter feedbackColor_R
+		User Parameter feedbackColor_G
+		User Parameter feedbackColor_B
+		User Parameter feedbackDebug_toggle
+		User Parameter noiseLinesNum (unused)
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	name:    forth
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (304 bytes, VS FS):
+		MVP
+		User Parameter screenLinesNum (unused)
+		User Parameter VHS_Bleed_toggle
+		User Parameter VHS_BleedMode_select
+		User Parameter bleedAmount (unused)
+		User Parameter VHS_FishEye_toggle
+		User Parameter VHS_FishEye_Hyperspace_toggle
+		User Parameter fisheyeBend (FS)
+		User Parameter cutoffX (unused)
+		User Parameter cutoffY (unused)
+		User Parameter cutoffFadeX (unused)
+		User Parameter cutoffFadeY (unused)
+		User Parameter VHS_Vignette_toggle
+		User Parameter vignetteAmount (unused)
+		User Parameter vignetteSpeed (unused)
+		User Parameter noiseQuantizeX (unused)
+		User Parameter VHS_FilmGrain_toggle
+		User Parameter filmGrainAmount
+		User Parameter VHS_YIQNoise_toggle
+		User Parameter signalNoiseType_select
+		User Parameter signalNoiseAmount (unused)
+		User Parameter signalNoisePower (unused)
+		User Parameter VHS_LineNoise_toggle
+		User Parameter lineNoiseAmount (unused)
+		User Parameter lineNoiseSpeed (unused)
+		User Parameter VHS_TapeNoise_toggle
+		User Parameter tapeNoiseTH (unused)
+		User Parameter tapeNoiseAmount (unused)
+		User Parameter tapeNoiseSpeed (unused)
+		User Parameter VHS_ScanLines_toggle
+		User Parameter scanLineWidth (unused)
+		User Parameter VHS_LinesFloat_toggle
+		User Parameter linesFloatSpeed (unused)
+		User Parameter VHS_Stretch_toggle
+		User Parameter VHS_Jitter_H_toggle
+		User Parameter jitterHAmount (unused)
+		User Parameter VHSJitter_V_toggle
+		User Parameter jitterVAmount (unused)
+		User Parameter jitterVSpeed (unused)
+		User Parameter VHS_Twitch_H_toggle
+		User Parameter twitchHFreq (unused)
+		User Parameter VHS_Twitch_V_toggle
+		User Parameter twitchVFreq (unused)
+		User Parameter VHS_SignalTweak_toggle
+		User Parameter signalAdjustY (unused)
+		User Parameter signalAdjustI (unused)
+		User Parameter signalAdjustQ (unused)
+		User Parameter signalShiftY (unused)
+		User Parameter signalShiftI (unused)
+		User Parameter signalShiftQ (unused)
+		User Parameter gammaCorection (unused)
+		User Parameter VHS_Feedback_toggle
+		User Parameter feedbackAmount (unused)
+		User Parameter feedbackFade (unused)
+		User Parameter feedbackThresh (unused)
+		User Parameter feedbackColor_R
+		User Parameter feedbackColor_G
+		User Parameter feedbackColor_B
+		User Parameter feedbackDebug_toggle
+		User Parameter noiseLinesNum (unused)
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+		FS 3: Pass 0 Output linear clamp_to_border
+pass 5:
+	name:    clear
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (304 bytes, VS FS):
+		MVP
+		User Parameter screenLinesNum (unused)
+		User Parameter VHS_Bleed_toggle
+		User Parameter VHS_BleedMode_select
+		User Parameter bleedAmount (unused)
+		User Parameter VHS_FishEye_toggle
+		User Parameter VHS_FishEye_Hyperspace_toggle
+		User Parameter fisheyeBend (unused)
+		User Parameter cutoffX (unused)
+		User Parameter cutoffY (unused)
+		User Parameter cutoffFadeX (unused)
+		User Parameter cutoffFadeY (unused)
+		User Parameter VHS_Vignette_toggle
+		User Parameter vignetteAmount (unused)
+		User Parameter vignetteSpeed (unused)
+		User Parameter noiseQuantizeX (unused)
+		User Parameter VHS_FilmGrain_toggle
+		User Parameter filmGrainAmount
+		User Parameter VHS_YIQNoise_toggle
+		User Parameter signalNoiseType_select
+		User Parameter signalNoiseAmount (unused)
+		User Parameter signalNoisePower (unused)
+		User Parameter VHS_LineNoise_toggle
+		User Parameter lineNoiseAmount (unused)
+		User Parameter lineNoiseSpeed (unused)
+		User Parameter VHS_TapeNoise_toggle
+		User Parameter tapeNoiseTH (unused)
+		User Parameter tapeNoiseAmount (unused)
+		User Parameter tapeNoiseSpeed (unused)
+		User Parameter VHS_ScanLines_toggle
+		User Parameter scanLineWidth (unused)
+		User Parameter VHS_LinesFloat_toggle
+		User Parameter linesFloatSpeed (unused)
+		User Parameter VHS_Stretch_toggle
+		User Parameter VHS_Jitter_H_toggle
+		User Parameter jitterHAmount (unused)
+		User Parameter VHSJitter_V_toggle
+		User Parameter jitterVAmount (unused)
+		User Parameter jitterVSpeed (unused)
+		User Parameter VHS_Twitch_H_toggle
+		User Parameter twitchHFreq (unused)
+		User Parameter VHS_Twitch_V_toggle
+		User Parameter twitchVFreq (unused)
+		User Parameter VHS_SignalTweak_toggle
+		User Parameter signalAdjustY (unused)
+		User Parameter signalAdjustI (unused)
+		User Parameter signalAdjustQ (unused)
+		User Parameter signalShiftY (unused)
+		User Parameter signalShiftI (unused)
+		User Parameter signalShiftQ (unused)
+		User Parameter gammaCorection (unused)
+		User Parameter VHS_Feedback_toggle
+		User Parameter feedbackAmount (unused)
+		User Parameter feedbackFade (unused)
+		User Parameter feedbackThresh (unused)
+		User Parameter feedbackColor_R
+		User Parameter feedbackColor_G
+		User Parameter feedbackColor_B
+		User Parameter feedbackDebug_toggle
+		User Parameter noiseLinesNum (unused)
+	Bound Textures:
+		FS 2: Pass 4 Output linear clamp_to_border
+0 textures
+59 declared parameters
+param screenLinesNum [Screen Resolution [VHSPro]] 1080 1 2160 16
+param VHS_Bleed_toggle [Toggle Bleeding [VHSPro]] 1 0 1 1
+param VHS_BleedMode_select [Bleeding Mode [VHSPro]] 1 1 5 1
+param bleedAmount [Bleed Stretch [VHSPro]] 0.5 0 15 0.1
+param VHS_FishEye_toggle [Toggle Fisheye [VHSPro]] 0 0 1 1
+param VHS_FishEye_Hyperspace_toggle [Toggle Fisheye Hyperspace [VHSPro]] 0 0 1 1
+param fisheyeBend [Fisheye Bend [VHSPro]] 0.5 0 3 0.05
+param cutoffX [Fisheye Cutoff X [VHSPro]] 2 0 50 1
+param cutoffY [Fisheye Cutoff Y [VHSPro]] 3 0 50 1
+param cutoffFadeX [Fisheye Cutoff Fade X [VHSPro]] 25 0 50 1
+param cutoffFadeY [Fisheye Cutoff Fade Y [VHSPro]] 25 0 50 1
+param VHS_Vignette_toggle [Toggle Vignette [VHSPro]] 1 0 1 1
+param vignetteAmount [Vignette Amount [VHSPro]] 0.3 0 5 0.05
+param vignetteSpeed [Vignette Pulse Speed [VHSPro]] 1 0 5 0.05
+param noiseLinesNum [Vertical Resolution [VHSPro]] 240 1 1080 16
+param noiseQuantizeX [Quantize Noise X [VHSPro]] 0 0 1 0.01
+param VHS_FilmGrain_toggle [Toggle Film Grain [VHSPro]] 0 0 1 1
+param filmGrainAmount [Film Grain Alpha [VHSPro]] 0.5 0 1 0.01
+param VHS_YIQNoise_toggle [Toggle Signal Noise [VHSPro]] 1 0 1 1
+param signalNoiseType_select [Signal Noise Type [VHSPro]] 1 1 3 1
+param signalNoiseAmount [Signal Noise Amount [VHSPro]] 0.1 0 1 0.01
+param signalNoisePower [Signal Noise Power [VHSPro]] 0.75 0 1 0.01
+param VHS_LineNoise_toggle [Toggle Line Noise [VHSPro]] 1 0 1 1
+param lineNoiseAmount [Line Noise Amount [VHSPro]] 1 0 10 0.1
+param lineNoiseSpeed [Line Noise Speed [VHSPro]] 5 0 10 0.1
+param VHS_TapeNoise_toggle [Toggle Tape Noise [VHSPro]] 1 0 1 1
+param tapeNoiseTH [Tape Noise Amount [VHSPro]] 0.63 0 1.5 0.01
+param tapeNoiseAmount [Tape Noise Alpha [VHSPro]] 0.05 0 1.5 0.01
+param tapeNoiseSpeed [Tape Noise Speed [VHSPro]] 1 -1.5 1.5 0.05
+param VHS_ScanLines_toggle [Toggle Scanlines [VHSPro]] 0 0 1 1
+param scanLineWidth [Scanlines Width [VHSPro]] 10 0 20 0.25
+param VHS_LinesFloat_toggle [Toggle Lines Float [VHSPro]] 0 0 1 1
+param linesFloatSpeed [Lines Float Speed [VHSPro]] 1 -3 3 0.1
+param VHS_Stretch_toggle [Toggle Stretch Noise] 1 0 1 1
+param VHS_Jitter_H_toggle [Toggle Interlacing [VHSPro]] 1 0 1 1
+param jitterHAmount [Interlacing Amount [VHSPro]] 0.15 0 5 0.05
+param VHSJitter_V_toggle [Toggle Jitter [VHSPro]] 0 0 1 1
+param jitterVAmount [Jitter Amount [VHSPro]] 7.5 0 15 0.1
+param jitterVSpeed [Jitter Speed [VHSPro]] 1 0 5 0.1
+param VHS_Twitch_H_toggle [Toggle Horizontal Twitch [VHSPro]] 0 0 1 1
+param twitchHFreq [Horizontal Twitch Frequency [VHSPro]] 1 0 5 0.1
+param VHS_Twitch_V_toggle [Toggle Vertical Twitch [VHSPro]] 0 0 1 1
+param twitchVFreq [Vertical Twitch Frequency [VHSPro]] 1 0 5 0.1
+param VHS_SignalTweak_toggle [Toggle Signal Tweak [VHSPro]] 0 0 1 1
+param signalAdjustY [Signal Shift Y [VHSPro]] 0 -0.25 0.25 0.01
+param signalAdjustI [Signal Shift I [VHSPro]] 0 -0.25 0.25 0.01
+param signalAdjustQ [Signal Shift Q [VHSPro]] 0 -0.25 0.25 0.01
+param signalShiftY [Signal Adjust Y [VHSPro]] 1 -2 2 0.05
+param signalShiftI [Signal Adjust I [VHSPro]] 1 -2 2 0.05
+param signalShiftQ [Signal Adjust Q [VHSPro]] 1 -2 2 0.05
+param gammaCorection [Signal Gamma Correction [VHSPro]] 1 0 2 0.05
+param VHS_Feedback_toggle [Toggle Phosphor Trails [VHSPro]] 0 0 1 1
+param feedbackAmount [Input Amount [VHSPro]] 2 0 3 0.05
+param feedbackFade [Phosphor Fade [VHSPro]] 0.82 0 1 0.01
+param feedbackThresh [Input Cutoff [VHSPro]] 0.1 0 1 0.01
+param feedbackColor_R [Red Tint of Phosphor Trail] 1 0 1 0.01
+param feedbackColor_G [Green Tint of Phosphor Trail] 0.5 0 1 0.01
+param feedbackColor_B [Blue Tint of Phosphor Trail] 0 0 1 0.01
+param feedbackDebug_toggle [Toggle Debug Trail [VHSPro]] 0 0 1 1
+
+Execution plan:
+	1 input history
+	2 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*input (shared)
+		1: 1*input (shared)
+		2: 1*input for pass 0
+		3: 1*input for pass 0
+	Pass 0:
+		RT: 2-3
+		No read transitions
+		Write transition pass 0-1
+	Pass 1:
+		RT: 0
+		No read transitions
+		No write transitions
+	Pass 2:
+		RT: 1
+		Read transition pass 0-1
+	Pass 3: RT: 0
+	Pass 4: RT: 1
+	Pass 5: RT: 0

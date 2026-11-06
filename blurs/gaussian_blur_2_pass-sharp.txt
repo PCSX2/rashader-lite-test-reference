@@ -1,0 +1,67 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter gbf_SIZEH
+		User Parameter gbf_SIGMA_H
+		User Parameter gbf_HSHARP0
+		User Parameter gbf_HAR
+		User Parameter gbf_HSHAR
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter gbf_SIZEV
+		User Parameter gbf_SIGMA_V
+		User Parameter gbf_VSHARP0
+		User Parameter gbf_VAR
+		User Parameter gbf_VSHAR
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+0 textures
+11 declared parameters
+param gbf_SIZEH [Horizontal Blur Radius] 5 0 40 1
+param gbf_SIGMA_H [Horizontal Blur Sigma] 0.7 0.1 15 0.05
+param gbf_HSHARP0 [Horizontal Sharpness Filter 'Range'] 0.8 0.8 20 0.2
+param gbf_HSHAR [Sharpness Definition - Horizontal] 0.5 0 2 0.05
+param gbf_HAR [Horizontal Anti-Ringing] 0.5 0 1 0.1
+param bogus-line [-------------------------------------------------] 0 0 0 0 (unused)
+param gbf_SIZEV [Vertical Blur Radius] 5 0 40 1
+param gbf_SIGMA_V [Vertical Blur Sigma] 0.7 0.1 15 0.05
+param gbf_VSHARP0 [Vertical Sharpness Filter 'Range'] 0.8 0.8 20 0.2
+param gbf_VSHAR [Sharpness Definition - Vertical] 0.5 0 2 0.05
+param gbf_VAR [Vertical Anti-Ringing] 0.5 0 1 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*viewport x 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

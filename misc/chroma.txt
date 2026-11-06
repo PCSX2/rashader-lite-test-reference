@@ -1,0 +1,58 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (112 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter BrightenLevel
+		User Parameter BrightenAmount
+		User Parameter ContrastAmount
+		User Parameter ChromaLevel
+		User Parameter IAmount
+		User Parameter QAmount
+		User Parameter ITilt
+		User Parameter QTilt
+		User Parameter ITiltHigh
+		User Parameter QTiltHigh
+		User Parameter ITiltMid
+		User Parameter QTiltMid
+		User Parameter ITiltLow
+		User Parameter QTiltLow
+		User Parameter LumBoost
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+15 declared parameters
+param BrightenLevel [Brighten Level] 2 1 10 1
+param BrightenAmount [Brighten Amount] 0 0 1 0.1
+param ContrastAmount [Contrast Amount] 0 0 1 0.1
+param ChromaLevel [Chroma Level] 2 1 10 1
+param IAmount [I Amount] 0 0 1 0.1
+param QAmount [Q Amount] 0 0 1 0.1
+param ITilt [I Tilt] 0.5 0.4 0.6 0.01
+param QTilt [Q Tilt] 0.5 0.4 0.6 0.01
+param ITiltHigh [I Tilt High] 0.5 0.4 0.6 0.01
+param QTiltHigh [Q Tilt High] 0.5 0.4 0.6 0.01
+param ITiltMid [I Tilt Mid] 0.5 0.4 0.6 0.01
+param QTiltMid [Q Tilt Mid] 0.5 0.4 0.6 0.01
+param ITiltLow [I Tilt Low] 0.5 0.4 0.6 0.01
+param QTiltLow [Q Tilt Low] 0.5 0.4 0.6 0.01
+param LumBoost [Luma Boost] 0 0 1 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

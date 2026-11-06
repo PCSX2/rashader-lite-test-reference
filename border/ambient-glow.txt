@@ -1,0 +1,86 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	mipmapped
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Push (4 bytes, FS):
+		User Parameter mixfactor
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: Pass 0 Output History 1 linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (108 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter integer_scale (VS)
+		User Parameter overscale (VS)
+		User Parameter effect (FS)
+		User Parameter scanline_toggle (FS)
+		User Parameter SCANLINE_BASE_BRIGHTNESS (FS)
+		User Parameter SCANLINE_SINE_COMP_A (FS)
+		User Parameter SCANLINE_SINE_COMP_B (FS)
+		User Parameter interp_toggle (FS)
+		User Parameter OS_MASK_TOP (FS)
+		User Parameter OS_MASK_BOTTOM (FS)
+		User Parameter OS_MASK_LEFT (FS)
+		User Parameter OS_MASK_RIGHT (FS)
+		User Parameter aspect_x (VS)
+		User Parameter aspect_y (VS)
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+		FS 3: Input linear clamp_to_border
+0 textures
+15 declared parameters
+param mixfactor [Motionblur Fadeout] 0.75 0 1 0.01 = 0.95
+param effect [Glow Brightness] 1 0.1 3 0.1
+param aspect_x [Aspect Ratio Numerator] 64 1 256 1
+param aspect_y [Aspect Ratio Denominator] 49 1 256 1
+param integer_scale [Force Integer Scaling] 1 0 1 1
+param overscale [Integer Overscale] 0 0 1 1
+param interp_toggle [Sharpen Linear Scaling] 0 0 1 1
+param scanline_toggle [Scanline Toggle] 0 0 1 1
+param SCANLINE_BASE_BRIGHTNESS [Scanline Base Brightness] 0.95 0 1 0.01
+param SCANLINE_SINE_COMP_A [Scanline Sine Comp A] 0 0 0.1 0.01
+param SCANLINE_SINE_COMP_B [Scanline Intensity] 0.15 0 1 0.05
+param OS_MASK_TOP [Overscan Mask Top] 0 0 1 0.005
+param OS_MASK_BOTTOM [Overscan Mask Bottom] 0 0 1 0.005
+param OS_MASK_LEFT [Overscan Mask Left] 0 0 1 0.005
+param OS_MASK_RIGHT [Overscan Mask Right] 0 0 1 0.005
+
+5 explicit parameters:
+mixfactor
+aspect_x
+integer_scale
+OS_MASK_TOP
+OS_MASK_BOTTOM
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*input mipmapped for pass 0
+		1: 1*input mipmapped for pass 0
+	Pass 0:
+		RT: 0-1
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

@@ -1,0 +1,53 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter CURVATURE_X
+		User Parameter CURVATURE_Y
+		User Parameter BRIGHTNESS
+		User Parameter HORIZONTAL_BLUR
+		User Parameter VERTICAL_BLUR
+		User Parameter BLUR_OFFSET
+		User Parameter BGR_LCD_PATTERN
+		User Parameter SHRINK
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+9 parameters (8 declared)
+param CURVATURE_X [Screen curvature - horizontal] 0.1 0 1 0.01 = 0
+param CURVATURE_Y [Screen curvature - vertical] 0.15 0 1 0.01 = 0
+param BRIGHTNESS [Scanline Intensity] 0.5 0.05 1 0.05 = 0.5
+param HORIZONTAL_BLUR [Horizontal Blur] 0 0 1 1 = 0
+param VERTICAL_BLUR [Vertical Blur] 0 0 1 1 = 0
+param BLUR_OFFSET [Blur Intensity] 0.5 0 1 0.05 = 0
+param BGR_LCD_PATTERN [BGR output pattern] 0 0 1 1 = 0
+param SHRINK [Shrink screen] 0 0 1 0.05 = 0.1
+param SNR [] 0 0 0 0 = 2 (unused)
+
+6 explicit parameters:
+BRIGHTNESS
+HORIZONTAL_BLUR
+VERTICAL_BLUR
+BLUR_OFFSET
+BGR_LCD_PATTERN
+SHRINK
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

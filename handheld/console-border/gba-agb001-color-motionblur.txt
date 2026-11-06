@@ -1,0 +1,99 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (112 bytes, VS):
+		MVP
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Push (4 bytes, FS):
+		User Parameter response_time
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: Input History 1 nearest clamp_to_border
+		FS 4: Input History 2 nearest clamp_to_border
+		FS 5: Input History 3 nearest clamp_to_border
+		FS 6: Input History 4 nearest clamp_to_border
+		FS 7: Input History 5 nearest clamp_to_border
+		FS 8: Input History 6 nearest clamp_to_border
+		FS 9: Input History 7 nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (112 bytes, VS FS):
+		MVP
+		Pass 1 Output Size
+		Input Size
+		Pass 0 Output Size
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter profile
+		User Parameter darken_screen
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, VS FS):
+		Pass 3 Output Size
+		Pass 2 Output Size
+		Input Size
+		User Parameter border_texture_scale
+		User Parameter border_brightness (FS)
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+		FS 3: User Texture 0 (BORDER) linear clamp_to_border
+1 textures
+tex 0:
+	name:   BORDER
+	path:   handheld/console-border/resources/gba-border-square-4x.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+6 declared parameters
+param response_time [LCD Response Time] 0.333 0 0.777 0.111
+param profile [Color Profile (1=sRGB, 2=DCI, 3=Rec2020)] 1 1 3 1
+param darken_screen [Screen Darkness] 0 0 2.2 0.1
+param border_texture_scale [Border Scale] 4 1 20 0.005
+param bogus_scale_instructions [[SCREEN SIZE]: In previous menu->Change lcd-grid scale->Apply] 0 0 1 1 (unused)
+param border_brightness [Border Brightness] 1 0 1 0.01
+
+Execution plan:
+	7 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 4*input (shared)
+		1: 1*input for pass 0
+		2: 4*input for pass 2
+	Pass 0:
+		RT: 1
+		No read transitions
+	Pass 1: RT: 0
+	Pass 2: RT: 2
+	Pass 3: RT: 0

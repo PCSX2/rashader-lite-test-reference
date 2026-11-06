@@ -1,0 +1,77 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (128 bytes, VS FS):
+		MVP
+		FinalViewportSize
+		Pass 0 Output Size
+		Input Size
+		Input Size
+	Push (104 bytes, FS):
+		User Parameter brightboost
+		User Parameter sat
+		User Parameter glow
+		User Parameter scanline
+		User Parameter beam_min
+		User Parameter beam_max
+		User Parameter h_sharp
+		User Parameter shadowMask
+		User Parameter masksize
+		User Parameter mcut
+		User Parameter maskDark
+		User Parameter maskLight
+		User Parameter CGWG
+		User Parameter warpX
+		User Parameter warpY
+		User Parameter gamma_out_red
+		User Parameter gamma_out_green
+		User Parameter gamma_out_blue
+		User Parameter vignette
+		User Parameter gdv_mono
+		User Parameter gdv_R
+		User Parameter gdv_G
+		User Parameter gdv_B
+		User Parameter thres
+	Bound Textures:
+		FS 1: Input nearest clamp_to_border
+0 textures
+25 parameters (24 declared)
+param scanline [Scanline Adjust] 10 1 15 1
+param beam_min [Scanline Dark] 1.5 0.5 3 0.05
+param beam_max [Scanline Bright] 2 0.5 3 0.05
+param h_sharp [Horizontal Sharpness] 2.5 1 5 0.05
+param shadowMask [  CRT Mask: 0:CGWG, 1-4:Lottes, 5-6:Trinitron] 11 -1 11 1
+param thres [  Mask Effect Threshold] 0.4 0 0.9 0.02
+param masksize [  CRT Mask Size (2.0 is nice in 4k)] 1 1 2 1
+param mcut [  Mask 5-7-10 cutoff] 0.2 0 0.5 0.05
+param maskDark [  Lottes maskDark] 0 0 2 0.1
+param maskLight [  Lottes maskLight] 1.5 0 2 0.1
+param CGWG [  CGWG Mask Str.] 1 0 1 0.1
+param warpX [CurvatureX (default 0.03)] 0 0 0.25 0.01
+param warpY [CurvatureY (default 0.04)] 0.05 0 0.25 0.01
+param vignette [Vignette On/Off] 1 0 1 1
+param gamma_out_red [  Gamma out Red] 2.2 1 4 0.1
+param gamma_out_green [  Gamma out Green] 2.2 1 4 0.1
+param gamma_out_blue [  Gamma out Blue] 2.2 1 4 0.1
+param brightboost [  Bright boost] 1.2 0.5 2 0.05
+param sat [  Saturation adjustment] 1.2 0 2 0.05
+param glow [Glow Strength] 0.35 0 1 0.01
+param gdv_mono [Mono Display On/Off] 0 0 1 1
+param gdv_R [Mono Red/Channel] 1 0 2 0.01
+param gdv_G [Mono Green/Channel] 1 0 2 0.01
+param gdv_B [Mono Blue/Channel] 1 0 2 0.01
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

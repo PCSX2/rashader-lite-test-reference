@@ -1,0 +1,112 @@
+4 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (84 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter cam_spot
+		User Parameter noise_intensity
+		User Parameter cam_loc_y
+		User Parameter cam_loc_x
+		User Parameter cam_zoom
+		User Parameter cam_angle_y
+		User Parameter cam_angle_x
+		User Parameter cam_fov
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: User Texture 0 (cubeMap) nearest repeat
+		FS 4: User Texture 1 (table) nearest repeat
+pass 1:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+		FS 3: User Texture 0 (cubeMap) nearest repeat
+pass 2:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter flip_image (VS)
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+2 textures
+tex 0:
+	name:   cubeMap
+	path:   crt/shaders/metacrt/basilica.png
+	linear: false
+	mipmap: false
+	wrap:   repeat
+tex 1:
+	name:   table
+	path:   crt/shaders/metacrt/woodgrain.png
+	linear: false
+	mipmap: false
+	wrap:   repeat
+9 declared parameters
+param cam_spot [Cam Loc (0 = Custom, -1 = cycle)] 0 -1 9 1
+param noise_intensity [Noise Intensity] 0.03 0 0.5 0.01
+param cam_angle_y [Tilt Cam Y] 0.24 -0.5 0.5 0.01
+param cam_angle_x [Turn Cam X] 0 -0.5 0.5 0.01
+param cam_zoom [Custom Cam Zoom] -0.915 -2 2 0.05
+param cam_loc_y [Rotate World Y Axis] 0.25 0.0001 1 0.01
+param cam_loc_x [Rotate World X Axis] 0 -0.5 0.5 0.01
+param cam_fov [Custom Cam FOV] 10 0 100 1
+param flip_image [Flip Image (for hardware-rendered cores)] 0 0 1 1
+
+Execution plan:
+	0 input history
+	1 shared RTs
+	1 RTs transitioned after final pass
+	2 RTs:
+		0: 1*viewport R16G16B16A16_SFLOAT (shared)
+		1: 1*viewport R16G16B16A16_SFLOAT for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 0
+	Pass 3:
+		RT: Output Framebuffer
+		No write transitions

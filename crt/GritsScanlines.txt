@@ -1,0 +1,65 @@
+2 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter ScanlinesOpacity
+		User Parameter GammaCorrection (unused)
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+		FS 3: User Texture 2 (luminance_LUT) linear clamp_to_border
+		FS 5: User Texture 0 (scanlines_LUT) nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 0 Output linear clamp_to_border
+3 textures
+tex 0:
+	name:   scanlines_LUT
+	path:   crt/shaders/GritsScanlines/Scanline-LUT-4px.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1 (unused):
+	name:   color_LUT
+	path:   crt/shaders/GritsScanlines/trinitron_color.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 2:
+	name:   luminance_LUT
+	path:   crt/shaders/GritsScanlines/Fake-Self-Illumination.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+2 declared parameters
+param ScanlinesOpacity [Scanline Opacity] 0.9 0 1 0.05
+param GammaCorrection [Gamma Correction] 1.2 0.5 2 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input x 4*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: Output Framebuffer
+		No write transitions

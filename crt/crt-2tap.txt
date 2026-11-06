@@ -1,0 +1,39 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R16G16B16A16_SFLOAT
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, VS FS):
+		Pass 0 Output Size
+		Input Size
+		User Parameter MIN_THICK (FS)
+		User Parameter MAX_THICK (FS)
+		User Parameter H_SMOOTH (FS)
+		User Parameter V_SMOOTH (FS)
+		User Parameter SUBPX_POS (VS)
+		User Parameter THICK_FALLOFF (FS)
+	Bound Textures:
+		FS 1: Input linear clamp_to_border
+0 textures
+7 declared parameters
+param CRT2TAP_SETTINGS [=== CRT-2tap v1.0 settings ===] 0 0 1 1 (unused)
+param MIN_THICK [Scanline thickness of dark pixels] 0.1 0 1.2 0.05
+param MAX_THICK [Scanline thickness of bright pixels] 0.95 0 1.2 0.05
+param H_SMOOTH [Horizontal smoothing] 0.8 0 1 0.05
+param V_SMOOTH [Vertical smoothing] 1 0.5 4 0.05
+param SUBPX_POS [Scanline subpixel position] 0.31 -0.5 0.5 0.01
+param THICK_FALLOFF [Reduction / increase of thinner scanlines] 0.45 0.2 2 0.05
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

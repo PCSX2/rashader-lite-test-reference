@@ -1,0 +1,285 @@
+5 passes
+pass 0:
+	name:    internal1
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (160 bytes, VS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		FinalViewportSize
+		Pass 0 Output Size
+		MVP
+	Push (104 bytes, VS FS):
+		User Parameter phosphor_power (FS)
+		User Parameter phosphor_amplitude (FS)
+		User Parameter CRTgamma (unused)
+		User Parameter width
+		User Parameter aspect_x
+		User Parameter aspect_y
+		User Parameter d (unused)
+		User Parameter R (unused)
+		User Parameter angle_x
+		User Parameter angle_y
+		User Parameter aperture_strength (unused)
+		User Parameter aperture_brightboost (unused)
+		User Parameter halation (unused)
+		User Parameter curvature (unused)
+		User Parameter cornersize (unused)
+		User Parameter cornersmooth (unused)
+		User Parameter overscan_x
+		User Parameter overscan_y
+		User Parameter monitorgamma (unused)
+		User Parameter mask_type
+		User Parameter scanline_weight (unused)
+		User Parameter geom_lum (unused)
+		User Parameter interlace_detect (unused)
+		User Parameter rasterbloom (unused)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: Pass 1 Output History 1 nearest clamp_to_border
+pass 1:
+	name:    phosphor
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (160 bytes, VS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		FinalViewportSize
+		Pass 0 Output Size
+		MVP
+	Push (104 bytes, VS FS):
+		User Parameter phosphor_power (FS)
+		User Parameter phosphor_amplitude (unused)
+		User Parameter CRTgamma (unused)
+		User Parameter width
+		User Parameter aspect_x
+		User Parameter aspect_y
+		User Parameter d (unused)
+		User Parameter R (unused)
+		User Parameter angle_x
+		User Parameter angle_y
+		User Parameter aperture_strength (unused)
+		User Parameter aperture_brightboost (unused)
+		User Parameter halation (unused)
+		User Parameter curvature (unused)
+		User Parameter cornersize (unused)
+		User Parameter cornersmooth (unused)
+		User Parameter overscan_x
+		User Parameter overscan_y
+		User Parameter monitorgamma (unused)
+		User Parameter mask_type
+		User Parameter scanline_weight (unused)
+		User Parameter geom_lum (unused)
+		User Parameter interlace_detect (unused)
+		User Parameter rasterbloom (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+		FS 3: Pass 1 Output History 1 nearest clamp_to_border
+pass 2:
+	name:    internal2
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (160 bytes, VS FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		FinalViewportSize
+		Pass 0 Output Size
+		MVP
+	Push (104 bytes, VS FS):
+		User Parameter phosphor_power (unused)
+		User Parameter phosphor_amplitude (unused)
+		User Parameter CRTgamma (unused)
+		User Parameter width
+		User Parameter aspect_x
+		User Parameter aspect_y
+		User Parameter d (unused)
+		User Parameter R (unused)
+		User Parameter angle_x
+		User Parameter angle_y
+		User Parameter aperture_strength (unused)
+		User Parameter aperture_brightboost (unused)
+		User Parameter halation (unused)
+		User Parameter curvature (unused)
+		User Parameter cornersize (unused)
+		User Parameter cornersmooth (unused)
+		User Parameter overscan_x
+		User Parameter overscan_y
+		User Parameter monitorgamma (unused)
+		User Parameter mask_type
+		User Parameter scanline_weight (unused)
+		User Parameter geom_lum (unused)
+		User Parameter interlace_detect (unused)
+		User Parameter rasterbloom (unused)
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 3:
+	name:    blur_texture
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	mipmapped
+	UBO @ 0 (160 bytes, VS FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		FinalViewportSize
+		Pass 0 Output Size
+		MVP
+	Push (104 bytes, VS FS):
+		User Parameter phosphor_power (unused)
+		User Parameter phosphor_amplitude (unused)
+		User Parameter CRTgamma (unused)
+		User Parameter width
+		User Parameter aspect_x
+		User Parameter aspect_y
+		User Parameter d (unused)
+		User Parameter R (unused)
+		User Parameter angle_x
+		User Parameter angle_y
+		User Parameter aperture_strength (unused)
+		User Parameter aperture_brightboost (unused)
+		User Parameter halation (unused)
+		User Parameter curvature (unused)
+		User Parameter cornersize (unused)
+		User Parameter cornersmooth (unused)
+		User Parameter overscan_x
+		User Parameter overscan_y
+		User Parameter monitorgamma (unused)
+		User Parameter mask_type
+		User Parameter scanline_weight (unused)
+		User Parameter geom_lum (unused)
+		User Parameter interlace_detect (unused)
+		User Parameter rasterbloom (unused)
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (160 bytes, VS FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+		FinalViewportSize
+		Pass 0 Output Size
+		MVP
+	Push (104 bytes, VS FS):
+		User Parameter phosphor_power (unused)
+		User Parameter phosphor_amplitude (unused)
+		User Parameter CRTgamma (FS)
+		User Parameter width
+		User Parameter aspect_x
+		User Parameter aspect_y
+		User Parameter d
+		User Parameter R
+		User Parameter angle_x
+		User Parameter angle_y
+		User Parameter aperture_strength (FS)
+		User Parameter aperture_brightboost (FS)
+		User Parameter halation (FS)
+		User Parameter curvature (FS)
+		User Parameter cornersize (FS)
+		User Parameter cornersmooth (FS)
+		User Parameter overscan_x
+		User Parameter overscan_y
+		User Parameter monitorgamma (FS)
+		User Parameter mask_type
+		User Parameter scanline_weight (FS)
+		User Parameter geom_lum (FS)
+		User Parameter interlace_detect
+		User Parameter rasterbloom (FS)
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+3 textures
+tex 0 (unused):
+	name:   aperture
+	path:   crt/shaders/geom-deluxe/masks/aperture_2_4_rgb.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+tex 1 (unused):
+	name:   slot
+	path:   crt/shaders/geom-deluxe/masks/slot_2_5x4_bgr.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+tex 2 (unused):
+	name:   delta
+	path:   crt/shaders/geom-deluxe/masks/delta_2_4x1_rgb.png
+	linear: true
+	mipmap: false
+	wrap:   repeat
+24 declared parameters
+param mask_type [Mask Pattern] 1 1 20 1
+param aperture_strength [Shadow mask strength] 0.4 0 1 0.05
+param aperture_brightboost [Shadow mask brightness boost] 0.4 0 1 0.05
+param phosphor_power [Phosphor decay power] 1.2 0.5 3 0.05
+param phosphor_amplitude [Phosphor persistence amplitude] 0.04 0 0.2 0.01
+param CRTgamma [Gamma of simulated CRT] 2.4 0.7 4 0.05
+param rasterbloom [Raster bloom amplitude] 0.1 0 1 0.01
+param halation [Halation amplitude] 0.1 0 0.3 0.01
+param width [Halation blur width] 2 0.1 4 0.1
+param curvature [Enable Curvature] 1 0 1 1
+param R [Radius of curvature] 3.5 0.5 10 0.1
+param d [Distance to screen] 2 0.1 10 0.1
+param angle_x [Tilt X] 0 -1 1 0.01
+param angle_y [Tilt Y] 0 -1 1 0.01
+param cornersize [Rounded corner size] 0.01 0 0.1 0.01
+param cornersmooth [Border smoothness] 1000 100 2000 100
+param overscan_x [Overscan X] 1 0.8 1.2 0.005
+param overscan_y [Overscan Y] 1 0.8 1.2 0.005
+param monitorgamma [Gamma of output display] 2.2 0.7 4 0.05
+param aspect_x [Aspect ratio X] 1 0.3 1 0.01
+param aspect_y [Aspect ratio Y] 0.75 0.3 1 0.01
+param scanline_weight [CRTGeom Scanline Weight] 0.3 0.1 0.5 0.01
+param geom_lum [CRTGeom Luminance] 0 0 1 0.01
+param interlace_detect [CRTGeom Interlacing Simulation] 1 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	5 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 2
+		2: 1*input mipmapped for pass 3
+		3: 1*input for pass 1
+		4: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1:
+		RT: 3-4
+		Write transition pass 1-2
+	Pass 2:
+		RT: 1
+		No read transitions
+		No write transitions
+	Pass 3:
+		RT: 2
+		Read transition pass 1-2
+	Pass 4:
+		RT: Output Framebuffer
+		No write transitions

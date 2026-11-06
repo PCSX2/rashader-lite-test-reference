@@ -1,0 +1,89 @@
+4 passes
+pass 0:
+	name:    super2xbr3d_refpass
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+		User Parameter XBR_EDGE_STR
+		User Parameter XBR_WEIGHT
+		User Parameter XBR_ANTI_RINGING
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_border
+		FS 3: Pass 0 Output nearest clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_border
+0 textures
+6 declared parameters
+param XBR_EDGE_STR [Xbr - Edge Strength p0] 0.6 0 5 0.5
+param XBR_WEIGHT [Xbr - Filter Weight] 1 0 1.5 0.05
+param XBR_ANTI_RINGING [Xbr - Anti-Ringing Level] 1 0 1 1
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.5 0 1 0.01
+param JINC2_SINC [Sinc Param] 0.88 0 1 0.01
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0 0 1 0.1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	3 RTs:
+		0: 1*input for pass 0
+		1: 1*input for pass 1
+		2: 1*input for pass 2
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3:
+		RT: Output Framebuffer
+		No write transitions

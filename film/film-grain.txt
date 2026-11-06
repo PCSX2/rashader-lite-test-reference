@@ -1,0 +1,38 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (72 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter GRAIN_AMOUNT (FS)
+		User Parameter COLOR_AMOUNT (FS)
+		User Parameter GRAIN_SIZE (FS)
+		User Parameter LUM_AMOUNT (FS)
+		User Parameter COLORED (FS)
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+5 declared parameters
+param GRAIN_AMOUNT [Grain amount] 0.02 0.01 0.2 0.01
+param COLOR_AMOUNT [Color amount] 0.6 0 1 0.1
+param GRAIN_SIZE [Grain particle size] 1.6 1.5 2.5 0.1
+param LUM_AMOUNT [Luminance amount] 1 0 1 0.1
+param COLORED [Use colored noise] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

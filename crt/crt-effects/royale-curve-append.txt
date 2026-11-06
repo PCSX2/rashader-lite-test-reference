@@ -1,0 +1,120 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (248 bytes, VS FS):
+		MVP
+		User Parameter crt_gamma (unused)
+		User Parameter lcd_gamma (FS)
+		User Parameter levels_contrast (unused)
+		User Parameter halation_weight (unused)
+		User Parameter diffusion_weight (unused)
+		User Parameter bloom_underestimate_levels (unused)
+		User Parameter bloom_excess (unused)
+		User Parameter beam_min_sigma (unused)
+		User Parameter beam_max_sigma (unused)
+		User Parameter beam_spot_power (unused)
+		User Parameter beam_min_shape (unused)
+		User Parameter beam_max_shape (unused)
+		User Parameter beam_shape_power (unused)
+		User Parameter beam_horiz_filter (unused)
+		User Parameter beam_horiz_sigma (unused)
+		User Parameter beam_horiz_linear_rgb_weight (unused)
+		User Parameter convergence_offset_x_r (unused)
+		User Parameter convergence_offset_x_g (unused)
+		User Parameter convergence_offset_x_b (unused)
+		User Parameter convergence_offset_y_r (unused)
+		User Parameter convergence_offset_y_g (unused)
+		User Parameter convergence_offset_y_b (unused)
+		User Parameter mask_type (unused)
+		User Parameter mask_sample_mode_desired (unused)
+		User Parameter mask_num_triads_desired (unused)
+		User Parameter mask_triad_size_desired (unused)
+		User Parameter mask_specify_num_triads (unused)
+		User Parameter aa_subpixel_r_offset_x_runtime (unused)
+		User Parameter aa_subpixel_r_offset_y_runtime (unused)
+		User Parameter aa_cubic_c (FS)
+		User Parameter aa_gauss_sigma (FS)
+		User Parameter geom_mode_runtime
+		User Parameter geom_radius
+		User Parameter geom_view_dist
+		User Parameter geom_tilt_angle_x (VS)
+		User Parameter geom_tilt_angle_y (VS)
+		User Parameter geom_aspect_ratio_x (unused)
+		User Parameter geom_aspect_ratio_y (unused)
+		User Parameter geom_overscan_x (VS)
+		User Parameter geom_overscan_y (VS)
+		User Parameter border_size (FS)
+		User Parameter border_darkness (FS)
+		User Parameter border_compress (FS)
+		User Parameter interlace_bff (unused)
+		User Parameter interlace_1080i (unused)
+		User Parameter interlace_detect_toggle
+	Push (112 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+0 textures
+46 declared parameters
+param crt_gamma [Simulated CRT Gamma] 2.5 1 5 0.025
+param lcd_gamma [Your Display Gamma] 2.2 1 5 0.025
+param levels_contrast [Contrast] 1 0 4 0.015625
+param halation_weight [Halation Weight] 0 0 1 0.005
+param diffusion_weight [Diffusion Weight] 0.075 0 1 0.005
+param bloom_underestimate_levels [Bloom - Underestimate Levels] 0.8 0 5 0.01
+param bloom_excess [Bloom - Excess] 0 0 1 0.005
+param beam_min_sigma [Beam - Min Sigma] 0.02 0.005 1 0.005
+param beam_max_sigma [Beam - Max Sigma] 0.3 0.005 1 0.005
+param beam_spot_power [Beam - Spot Power] 0.33 0.01 16 0.01
+param beam_min_shape [Beam - Min Shape] 2 2 32 0.1
+param beam_max_shape [Beam - Max Shape] 4 2 32 0.1
+param beam_shape_power [Beam - Shape Power] 0.25 0.01 16 0.01
+param beam_horiz_filter [Beam - Horiz Filter] 0 0 2 1
+param beam_horiz_sigma [Beam - Horiz Sigma] 0.35 0 0.67 0.005
+param beam_horiz_linear_rgb_weight [Beam - Horiz Linear RGB Weight] 1 0 1 0.01
+param convergence_offset_x_r [Convergence - Offset X Red] 0 -4 4 0.05
+param convergence_offset_x_g [Convergence - Offset X Green] 0 -4 4 0.05
+param convergence_offset_x_b [Convergence - Offset X Blue] 0 -4 4 0.05
+param convergence_offset_y_r [Convergence - Offset Y Red] 0 -2 2 0.05
+param convergence_offset_y_g [Convergence - Offset Y Green] 0 -2 2 0.05
+param convergence_offset_y_b [Convergence - Offset Y Blue] 0 -2 2 0.05
+param mask_type [Mask - Type] 1 0 2 1
+param mask_sample_mode_desired [Mask - Sample Mode] 0 0 2 1
+param mask_specify_num_triads [Mask - Specify Number of Triads] 0 0 1 1
+param mask_triad_size_desired [Mask - Triad Size Desired] 3 1 18 0.125
+param mask_num_triads_desired [Mask - Number of Triads Desired] 480 342 1920 1
+param aa_subpixel_r_offset_x_runtime [AA - Subpixel R Offset X] -0.333333 -0.333333 0.333333 0.333333
+param aa_subpixel_r_offset_y_runtime [AA - Subpixel R Offset Y] 0 -0.333333 0.333333 0.333333
+param aa_cubic_c [AA - Cubic Sharpness] 0.5 0 4 0.015625
+param aa_gauss_sigma [AA - Gaussian Sigma] 0.5 0.0625 1 0.015625
+param geom_mode_runtime [Geometry - Mode] 0 0 3 1
+param geom_radius [Geometry - Radius] 2 0.16 1024 0.1
+param geom_view_dist [Geometry - View Distance] 2 0.5 1024 0.25
+param geom_tilt_angle_x [Geometry - Tilt Angle X] 0 -3.14159 3.14159 0.0174533
+param geom_tilt_angle_y [Geometry - Tilt Angle Y] 0 -3.14159 3.14159 0.0174533
+param geom_aspect_ratio_x [Geometry - Aspect Ratio X] 432 1 512 1
+param geom_aspect_ratio_y [Geometry - Aspect Ratio Y] 329 1 512 1
+param geom_overscan_x [Geometry - Overscan X] 1 0.00390625 4 0.00390625
+param geom_overscan_y [Geometry - Overscan Y] 1 0.00390625 4 0.00390625
+param border_size [Border - Size] 0.015 1e-07 0.5 0.005
+param border_darkness [Border - Darkness] 2 0 16 0.0625
+param border_compress [Border - Compression] 2.5 1 64 0.0625
+param interlace_detect_toggle [Interlacing - Toggle] 1 0 1 1
+param interlace_bff [Interlacing - Bottom Field First] 0 0 1 1
+param interlace_1080i [Interlace - Detect 1080i] 0 0 1 1
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	1 RTs:
+		0: 1*input for pass 0
+	Pass 0:
+		RT: 0
+		No read transitions

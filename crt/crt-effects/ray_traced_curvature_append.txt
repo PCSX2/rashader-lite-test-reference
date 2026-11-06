@@ -1,0 +1,54 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (96 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		Rotation
+		User Parameter RT_CURV_ASPECT_H (VS)
+		User Parameter RT_CURV_ASPECT_V (VS)
+		User Parameter RT_CURV_SHAPE
+		User Parameter RT_CURV_CURVATURE
+		User Parameter RT_CURV_ZOOM (VS)
+		User Parameter RT_CURV_TILT_ANGLE_H (VS)
+		User Parameter RT_CURV_TILT_ANGLE_V (VS)
+		User Parameter RT_CURV_F (VS)
+		User Parameter RT_CURV_ROUNDED_CORNER (FS)
+		User Parameter RT_CURV_LOD_BIAS (FS)
+		User Parameter RT_CURV_APPEND (FS)
+	Bound Textures:
+		FS 2: Input linear clamp_to_border
+0 textures
+12 declared parameters
+param RT_CURV_SETTINGS [=== Ray Traced Curvature v1.0 settings ===] 0 0 1 1 (unused)
+param RT_CURV_CURVATURE [Curvature strength] 0.5 0 1.5 0.05
+param RT_CURV_TILT_ANGLE_H [Horizontal tilt] 0 -0.5 0.5 0.01
+param RT_CURV_TILT_ANGLE_V [Vertical tilt] -0.08 -0.5 0.5 0.01
+param RT_CURV_ROUNDED_CORNER [Rounded corner radius] 0.02 0 0.2 0.01
+param RT_CURV_SHAPE [Screen shape (0 = sphere, 1 = cylinder)] 0 0 1 1
+param RT_CURV_ASPECT_H [Horizontal aspect ratio (0 = unchanged)] 0 0 256 1
+param RT_CURV_ASPECT_V [Vertical aspect ratio (0 = unchanged)] 0 0 256 1
+param RT_CURV_ZOOM [Zoom] 0.99 0.8 1.2 0.01
+param RT_CURV_F [Focal Length (max = ortho)] 2 0.5 10 0.25
+param RT_CURV_LOD_BIAS [Anti-aliasing boost] 0 0 1 0.05
+param RT_CURV_APPEND [Disable pixel art sampling (for append)] 0 0 1 1 = 1
+
+1 explicit parameters:
+RT_CURV_APPEND
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

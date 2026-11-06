@@ -1,0 +1,45 @@
+1 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter OverlayMix
+		User Parameter LUTWidth
+		User Parameter LUTHeight
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (overlay) nearest clamp_to_border
+1 textures
+tex 0:
+	name:   overlay
+	path:   reshade/shaders/blendoverlay/grayscale_slotmask.png
+	linear: false
+	mipmap: false
+	wrap:   clamp_to_border
+3 declared parameters
+param OverlayMix [Overlay Mix] 1 0 1 0.05
+param LUTWidth [LUT Width] 6 1 1920 1 = 6
+param LUTHeight [LUT Height] 4 1 1920 1 = 4
+
+2 explicit parameters:
+LUTWidth
+LUTHeight
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	0 RTs:
+	Pass 0:
+		RT: Output Framebuffer
+		No read transitions
+		No write transitions

@@ -1,0 +1,157 @@
+7 passes
+pass 0:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (56 bytes, VS FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+		User Parameter LUT_selector_param
+	Bound Textures:
+		FS 2: Input nearest clamp_to_border
+		FS 3: User Texture 0 (SamplerLUT1) linear clamp_to_border
+		FS 4: User Texture 1 (SamplerLUT2) linear clamp_to_border
+pass 1:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_border
+pass 2:
+	name:    HiresSource
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (60 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+		User Parameter IR_SCALE
+		User Parameter EQ_THRESH
+	Bound Textures:
+		FS 2: Pass 1 Output linear clamp_to_border
+pass 3:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output linear clamp_to_border
+pass 4:
+	name:    BlurSource
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  true
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output linear clamp_to_border
+pass 5:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+		User Parameter FRANGE (FS)
+		User Parameter FBSMOOTH (FS)
+		User Parameter FSIGMA
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_border
+pass 6:
+	wrap:    clamp_to_border
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 0.25
+	scale y: input 0.25
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, VS FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+		User Parameter FRANGE (FS)
+		User Parameter FBSMOOTH (FS)
+		User Parameter FSIGMA
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_border
+2 textures
+tex 0:
+	name:   SamplerLUT1
+	path:   reshade/shaders/LUT/grade-composite.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+tex 1:
+	name:   SamplerLUT2
+	path:   reshade/shaders/LUT/grade-rgb.png
+	linear: true
+	mipmap: false
+	wrap:   clamp_to_border
+10 parameters (8 declared)
+param LUT_selector_param [LUT [ Off | LUT1 | LUT2 ]] 1 0 2 1 = 2
+param IR_SCALE [INTERNAL RESOLUTION SCALE] 1 1 8 1 = 4
+param B_VIEW [SHOW HIRES DETECTION] 0 0 1 1 (unused)
+param B_TRESH [DETECTION THRESHOLD] 0.3 0 1 0.02 = 0.3 (unused)
+param EQ_THRESH [ARTIFACTS MITIGATION] 0 0 0.02 0.005
+param FRANGE [Filter Range] 3 1 10 1 = 2
+param FBSMOOTH [Filter Base Smoothing] 0.35 0.05 1 0.025 = 0.15
+param FSIGMA [Filter Strength] 0.65 0.15 1.5 0.05 = 1
+param feedback_pass [] 0 0 0 0 = 0 (unused)
+param B_HL [] 0 0 0 0 = 0 (unused)
+
+Execution plan:
+	0 input history
+	3 shared RTs
+	1 RTs transitioned after final pass
+	4 RTs:
+		0: 1*input (shared)
+		1: 0.25*input (shared)
+		2: 0.25*input (shared)
+		3: 1*input for pass 1
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 3
+	Pass 2: RT: 0
+	Pass 3: RT: 1
+	Pass 4: RT: 2
+	Pass 5: RT: 1
+	Pass 6: RT: 2

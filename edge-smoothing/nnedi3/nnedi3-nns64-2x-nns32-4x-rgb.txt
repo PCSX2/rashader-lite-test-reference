@@ -1,0 +1,203 @@
+10 passes
+pass 0:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Input Size
+		Input Size
+		Pass 0 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Input nearest clamp_to_edge
+pass 1:
+	name:    nnedi3Prev1
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 0 Output Size
+		Input Size
+		Pass 1 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 0 Output nearest clamp_to_edge
+		FS 3: Input nearest clamp_to_edge
+pass 2:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 1
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 1 Output Size
+		Input Size
+		Pass 2 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 1 Output nearest clamp_to_edge
+pass 3:
+	name:    nnedi3Prev2
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 2 Output Size
+		Input Size
+		Pass 3 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 2 Output nearest clamp_to_edge
+		FS 3: Pass 1 Output nearest clamp_to_edge
+pass 4:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 2
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 3 Output Size
+		Input Size
+		Pass 4 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 3 Output nearest clamp_to_edge
+pass 5:
+	name:    nnedi3Prev3
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 4 Output Size
+		Input Size
+		Pass 5 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 4 Output nearest clamp_to_edge
+		FS 3: Pass 3 Output nearest clamp_to_edge
+pass 6:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 2
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 5 Output Size
+		Input Size
+		Pass 6 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 5 Output nearest clamp_to_edge
+pass 7:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (52 bytes, FS):
+		Pass 6 Output Size
+		Input Size
+		Pass 7 Output Size
+		FrameCount
+	Bound Textures:
+		FS 2: Pass 6 Output nearest clamp_to_edge
+		FS 3: Pass 5 Output nearest clamp_to_edge
+pass 8:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: input 4
+	scale y: input 4
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (68 bytes, FS):
+		Pass 7 Output Size
+		Input Size
+		Pass 8 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+		User Parameter NNEDI_CSHIFT_PIXELS
+	Bound Textures:
+		FS 2: Pass 7 Output nearest clamp_to_edge
+pass 9:
+	wrap:    clamp_to_edge
+	format:  R8G8B8A8_UNORM
+	linear:  false
+	scale x: viewport 1
+	scale y: viewport 1
+	UBO @ 0 (64 bytes, VS):
+		MVP
+	Push (64 bytes, FS):
+		Pass 8 Output Size
+		Input Size
+		Pass 9 Output Size
+		FrameCount
+		User Parameter JINC2_WINDOW_SINC
+		User Parameter JINC2_SINC
+		User Parameter JINC2_AR_STRENGTH
+	Bound Textures:
+		FS 2: Pass 8 Output nearest clamp_to_edge
+0 textures
+4 declared parameters
+param JINC2_WINDOW_SINC [Window Sinc Param] 0.44 0 1 0.01
+param JINC2_SINC [Sinc Param] 0.82 0 1 0.01
+param JINC2_AR_STRENGTH [Anti-ringing Strength] 0.5 0 1 0.1
+param NNEDI_CSHIFT_PIXELS [NNEDI Center Shift] 0.5 0 8 0.25 = 1.5
+
+1 explicit parameters:
+NNEDI_CSHIFT_PIXELS
+
+Execution plan:
+	0 input history
+	0 shared RTs
+	1 RTs transitioned after final pass
+	9 RTs:
+		0: 1*input for pass 0
+		1: 1*input x 2*input for pass 1
+		2: 1*input x 2*input for pass 2
+		3: 2*input for pass 3
+		4: 2*input for pass 4
+		5: 2*input x 4*input for pass 5
+		6: 2*input x 4*input for pass 6
+		7: 4*input for pass 7
+		8: 4*input for pass 8
+	Pass 0:
+		RT: 0
+		No read transitions
+	Pass 1: RT: 1
+	Pass 2: RT: 2
+	Pass 3: RT: 3
+	Pass 4: RT: 4
+	Pass 5: RT: 5
+	Pass 6: RT: 6
+	Pass 7: RT: 7
+	Pass 8: RT: 8
+	Pass 9:
+		RT: Output Framebuffer
+		No write transitions
